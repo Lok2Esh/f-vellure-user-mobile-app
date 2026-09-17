@@ -1014,8 +1014,9 @@ export function mapBackendCandidateToDraft(
   backendData: any,
   request: InvitationRequest
 ): InvitationDraft {
-  const candidate = backendData.selectedCandidate || {};
-  const auditLog = backendData.auditLog || [];
+  const payload = backendData?.data || backendData || {};
+  const candidate = payload.selectedCandidate || {};
+  const auditLog = payload.auditLog || [];
   const variation = Math.abs(request.variation || 0);
 
   // Map themeCategory to layout & motif
@@ -1048,17 +1049,9 @@ export function mapBackendCandidateToDraft(
       motif = 'lotus';
   }
 
+  // Only override layout if user explicitly chose a layout preference
   if (request.layoutPreference) {
     layout = request.layoutPreference;
-  } else if (variation > 0) {
-    const layoutCycle: InvitationLayout[] = [
-      'royal-arch',
-      'botanical-frame',
-      'regal-monogram',
-      'festive-garland',
-      'modern-orbit',
-    ];
-    layout = layoutCycle[variation % layoutCycle.length];
   }
 
   // Palette from backend or fallback to luxury palette
@@ -1126,7 +1119,7 @@ export function mapBackendCandidateToDraft(
   const tone = request.tone || 'Warm';
 
   return {
-    generationId: backendData.invitationId || `vellure_live_${Date.now()}_v${variation}`,
+    generationId: payload.invitationId || backendData.invitationId || `vellure_live_${Date.now()}_v${variation}`,
     eventType: request.eventType,
     tone,
     layout,
@@ -1167,7 +1160,7 @@ export function mapBackendCandidateToDraft(
       blessingOptions: ragKnowledge.blessings[tone] || [],
     },
     backendPowered: true,
-    candidateDirections: backendData.candidateDirections,
+    candidateDirections: payload.candidateDirections || backendData.candidateDirections,
   };
 }
 

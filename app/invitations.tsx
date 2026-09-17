@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Modal, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { Stack } from 'expo-router';
 import {
@@ -211,6 +211,11 @@ export default function InvitationsScreen() {
       setGenerationStep('');
     }
   };
+
+  // Automatically fetch bespoke multi-agent design from backend on load
+  useEffect(() => {
+    void fetchDesign(request);
+  }, []);
 
   const chooseEvent = (nextType: InvitationEventType) => {
     const nextRequest = buildRequest(nextType, 0);
