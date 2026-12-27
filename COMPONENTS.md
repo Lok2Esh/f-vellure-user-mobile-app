@@ -44,3 +44,33 @@ Regression scripts in ../vellure-backend/local-pilot:
 
 ### Atelier home design
 - Home-specific palette is defined in global.css and generated into native tokens. Six original photo-style assets are bundled under assets/images/atelier; no external image URLs. Navigation, real plan data, preferences, and planner API remain unchanged.
+
+---
+
+## Master Documentation Index
+
+### Entry Points & Cross-Cutting Guides
+- [`CLAUDE.md`](./CLAUDE.md) & [`AGENTS.md`](./AGENTS.md) — Universal AI entry points: stack, scripts, ports (`4100`, `3000`, `8081`), dual data path, color checks, rules, and navigation overview.
+- [`FUNCTIONS.md`](./FUNCTIONS.md) — Complete reference of utility functions, hooks, parsers, formatters, calculation logic, and reactive/`localStorage` stores across `services/`, `components/`, and `constants/`.
+- [`THEMES_AND_FORMATS.md`](./THEMES_AND_FORMATS.md) — `global.css`, `gluestack-ui.config.ts`, `tailwind.config.js`, `constants/theme.ts`, `constants/Colors.ts`, `design-system/colors.generated.ts`, IBM Plex fonts, INR/paise/Lakh/GST formatting, Indian dates, cities, and celebration formats.
+- [`MARKETPLACE.md`](./MARKETPLACE.md) — Local pilot dev setup and expanded customer workspace notes.
+- [`VISUAL_REVIEW.md`](./VISUAL_REVIEW.md) — Responsive breakpoints and Playwright visual review scripts.
+
+### App Routes, Services, Constants & Design System
+- [`app/ROUTES.md`](./app/ROUTES.md) — All 41 screens/routes in `app/`, `app/(tabs)/`, `app/auth/`, `app/package/`, and `app/vendor/`, query params, layout providers, redirects, and dual-path branching.
+- [`services/SERVICES.md`](./services/SERVICES.md) — All 10 service modules (`api.ts`, `marketplacePilot.ts`, `customerPlanner.ts`, `vendorCatalogue.ts`, `aiParser.ts`, `localBudgetPlanner.ts`, `customPackageStore.ts`, `locationStore.ts`, `celebrationStudioStore.ts`, `invitationGenerator.ts`).
+- [`constants/CONSTANTS.md`](./constants/CONSTANTS.md) — `Colors.ts`, `theme.ts`, `eventTypes.ts`, `plannerServices.ts`, and `services.tsx`.
+- [`design-system/DESIGN_SYSTEM.md`](./design-system/DESIGN_SYSTEM.md) — `generate-colors.mjs`, `check-colors.mjs`, and `colors.generated.ts`.
+
+### Component Folder Guides
+- [`components/COMPONENTS.md`](./components/COMPONENTS.md) — Root `components/*.tsx`/`*.ts` template helpers (`Themed`, `StyledText`, `ExternalLink`, `EditScreenInfo`, `useColorScheme`, `useClientOnlyValue`) and subfolder index.
+- [`components/ui/UI.md`](./components/ui/UI.md) — Shared controls (`VellureControls`, `VellureText`, `VellureCard`, `VellureBadge`, `VellureChoiceList`, `VellureInputField`), layout (`LuxuryLayout`, `FloralCanvas`, `LuxuryArtwork`), pickers/modals, and display cards (33 files).
+- [`components/budget/BUDGET.md`](./components/budget/BUDGET.md) — AI & manual budget planner (`BudgetAllocationMatrix`, `AiInterpretationCard`, `VenueChoices`, `QuickValidationSheet`, `AiPlannerPackagesSection`, `hooks/useAiPackageDetails`, `subcomponents/`) (16 files).
+- [`components/vendor/VENDOR.md`](./components/vendor/VENDOR.md) — Vendor cards, `LocalVendorDetail`, comparison modal/tray, filter modal, work history, and vendor packs (15 files).
+- [`components/plans/PLANS.md`](./components/plans/PLANS.md) — Event plans hub, `PlanWorkspaceModal`, `NewPlanModal`, `AddServiceSheet`, and `QuoteComparisonModal` (8 files).
+- [`components/profile/PROFILE.md`](./components/profile/PROFILE.md) — Profile hub, active snapshot, and 12 account/location/notification/security/saved modals (16 files).
+- [`components/marketplace/MARKETPLACE.md`](./components/marketplace/MARKETPLACE.md) — Local pilot marketplace shell, directory, carousel, planner, requests inbox/workspace, wedding journey, and event tools (10 files + smoke script).
+- [`components/home/HOME.md`](./components/home/HOME.md) — `HomeDiscovery.tsx` (`HomePlanningHero`, `HomeOccasions`, `HomeWeddingSpotlight`).
+- [`components/inquiry/INQUIRY.md`](./components/inquiry/INQUIRY.md) — `EventInquiryModal.tsx` and `PackageAvailabilityBroadcastModal.tsx`.
+- [`components/invitation/INVITATION.md`](./components/invitation/INVITATION.md) — `InvitationCanvas.tsx` (SVG/RN interactive card renderer + drag/resize overlay).
+- [`components/package/PACKAGE.md`](./components/package/PACKAGE.md) — `AddToPackageModal.tsx` (add/create bespoke multi-vendor packages).
