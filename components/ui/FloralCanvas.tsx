@@ -16,10 +16,11 @@ const rose = [
   'M88 89Q87 78 100 78Q101 90 88 89 M100 99Q105 88 115 91Q116 103 100 99',
   'M96 96Q91 107 99 113Q107 106 96 96 M103 103Q113 112 123 109Q121 100 103 103',
 ];
-export function FloralCanvas({children, style}: PropsWithChildren<{style?: StyleProp<ViewStyle>}>) {
+export function FloralCanvas({children, style, coverage="corners"}: PropsWithChildren<{style?: StyleProp<ViewStyle>;coverage?:"corners"|"page"}>) {
+  const full=coverage==="page";
   return <View style={[styles.screen,style]}>
-    <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.layer}>
-      {(['top','bottom'] as const).map(edge => <Svg key={edge} viewBox="0 0 126 130" width={150} height={155} style={styles[edge]}>
+    <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[styles.layer,full&&styles.pageLayer]}>
+      {(full?['pageTop','pageMiddle','pageBottom'] as const:['top','bottom'] as const).map(edge => <Svg key={edge} viewBox="0 0 126 130" width={edge==='pageTop'?195:edge==='pageBottom'?210:edge==='pageMiddle'?235:150} height={edge==='pageTop'?201:edge==='pageBottom'?217:edge==='pageMiddle'?242:155} style={styles[edge]}>
         <G fill="none" stroke={floral.art} strokeWidth={0.9} strokeLinecap="round" strokeLinejoin="round">
           {rose.map(d => <Path key={d} d={d} />)}
         </G>
@@ -33,4 +34,8 @@ const styles=StyleSheet.create({
   layer:{...StyleSheet.absoluteFillObject,opacity:0.23},
   top:{position:'absolute',right:-28,top:-28},
   bottom:{position:'absolute',left:-29,bottom:-46,transform:[{rotate:'180deg'}]},
+  pageLayer:{opacity:0.17},
+  pageTop:{position:'absolute',right:-27,top:-7,transform:[{rotate:'-8deg'}]},
+  pageMiddle:{position:'absolute',right:-110,top:'41%',opacity:0.55,transform:[{rotate:'25deg'}]},
+  pageBottom:{position:'absolute',left:-35,bottom:-14,transform:[{rotate:'180deg'}]},
 });

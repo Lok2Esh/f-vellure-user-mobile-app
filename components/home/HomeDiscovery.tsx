@@ -4,6 +4,11 @@ import { Sparkles, ChevronRight } from 'lucide-react-native';
 import { atelierColors as a, typography } from '../../constants/theme';
 import { VellureButton } from '../ui/VellureControls';
 import { CelebrationTypePickerModal } from '../ui/CelebrationTypePickerModal';
+import {CelebrationTraditionFilter} from '../ui/CelebrationTraditionFilter';
+import {VellureCelebrationGroups} from '../ui/VellureCelebrationGroups';
+import {useCatalogue} from '../../services/catalogue';
+import {filterCelebrations,useCelebrationTradition} from '../../services/celebrationTraditions';
+import {CatalogueState} from '../ui/CatalogueState';
 
 type Occasion = {
   title: string;
@@ -49,6 +54,9 @@ export function HomePlanningHero({ onPlan }: HomeDiscoveryProps) {
 /** Routes keep the real editable planner prompt, not a preview or simulated data. */
 export function HomeOccasions({ onPlan }: HomeDiscoveryProps) {
   const [showAll, setShowAll] = useState(false);
+  const celebrations=useCatalogue('celebrations',true);
+  const tradition=useCelebrationTradition();
+  const relevant=filterCelebrations(celebrations.items,tradition);
   return (
     <View style={styles.section}>
       <View style={styles.sectionIntro}>
@@ -57,18 +65,18 @@ export function HomeOccasions({ onPlan }: HomeDiscoveryProps) {
           <Text style={styles.link}>See all</Text>
         </VellureButton>
       </View>
-      <View style={styles.grid}>
-        {occasions.map(({ title, detail, prompt, photo }) => (
+      <CelebrationTraditionFilter items={celebrations.items}/>
+      {celebrations.loading||celebrations.error||!celebrations.items.length?<CatalogueState loading={celebrations.loading} error={celebrations.error} retry={celebrations.retry} empty="No supported celebrations available."/>:tradition?<View style={styles.filtered}>
+       {relevant.length?<VellureCelebrationGroups items={relevant} onSelect={item=>onPlan('I want to plan a '+item.name)}/>:<Text style={styles.description}>No matching celebrations. Choose All traditions to expand your search.</Text>}
+      </View>:<View style={styles.grid}>
+        {occasions.filter(item=>item.title==='Religious events'?celebrations.items.some(c=>c.group.toLowerCase().startsWith('religious')):celebrations.items.some(c=>c.name.toLowerCase()===item.title.toLowerCase() || c.id===item.title.toLowerCase())).map(({title, detail, prompt, photo}) => (
           <VellureButton key={title} accessibilityLabel={title} accessibilityHint={detail}
-            style={styles.occasion} onPress={() => onPlan(prompt)}>
-            <Image source={photo} accessibilityIgnoresInvertColors accessible={false} resizeMode="cover" style={styles.photo} />
-            <View style={styles.occasionBody}>
-              <Text style={styles.occasionTitle}>{title}</Text>
-              <Text style={styles.occasionDetail}>{detail}</Text>
-            </View>
+            style={styles.occasion} onPress={()=>title==='Religious events'?setShowAll(true):onPlan(prompt)}>
+            <Image source={photo} accessibilityIgnoresInvertColors accessible={false} resizeMode="cover" style={styles.photo}/>
+            <View style={styles.occasionBody}><Text style={styles.occasionTitle}>{title}</Text><Text style={styles.occasionDetail}>{detail}</Text></View>
           </VellureButton>
         ))}
-      </View>
+      </View>}
       <CelebrationTypePickerModal visible={showAll} onClose={() => setShowAll(false)}
         onSelect={(type) => { setShowAll(false); onPlan('I want to plan a ' + type.toLowerCase()); }} />
     </View>
@@ -76,6 +84,8 @@ export function HomeOccasions({ onPlan }: HomeDiscoveryProps) {
 }
 
 export function HomeWeddingSpotlight({ onPlan }: HomeDiscoveryProps) {
+  const tradition=useCelebrationTradition();
+  if(tradition)return null;
   return (
     <VellureButton accessibilityLabel="Plan Mehndi and Sangeet" style={styles.feature}
       onPress={() => onPlan('I want to plan a wedding with a mehndi and ladies sangeet')}>
@@ -103,7 +113,7 @@ const styles = StyleSheet.create({
   cta: { flexDirection: 'row', gap: 6, paddingHorizontal: 10, paddingVertical: 9, marginTop: 4, minHeight: 44,
     borderRadius: 9, alignItems: 'center', justifyContent: 'center', backgroundColor: a.accent, maxWidth: '100%' },
   ctaLabel: { fontFamily: typography.medium, fontSize: 12, lineHeight: 16, flexShrink: 1, color: a.onAccent },
-  section: { gap: 10 },
+  section: { gap: 10 }, filtered:{gap:12},filteredGroup:{gap:6},groupTitle:{fontFamily:typography.medium,fontSize:12,color:a.accent},pills:{flexDirection:"row",flexWrap:"wrap",gap:7},
   sectionIntro: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   sectionTitle: { flex: 1, fontFamily: typography.medium, fontSize: 16, lineHeight: 21, color: a.ink },
   seeAll: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 4 },

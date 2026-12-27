@@ -213,3 +213,24 @@ Low-level interactive primitives and accessibility wrappers. All customer contro
 - CatalogueState is shared loading/error/retry/empty state. No hardcoded business catalogue fallback. Frontend API base can be configured with EXPO_PUBLIC_CATALOG_API_URL; local web QA uses port 4100, Nest API is /api/v1/catalog. Backend is admin-managed; customer is read-only.
 
 VellureCelebrationField emits (label, categoryId). VellureThemeField requires the selected category ID; GET /catalog/styles?categoryId=... is filtered on the backend. Unknown/inactive celebration returns empty. Changing celebration clears old theme. Development comparison is the only unfiltered gallery preview.
+
+FloralCanvas accepts optional coverage="page": extension of the existing noninteractive rose watermark, distributed across the full viewport using shared palette; default corner layout is unchanged. Decorative layer never intercepts touch or accessibility.
+
+ConversationalAiInput supports explicit template tokens and reuses CalendarModal, CityPickerModal, VellureThemeGallery, VenueChoices and PlannerServiceChoices for structured fields. Free-form chat still works. Do not send unresolved template placeholders to planner.
+
+VellureIconPill is the approved fit-content selectable category/action pill with icon, shared Atelier border, text, selected state and accessibility. Reuse it in similar compact option rows; independent business data must still come from backend.
+Page coverage is purposefully anchored at exposed top and bottom corners with lighter mid-page decoration; never a dense repeating pattern.
+
+CelebrationTypePickerModal and VellureCelebrationField reuse VellureCelebrationPill and celebrationIcons. iconKey and all group/id/name records come from API; the icon registry only maps approved visual assets and never manufactures category choices. Religious / Hindu, Sikh, Muslim or Christian group paths render as subgroups. Search filters the active catalogue, not user-entered categories.
+
+CelebrationTraditionFilter renders distinct backend metadata labels; filter state is session-only. All traditions shows every record. A selected tradition includes matching tagged records and explicit universal records (empty traditions array); missing migration metadata is never guessed. The filter is shared by Home and the catalogue picker; all choices can be restored immediately.
+
+VellureCelebrationGroups renders all catalogue group roots in one shared primary heading style (including Religious & Spiritual) and nested faith subgroups as smaller secondary headings, with a subtle indentation rule. Reuse in Home discovery, shared picker and profile interests; never flatten faith groups into independent primary headings.
+
+Haldi uses an original bowl-and-paste icon; Sikh Kirtan uses a distinct book-and-music icon. Keep retired icon assets for historical records, but the customer sees only active API choices.
+
+Tradition pills share Om, Khanda, crescent/star and cross icons (All uses neutral globe). Controlled filter mode supports multi-event drafts without changing the user's session discovery preference. Clear prompt is one-tap, clears text/template tokens/style/service draft but never deletes a saved/generated plan.
+
+Christian tradition and First Communion use one shared Latin cross (longer lower stem, upper crossbar), not Lucide's equal-armed medical symbol. Sacred symbols should be recognizable and paired with clear labels.
+
+Icon pills use a fixed 18×18 frame with a 16-point default icon and centered baseline. Tradition glyphs are optically normalized (Om restored to the approved 18-point scale, Khanda enlarged to 21 points, Latin cross unchanged); avoid different apparent weights or oversized sacred symbols.

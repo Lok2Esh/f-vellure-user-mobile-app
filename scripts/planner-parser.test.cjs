@@ -66,3 +66,46 @@ test('offline planner adjusts benchmark ranges by Indian city market', () => {
   const patiala = createLocalBudgetPlan({ ...base, city: 'Patiala' });
   assert.ok(mumbai.categories[0].highEstimate > patiala.categories[0].highEstimate);
 });
+
+
+test('starter template keeps supplied values and rejects incomplete or changed category', () => {
+  const { parseStarterDraft, starterBudget } = compile('services/plannerStarter.ts');
+  const partial=parseStarterDraft('Plan a Wedding in Patiala for [Guest count] guests on [Event date]. Budget: ₹[Your budget]. [Your venue decision].','Wedding');
+  assert.equal(partial.city,'Patiala');assert.equal(partial.guestCount,0);assert.equal(partial.totalBudget,0);assert.equal(partial.date,'');assert.equal(partial.venueStatus,undefined);
+  const complete=parseStarterDraft('Plan a Wedding in Patiala for 150 guests on 20/02/2027. Budget: ₹1.5 lakh. Venue already booked.','Wedding');
+  assert.deepEqual(complete,{eventType:'Wedding',city:'Patiala',guestCount:150,totalBudget:150000,date:'2027-02-20',venueStatus:'booked'});
+  assert.equal(parseStarterDraft('Plan a Corporate Event in Patiala for 150 guests on 20/02/2027. Budget: ₹1.5 lakh. Need a venue.','Wedding'),undefined);
+  assert.equal(starterBudget('₹4,00,000'),400000);assert.equal(starterBudget('ABCD'),0);
+  assert.equal(parseStarterDraft('Plan a Wedding in Patiala for 150 guests on 31/02/2027. Budget: ₹1.5 lakh. No venue needed.','Wedding').date,'');
+});
+
+test('optional celebration traditions keep general events and filter only catalogue-tagged events', () => {
+  const {catalogueTraditions,filterCelebrations}=compile('services/celebrationTraditions.ts',{react:{useSyncExternalStore:()=>''}});
+  const hindu={id:'hindu',name:'Hindu'},sikh={id:'sikh',name:'Sikh'},muslim={id:'muslim',name:'Muslim'},christian={id:'christian',name:'Christian'};
+  const rows=[{id:'corporate',traditions:[]},{id:'birthday',traditions:[]},{id:'havan',traditions:[hindu]},{id:'haldi',traditions:[hindu,sikh,muslim]},{id:'akhand-path',traditions:[sikh]},{id:'nikah',traditions:[muslim]},{id:'baptism',traditions:[christian]},{id:'unmigrated'}];
+  assert.deepEqual(catalogueTraditions(rows).map(x=>x.id),['christian','hindu','muslim','sikh']);
+  assert.equal(filterCelebrations(rows,'').length,rows.length);
+  assert.deepEqual(filterCelebrations(rows,'hindu').map(x=>x.id),['corporate','birthday','havan','haldi']);
+  assert.deepEqual(filterCelebrations(rows,'sikh').map(x=>x.id),['corporate','birthday','haldi','akhand-path']);
+  assert.deepEqual(filterCelebrations(rows,'muslim').map(x=>x.id),['corporate','birthday','haldi','nikah']);
+  assert.deepEqual(filterCelebrations(rows,'christian').map(x=>x.id),['corporate','birthday','baptism']);
+});
+
+test('celebration hierarchy places faith subgroups under the same Religious & Spiritual root',()=>{
+ const {groupCelebrations}=compile('services/celebrationTraditions.ts',{react:{useSyncExternalStore:()=>''}});
+ const list=[{id:'wedding',group:'Weddings'},{id:'havan',group:'Religious / Hindu'},{id:'birthday',group:'Milestones'},{id:'sikh-kirtan',group:'Religious / Sikh'}];
+ const groups=groupCelebrations(list);
+ assert.deepEqual(groups.map(g=>g.title),['Weddings','Religious & Spiritual','Milestones']);
+ assert.deepEqual(groups[1].children.map(g=>g.title),['Hindu','Sikh']);
+ assert.deepEqual(groups[1].children[1].items.map(i=>i.id),['sikh-kirtan']);
+});
+
+test('multi-event category and faith changes never retain incompatible previous celebrations',()=>{
+ const {retainMatchingDrafts,matchingCelebrations}=compile('services/celebrationTraditions.ts',{react:{useSyncExternalStore:()=>''}});
+ const hindu={id:'hindu',name:'Hindu'},sikh={id:'sikh',name:'Sikh'};
+ const items=[{id:'wedding',group:'Weddings',traditions:[]},{id:'havan',group:'Religious / Hindu',traditions:[hindu]},{id:'sikh-kirtan',group:'Religious / Sikh',traditions:[sikh]}];
+ assert.deepEqual(retainMatchingDrafts([{id:'wedding'}],items,'Religious',''),[]);
+ assert.deepEqual(retainMatchingDrafts([{id:'havan'},{id:'sikh-kirtan'}],items,'Religious','sikh'),[{id:'sikh-kirtan'}]);
+ assert.deepEqual(matchingCelebrations(items,'Religious','hindu').map(item=>item.id),['havan']);
+ assert.deepEqual(retainMatchingDrafts([],items,'Weddings',''),[]);
+});

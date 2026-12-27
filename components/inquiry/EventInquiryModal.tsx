@@ -33,7 +33,6 @@ import {
 } from 'lucide-react-native';
 import { createEventInquiry, fetchCustomerProfile } from '../../services/api';
 import { VellureInputField } from '../ui/VellureInputField';
-import { EVENT_TYPE_OPTIONS as EVENT_TYPES } from '../../constants/eventTypes';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 

@@ -26,3 +26,5 @@ Atelier editorial home sections using `atelierColors` (`constants/theme.ts`) and
    - Selecting any card or picker option invokes `onPlan(prompt)` to pre-fill the editable composer in `/(tabs)/budget` without auto-submitting.
 3. **`HomeWeddingSpotlight({ onPlan }: HomeDiscoveryProps)`**
    - Compact banner (`decor.jpg`, `"WEDDING SPOTLIGHT"`, `"Mehndi & Sangeet"`, `"Plan both functions in one place."`) calling `onPlan('I want to plan a wedding with a mehndi and ladies sangeet')`.
+
+Religious & Cultural traditions is an optional session-only discovery filter: all by default, choices derive from active backend celebration tradition metadata. Filtered Home displays all matching (and universal) categories using shared icon pills; See all and Customize pickers share the filter and can reset to All. No personal faith is inferred, written to profile, or sent to an external service. Existing featured editorial photos remain for the default view.

@@ -15,6 +15,7 @@ import {
 import {
   FolderKanban,
   BookmarkCheck,
+  RotateCcw,
 } from 'lucide-react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 
@@ -36,6 +37,9 @@ import {
 import { PLANNER_SERVICES, plannerServiceKeys } from '../../constants/plannerServices';
 import { atelierColors as a, colors, typography } from '../../constants/theme';
 import { BrandWordmark } from '../../components/ui/LuxuryLayout';
+import { getSelectedCity, subscribeSelectedLocation } from '../../services/locationStore';
+import { FloralCanvas } from '../../components/ui/FloralCanvas';
+import { PlannerStarterIdeas } from '../../components/budget/PlannerStarterIdeas';
 
 // Reusable Components
 import { ConversationalAiInput, AiSubmitPayload } from '../../components/ui/ConversationalAiInput';
@@ -68,6 +72,9 @@ export default function BudgetScreen() {
 
   // Parsing & State
   const [currentPrompt, setCurrentPrompt] = useState(DEFAULT_PROMPT);
+  const [templateCategoryId,setTemplateCategoryId]=useState<string|undefined>();
+  const [currentLocationCity,setCurrentLocationCity]=useState(getSelectedCity);
+  useEffect(()=>subscribeSelectedLocation(location=>setCurrentLocationCity(location.city)),[]);
   const [parsedPlan, setParsedPlan] = useState<ParsedEventPlan>(() =>
     parseNaturalLanguagePrompt(DEFAULT_PROMPT, 'Patiala')
   );
@@ -93,6 +100,7 @@ export default function BudgetScreen() {
 
   // Modals state
   const [showValidationSheet, setShowValidationSheet] = useState(false);
+  const [starterDraft,setStarterDraft]=useState<Partial<QuickValidationValues>|undefined>();
 
 
 
@@ -228,6 +236,7 @@ export default function BudgetScreen() {
     setQuestionField('');
     setPlannerError('');
     setCurrentPrompt('');
+    setTemplateCategoryId(undefined);
     setLastMessage('');
     setCategories([]);
     setPlannerEvidence(null);
@@ -238,7 +247,9 @@ export default function BudgetScreen() {
 
   // Handle Conversational Submit
   const handlePromptSubmit = (payload: AiSubmitPayload) => {
+    if(payload.structured){setCurrentPrompt('');setComposerVersion(v=>v+1);handleApplyValidation(payload.structured,payload.prompt);return;}
     setLastMessage(payload.prompt);
+    setTemplateCategoryId(undefined);
     setCurrentPrompt('');
     setComposerVersion(v => v + 1);
     const parsed = parseNaturalLanguagePrompt(payload.prompt, payload.city || parsedPlan.city);
@@ -265,9 +276,10 @@ export default function BudgetScreen() {
   };
 
   // Handle Quick Validation Updates
-  const handleApplyValidation = (updated: QuickValidationValues) => {
+  const handleApplyValidation = (updated: QuickValidationValues,sourcePrompt?:string) => {
+    setTemplateCategoryId(undefined);setStarterDraft(undefined);
     const newPlan: ParsedEventPlan = {
-      ...parsedPlan,
+      ...parsedPlan,rawPrompt:sourcePrompt??parsedPlan.rawPrompt,
       eventType: updated.eventType,categoryId:updated.categoryId,styleId:updated.styleId,
       city: updated.city,
       guestCount: updated.guestCount,
@@ -342,7 +354,7 @@ export default function BudgetScreen() {
   }
 
   return (
-    <View style={styles.screen}>
+    <FloralCanvas coverage="page" style={styles.screen}>
       <ScrollView
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
@@ -351,9 +363,10 @@ export default function BudgetScreen() {
         {/* ──── 1. HEADER & PRODUCT HERO ──── */}
         <View style={styles.header}>
           <BrandWordmark compact />
-          <Text accessibilityRole="header" style={styles.headerTitle}>Plan with AI</Text>
-
-          {lastMessage || categories.length ? <VellureButton variant="text" onPress={startOver} disabled={isGenerating} style={{alignSelf:'flex-start'}}><Text style={styles.conversationLabel}>Start a new plan</Text></VellureButton> : null}
+          <View style={styles.headerRow}>
+            <Text accessibilityRole="header" style={styles.headerTitle}>Plan with AI</Text>
+            {lastMessage || categories.length ? <VellureButton accessibilityLabel="Start a new plan" onPress={startOver} disabled={isGenerating} style={styles.newPlan}><RotateCcw size={14} color={a.accent} strokeWidth={1.7}/><Text style={styles.newPlanText}>New plan</Text></VellureButton> : null}
+          </View>
         </View>
 
         {/* ──── 2. CONVERSATIONAL AI PROMPT BOX ──── */}
@@ -369,14 +382,19 @@ export default function BudgetScreen() {
         <View style={styles.promptWrap}>
           <ConversationalAiInput
             key={composerVersion} initialText={resolvedPrompt} isReply={Boolean(question)}
-            currentCity={parsedPlan.city}
-            onCustomize={() => setShowValidationSheet(true)}
+            currentCity={parsedPlan.city} templateCategoryId={templateCategoryId}
+            onCustomize={draft=>{setStarterDraft(draft);setShowValidationSheet(true);}}
+            onClear={()=>{setCurrentPrompt('');setTemplateCategoryId(undefined);setStarterDraft(undefined);}}
             busy={isGenerating}
             onSubmit={handlePromptSubmit}
           />
         </View>
 
         {/* ──── 3. AI STRUCTURED INTERPRETATION CARD ──── */}
+        {!lastMessage && !categories.length && !question && !plannerError && !isGenerating && !brief.current && (
+          <PlannerStarterIdeas city={params.city||currentLocationCity} onChoose={(example,id)=>{setTemplateCategoryId(id);setCurrentPrompt(example);setComposerVersion(version=>version+1);}} />
+        )}
+
         {(categories.length > 0 && !question && !plannerError) && <AiInterpretationCard
           plan={parsedPlan}
           onEditPress={() => setShowValidationSheet(true)}
@@ -433,13 +451,14 @@ export default function BudgetScreen() {
           theme: currentPrompt.trim() || parsedPlan.confirmedDetails ? parsedPlan.theme : "",
           date: parsedPlan.eventDate || '',
           requiredServices: brief.current || parsedPlan.confirmedDetails ? parsedPlan.requiredServices : [],
+          ...starterDraft,
         }}
 
-        onClose={() => setShowValidationSheet(false)}
+        onClose={() => {setShowValidationSheet(false);setStarterDraft(undefined);}}
         onApply={handleApplyValidation}
       />
 
-    </View>
+    </FloralCanvas>
   );
 }
 
@@ -467,6 +486,9 @@ const styles = StyleSheet.create({
   },
   header: { paddingTop: 22, paddingHorizontal: 16, marginBottom: 4, gap: 4 },
   brand: { color: colors.primary, fontFamily: typography.serif, fontSize: 25, marginBottom: 15 },
+  headerRow:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8},
+  newPlan:{flexDirection:'row',alignItems:'center',gap:6,minHeight:39,paddingHorizontal:11,borderRadius:20,borderColor:a.line,borderWidth:1,backgroundColor:a.surface},
+  newPlanText:{fontFamily:typography.medium,fontSize:12,color:a.accent},
   headerTitle: { color: a.ink, fontSize: 28, lineHeight: 34, fontFamily: typography.medium },
   headerSubtitle: { color: colors.textSecondary, fontSize: 15, lineHeight: 22, fontFamily: typography.sans },
   conversation: { marginHorizontal: 16, marginTop: 12, padding: 13, gap: 5, borderRadius: 12, borderColor: a.line, borderWidth: 1, backgroundColor: a.surface },

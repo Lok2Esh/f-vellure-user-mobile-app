@@ -74,3 +74,5 @@ Exports two components:
 - **Behavior**: Requires typing `DELETE` (case-insensitive) to enable `"Delete Permanently"`, then invokes `onAccountDeleted()`.
 
 **Shared city selector:** EditProfileModal and SavedLocationsModal use VellureCityField; the state comes from the selected city rather than arbitrary typed text. Existing forms still own persistence.
+
+Celebration interests now use API-backed VellureCelebrationPill and active catalogue options, with no default event or faith selected. Other preference dimensions retain their existing controls.

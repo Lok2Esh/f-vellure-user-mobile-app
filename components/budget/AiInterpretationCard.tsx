@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { CalendarDays, MapPin, Users } from 'lucide-react-native';
+import { CalendarDays, MapPin, Users, SlidersHorizontal } from 'lucide-react-native';
 import { atelierColors as a, typography } from '../../constants/theme';
 import { VellureButton } from '../ui/VellureControls';
 import type { ParsedEventPlan } from '../../services/aiParser';
@@ -24,6 +24,11 @@ export function AiInterpretationCard({plan,onEditPress}:AiInterpretationCardProp
       <View style={styles.fact}><Users size={13} color={a.muted}/><Text style={styles.value}>{number.format(plan.guestCount)} guests</Text></View>
       <View style={styles.fact}><CalendarDays size={13} color={a.muted}/><Text style={styles.value}>{Number.isFinite(eventDate)?date.format(eventDate):'Date not set'}</Text></View>
     </View>
+    {!!plan.requiredServices.length&&<View style={styles.services}>
+      <View style={styles.top}><Text style={styles.serviceHeading}>Services in this plan</Text><VellureButton accessibilityLabel="Review and edit selected services" onPress={onEditPress} style={styles.serviceEdit}><SlidersHorizontal size={14} color={a.accent}/><Text style={styles.editLabel}>Edit services</Text></VellureButton></View>
+      <View style={styles.facts}>{plan.requiredServices.map(name=><View key={name} style={styles.fact}><Text style={styles.value}>{name}</Text></View>)}</View>
+      <Text style={styles.serviceHint}>Keep, add or remove services before saving or contacting vendors.</Text>
+    </View>}
   </View>;
 }
 const styles=StyleSheet.create({
@@ -35,6 +40,7 @@ const styles=StyleSheet.create({
   facts:{flexDirection:'row',flexWrap:'wrap',gap:6},
   fact:{flexDirection:'row',alignItems:'center',gap:5,paddingHorizontal:8,paddingVertical:6,borderRadius:7,borderWidth:1,borderColor:a.line,backgroundColor:a.background},
   value:{color:a.muted,fontFamily:typography.sans,fontSize:12,lineHeight:16},
+  services:{borderTopWidth:1,borderColor:a.line,paddingTop:8,gap:6},serviceHeading:{fontFamily:typography.medium,fontSize:13,color:a.ink},serviceEdit:{minHeight:38,flexDirection:'row',gap:5,alignItems:'center',paddingHorizontal:6},serviceHint:{fontFamily:typography.sans,fontSize:11,lineHeight:15,color:a.muted},
   edit:{minHeight:44,paddingHorizontal:8,justifyContent:'center'},
   editLabel:{color:a.accent,fontFamily:typography.medium,fontSize:12}
 });

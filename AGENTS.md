@@ -80,3 +80,9 @@ Reuse VellureDateField and VellureCityField from components/ui for date and city
 - **Documentation is part of Definition of Done:** In the same change that modifies behavior, update the nearest existing named module Markdown (UI.md, BUDGET.md, PROFILE.md, etc.), and parent index only when component/contract changes. State purpose, reusable interface, source-of-truth, interactions, validation, API contract, limitations and test status. Do not make duplicate COMPONENTS.md files or stale promises; record unfinished work explicitly.
 
 Theme catalogue records must include applicable celebration IDs. Customer picker passes selected backend category ID; changing category clears the old optional style to avoid mismatches. Only admin can change associations; never filter by arbitrary visible label.
+
+Plan idle-state help must use supported backend catalogue data; templates may populate composer only, never submit/guess customer details. Customer explicitly enters guest count and budget; More reuses the existing celebration selector. Reuse FloralCanvas for full-page floral styling, keep decorative work noninteractive and other screens unchanged.
+
+Celebration presentation: reusable icon pills and catalogue-supplied iconKey, group paths and traditions metadata. Discovery filters are optional, default All, and never infer or persist personal religion. General events remain available in every filter; no frontend business-option lists.
+
+Celebration catalogue groups use consistent root typography and nested subheadings through VellureCelebrationGroups. Offer customer-bookable private/home event activities, not generic religious observances or institutional festivals.

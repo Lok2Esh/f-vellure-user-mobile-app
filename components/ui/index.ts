@@ -20,3 +20,11 @@ export * from './VellureCelebrationField';
 export * from './VellureThemeField';
 
 export * from './CatalogueState';
+export * from './VellureIconPill';
+
+export * from './VellureCelebrationPill';
+export * from './celebrationIcons';
+
+export * from './CelebrationTraditionFilter';
+
+export * from './VellureCelebrationGroups';

@@ -32,7 +32,6 @@ import { VellureButton, VellureFieldTrigger } from '../ui/VellureControls';
 import { PriceDisplay } from '../ui/PriceDisplay';
 import { VellureCelebrationField } from '../ui/VellureCelebrationField';
 import { VellureCityField } from '../ui/VellureCityField';
-import { EVENT_TYPE_OPTIONS as CELEBRATION_TYPES } from '../../constants/eventTypes';
 import {
   CustomPackage,
   getAllCustomPackages,

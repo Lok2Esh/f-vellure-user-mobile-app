@@ -38,3 +38,9 @@ Master directory index and root template helper reference for `components/`.
 Use VellureThemeField for optional fixed event aesthetics, CityPickerModal for Fold city selection, PlannerServiceChoices for always-visible grouped services, VenueChoices(form) for compact venue rows.
 
 - Shared canonical controlled inputs: VellureDateField, VellureCityField, VellureCelebrationField, VellureThemeField in ui/; ThemeImageComposition and ThemeImageLightbox render approved Storyboard and same-theme enlarged image slider. CatalogueState represents backend read status. PlannerServiceChoices in budget/ is a visible grouped multi-select; do not invent a new per-page equivalent.
+
+PlannerStarterIdeas (budget/) provides editable example briefs and the three-step guide for the new/untouched Plan page. It reads active celebration and city catalogues, makes no planner requests until the user explicitly sends a prompt.
+
+VellureIconPill (ui/) is the canonical icon-plus-label selectable pill, including active state and accessible label; reuse for this interaction context.
+
+Use VellureCelebrationPill / celebrationIcons for category-specific selectable icons everywhere. VellureCelebrationField and CelebrationTypePickerModal are the single shared field/picker; use backend records and stable IDs.

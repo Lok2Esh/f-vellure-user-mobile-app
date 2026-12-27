@@ -15,7 +15,9 @@ import {
 import { X, Sparkles, Check, RotateCcw, Info } from 'lucide-react-native';
 import { CustomerPreferences, saveUserPreferences } from '../../services/api';
 import { colors } from '../../constants/theme';
-import { EVENT_TYPE_OPTIONS } from '../../constants/eventTypes';
+import {useCatalogue} from '../../services/catalogue';
+import {VellureCelebrationGroups} from '../ui/VellureCelebrationGroups';
+import {CatalogueState} from '../ui/CatalogueState';
 
 interface EventPreferencesModalProps {
   visible: boolean;
@@ -64,10 +66,10 @@ export function EventPreferencesModal({
   onClose,
   onSaved,
 }: EventPreferencesModalProps) {
-  const [selectedEventTypes, setSelectedEventTypes] = useState<string[]>(['Wedding', 'Reception']);
+  const [selectedEventTypes, setSelectedEventTypes] = useState<string[]>([]);
   const [selectedVenueStyle, setSelectedVenueStyle] = useState<string>('Heritage Palace & Haveli');
   const [selectedDietary, setSelectedDietary] = useState<string[]>(['Pure Vegetarian Feasts', 'Multi-Cuisine Feasts']);
-  const [selectedCeremonies, setSelectedCeremonies] = useState<string[]>(['Sikh Traditions (Anand Karaj)']);
+  const [selectedCeremonies, setSelectedCeremonies] = useState<string[]>([]);
   const [selectedServices, setSelectedServices] = useState<string[]>([
     'Grand Venues',
     'Artisanal Catering',
@@ -75,6 +77,7 @@ export function EventPreferencesModal({
     'Cinematic Photography',
   ]);
   const [isSaving, setIsSaving] = useState(false);
+  const celebrations=useCatalogue('celebrations',visible);
 
   const toggleArrayItem = (list: string[], setList: (l: string[]) => void, item: string) => {
     if (list.includes(item)) {
@@ -85,10 +88,10 @@ export function EventPreferencesModal({
   };
 
   const handleReset = () => {
-    setSelectedEventTypes(['Wedding']);
+    setSelectedEventTypes([]);
     setSelectedVenueStyle('Heritage Palace & Haveli');
     setSelectedDietary(['Pure Vegetarian Feasts']);
-    setSelectedCeremonies(['Prefer not to specify']);
+    setSelectedCeremonies([]);
     setSelectedServices(['Grand Venues', 'Artisanal Catering']);
   };
 
@@ -138,21 +141,7 @@ export function EventPreferencesModal({
             {/* 1. Event Types */}
             <Text style={styles.sectionHeading}>Celebration Types of Interest</Text>
             <View style={styles.chipsWrap}>
-              {EVENT_TYPE_OPTIONS.map((item) => {
-                const isSelected = selectedEventTypes.includes(item);
-                return (
-                  <VellureButton
-                    key={item}
-                    style={[styles.chip, isSelected && styles.chipActive]}
-                    onPress={() => toggleArrayItem(selectedEventTypes, setSelectedEventTypes, item)}
-                    activeOpacity={0.75}
-                  >
-                    <Text style={[styles.chipText, isSelected && styles.chipTextActive]}>
-                      {item}
-                    </Text>
-                  </VellureButton>
-                );
-              })}
+              {celebrations.loading||celebrations.error||!celebrations.items.length?<CatalogueState loading={celebrations.loading} error={celebrations.error} retry={celebrations.retry} empty="No supported celebrations available."/>:<VellureCelebrationGroups items={celebrations.items} selected={selectedEventTypes} onSelect={item=>toggleArrayItem(selectedEventTypes,setSelectedEventTypes,item.name)}/>}
             </View>
 
             {/* 2. Venue Style */}
@@ -245,7 +234,7 @@ export function EventPreferencesModal({
               <VellureButton
                 style={styles.saveBtn}
                 onPress={handleSave}
-                disabled={isSaving}
+                disabled={isSaving||celebrations.loading||Boolean(celebrations.error)||!celebrations.items.length}
                 activeOpacity={0.88}
               >
                 {isSaving ? (
