@@ -21,7 +21,7 @@ export function PlannerStarterIdeas({city,onChoose}: {city:string;onChoose:(prom
  const celebrations=useCatalogue('celebrations',true);
  const cities=useCatalogue('cities',true);
  const [showMore,setShowMore]=useState(false);
- const [scope,setScope]=useState<{name:string;id:string}|null>(null);
+ const [scope,setScope]=useState<{name?:string;id?:string}|null>(null);
  const preferred=['wedding','birthday','corporate'];
  const tradition=useCelebrationTradition();
  const items=filterCelebrations(celebrations.items,tradition).filter(item=>preferred.includes(item.id)).sort((l,r)=>preferred.indexOf(l.id)-preferred.indexOf(r.id));
@@ -37,11 +37,11 @@ export function PlannerStarterIdeas({city,onChoose}: {city:string;onChoose:(prom
    {celebrations.loading||cities.loading||celebrations.error||cities.error||!celebrations.items.length?<CatalogueState loading={celebrations.loading||cities.loading} error={celebrations.error||cities.error} empty="No planning examples available right now." retry={()=>{celebrations.retry();cities.retry();}}/>:
      <View style={st.cards}><View style={st.chipRow}><ScrollView horizontal showsHorizontalScrollIndicator={false} style={{flex:1,minWidth:0}} contentContainerStyle={st.chips}>{items.map(item=>
        <VellureCelebrationPill key={item.id} item={item} label={item.id==='corporate'&&item.name==='Corporate Event'?'Corporate':item.name} accessibilityLabel={'Use '+item.name+' prompt'} accessibilityHint="Fills an editable complete event brief" onPress={()=>choose(item.name,item.id)}/>
-     )}</ScrollView><VellureIconPill label="More" Icon={ChevronDown} accessibilityLabel="More celebrations" onPress={()=>setShowMore(true)}/></View>
+     )}</ScrollView><VellureIconPill label="More" Icon={ChevronDown} accessibilityLabel="More celebrations" onPress={()=>setScope({})}/></View>
      <Text style={st.note}>{location?'Using '+location+' as your city. ':''}Complete the highlighted event details in your brief.</Text>
      </View>}
-   <CelebrationTypePickerModal visible={showMore} onClose={()=>setShowMore(false)} onSelect={choose}/>
-   <CelebrationScopePreview visible={!!scope} initialCategoryId={scope?.id} initialCity={location||""} onClose={()=>setScope(null)} onSingle={()=>{if(scope)fill(scope.name,scope.id);}}/>
+   <CelebrationTypePickerModal visible={showMore} onClose={()=>setShowMore(false)} onSelect={fill}/>
+   <CelebrationScopePreview visible={!!scope} initialCategoryId={scope?.id} initialCity={location||""} onClose={()=>setScope(null)} onSingle={()=>{if(scope?.name&&scope.id)fill(scope.name,scope.id);else setShowMore(true);}}/>
    <View style={st.guide}>
      <View style={st.guideHeader}><Text style={st.guideTitle}>How it works</Text><Text style={st.guideKicker}>3 SIMPLE STEPS</Text></View>
      <View style={st.steps}><View pointerEvents="none" style={st.railLine}/>{steps.map(step=><View key={step.number} style={st.step}>
