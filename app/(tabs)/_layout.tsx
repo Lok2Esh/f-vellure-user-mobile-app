@@ -1,14 +1,13 @@
 import React from 'react';
 import { Tabs } from 'expo-router';
-import { useColorScheme } from '@/components/useColorScheme';
+import { StyleSheet, Text } from 'react-native';
 import { Home, CalendarDays, Compass, Heart, UserRound } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, typography } from '../../constants/theme';
 
-const inactive = '#8F8186';
+const inactive = colors.textSecondary;
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
   const insets = useSafeAreaInsets();
 
   return (
@@ -18,19 +17,15 @@ export default function TabLayout() {
         tabBarInactiveTintColor: inactive,
         headerShown: false,
         tabBarShowLabel: true,
-        tabBarLabelStyle: {
-          fontFamily: typography.sans,
-          fontSize: 10,
-          fontWeight: '600',
-          marginBottom: 2,
-        },
+        tabBarLabelPosition: 'below-icon',
+        tabBarItemStyle: { paddingVertical: 3 },
         tabBarStyle: {
           backgroundColor: colors.surfaceCard,
           borderTopWidth: 1,
           borderTopColor: colors.borderLight,
-          height: 62 + insets.bottom,
-          paddingBottom: insets.bottom > 0 ? insets.bottom : 8,
-          paddingTop: 8,
+          height: 67 + insets.bottom,
+          paddingBottom: insets.bottom,
+          paddingTop: 3,
           elevation: 12,
           shadowColor: colors.wineDark,
           shadowOffset: { width: 0, height: -4 },
@@ -42,35 +37,35 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
+          title: 'Home', tabBarLabel: ({color}) => <Text style={[navigation.label, {color}]} numberOfLines={1}>Home</Text>,
           tabBarIcon: ({ color, size }) => <Home size={size - 3} color={color} strokeWidth={1.8} />,
         }}
       />
       <Tabs.Screen
         name="budget"
         options={{
-          title: 'Plan',
+          title: 'Plan', tabBarLabel: ({color}) => <Text style={[navigation.label, {color}]} numberOfLines={1}>Plan</Text>,
           tabBarIcon: ({ color, size }) => <CalendarDays size={size - 3} color={color} strokeWidth={1.8} />,
         }}
       />
       <Tabs.Screen
         name="vendors"
         options={{
-          title: 'Explore',
+          title: 'Vendors', tabBarLabel: ({color}) => <Text style={[navigation.label, {color}]} numberOfLines={1}>Vendors</Text>,
           tabBarIcon: ({ color, size }) => <Compass size={size - 3} color={color} strokeWidth={1.8} />,
         }}
       />
       <Tabs.Screen
         name="plans"
         options={{
-          title: 'Saved',
+          title: 'Saved', tabBarLabel: ({color}) => <Text style={[navigation.label, {color}]} numberOfLines={1}>Saved</Text>,
           tabBarIcon: ({ color, size }) => <Heart size={size - 3} color={color} strokeWidth={1.8} />,
         }}
       />
       <Tabs.Screen
         name="profile"
         options={{
-          title: 'More',
+          title: 'More', tabBarLabel: ({color}) => <Text style={[navigation.label, {color}]} numberOfLines={1}>More</Text>,
           tabBarIcon: ({ color, size }) => <UserRound size={size - 3} color={color} strokeWidth={1.8} />,
         }}
       />
@@ -85,3 +80,5 @@ export default function TabLayout() {
 }
 
 
+
+const navigation = StyleSheet.create({label:{fontFamily:typography.medium,fontSize:11,lineHeight:16,textAlign:'center',paddingBottom:1}});

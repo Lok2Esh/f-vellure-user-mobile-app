@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React,
@@ -84,7 +85,7 @@ export function AddServiceSheet({ visible, onClose, onAddService }: AddServiceSh
               <Text style={styles.subtitle}>Select celebration service & allocate budget</Text>
             </View>
             <VellureButton onPress={onClose} style={styles.closeBtn}>
-              <X size={18} color="#2D2025" />
+              <X size={18} color={legacyColorValues["palette-legacy-9d46466d1d"]} />
             </VellureButton>
           </View>
 
@@ -170,7 +171,7 @@ export function AddServiceSheet({ visible, onClose, onAddService }: AddServiceSh
             />
 
             <VellureButton style={styles.addBtn} onPress={handleConfirm} activeOpacity={0.88}>
-              <Plus size={15} color="#FFFFFF" strokeWidth={2.5} />
+              <Plus size={15} color={legacyColorValues["palette-legacy-f2074b6cef"]} strokeWidth={2.5} />
               <Text style={styles.addBtnText}>Add Service to Plan</Text>
             </VellureButton>
           </ScrollView>
@@ -183,11 +184,11 @@ export function AddServiceSheet({ visible, onClose, onAddService }: AddServiceSh
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(20, 10, 15, 0.65)',
+    backgroundColor: legacyColorValues["palette-legacy-a8f7ed0781"],
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderTopLeftRadius: 26,
     borderTopRightRadius: 26,
     padding: 20,
@@ -200,12 +201,12 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   title: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 17,
     fontWeight: '900',
   },
   subtitle: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '500',
     marginTop: 1,
@@ -219,25 +220,25 @@ const styles = StyleSheet.create({
   searchBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 12,
     paddingHorizontal: 12,
     height: 42,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     marginBottom: 10,
   },
   searchInput: {
     flex: 1,
     marginLeft: 8,
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 12,
     fontWeight: '600',
     outlineStyle: 'none',
     outlineWidth: 0,
   } as any,
   inputLabel: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 10,
     fontWeight: '800',
     textTransform: 'uppercase',
@@ -253,21 +254,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 10,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   catChipActive: {
-    backgroundColor: '#641E3D',
-    borderColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
+    borderColor: legacyColorValues["palette-legacy-6f46d9113a"],
   },
   catChipText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '700',
   },
   catChipTextActive: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontWeight: '800',
   },
   reqRow: {
@@ -278,46 +279,46 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: 8,
     borderRadius: 10,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   reqPillActive: {
-    backgroundColor: '#641E3D',
-    borderColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
+    borderColor: legacyColorValues["palette-legacy-6f46d9113a"],
   },
   reqPillText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 10,
     fontWeight: '800',
   },
   reqPillTextActive: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
   },
   input: {
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 12,
     paddingHorizontal: 12,
     height: 42,
     fontSize: 12,
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontWeight: '600',
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     outlineStyle: 'none',
     outlineWidth: 0,
   } as any,
   descInput: {
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 12,
     padding: 12,
     fontSize: 12,
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     minHeight: 56,
     textAlignVertical: 'top',
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     marginBottom: 14,
     outlineStyle: 'none',
     outlineWidth: 0,
@@ -326,14 +327,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
     paddingVertical: 13,
     borderRadius: 14,
     gap: 6,
     marginTop: 6,
   },
   addBtnText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 12,
     fontWeight: '900',
   },

@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import React from 'react';
 import { View, ViewProps, StyleSheet, StyleProp, ViewStyle, Platform } from 'react-native';
 import { colors } from '../../constants/theme';
@@ -65,7 +66,7 @@ const variantStyles = StyleSheet.create({
     borderColor: colors.borderLight,
     ...Platform.select({
       ios: {
-        shadowColor: '#2D2025',
+        shadowColor: legacyColorValues["palette-legacy-9d46466d1d"],
         shadowOffset: { width: 0, height: 3 },
         shadowOpacity: 0.06,
         shadowRadius: 10,
@@ -84,14 +85,14 @@ const variantStyles = StyleSheet.create({
     borderColor: colors.borderMedium,
   },
   champagne: {
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderWidth: 1,
-    borderColor: '#E8DCC8',
+    borderColor: legacyColorValues["palette-legacy-39ad944c8e"],
   },
   tinted: {
-    backgroundColor: '#FCF8F2',
+    backgroundColor: legacyColorValues["palette-legacy-2ef3e4be99"],
     borderWidth: 1,
-    borderColor: 'rgba(210, 173, 107, 0.3)',
+    borderColor: legacyColorValues["palette-legacy-7a82f3ddb9"],
   },
   flat: {
     backgroundColor: colors.surfaceCard,

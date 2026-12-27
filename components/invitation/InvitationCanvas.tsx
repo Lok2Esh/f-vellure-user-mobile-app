@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Defs, G, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
@@ -102,7 +103,7 @@ export function InvitationCanvas({ draft, showSafeZoneOverlay = false }: Invitat
           style={[
             styles.detailsCapsule,
             {
-              backgroundColor: 'rgba(255, 255, 255, 0.45)',
+              backgroundColor: legacyColorValues["palette-legacy-9cc55b664e"],
               borderColor: `${palette.accent}55`,
             },
           ]}
@@ -154,7 +155,7 @@ function InvitationArtwork({ draft }: { draft: InvitationDraft }) {
       <Defs>
         <LinearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
           <Stop offset="0%" stopColor={accent} stopOpacity="0.9" />
-          <Stop offset="50%" stopColor="#E9D6B0" stopOpacity="1" />
+          <Stop offset="50%" stopColor={legacyColorValues["palette-legacy-4de647afa8"]} stopOpacity="1" />
           <Stop offset="100%" stopColor={accent} stopOpacity="0.8" />
         </LinearGradient>
       </Defs>
@@ -348,7 +349,7 @@ function BottomMotifSeal({
         <Path d={`M154 ${cy}C158 ${cy + 9} 182 ${cy + 9} 186 ${cy}C175 ${cy + 2} 165 ${cy + 2} 154 ${cy}Z`} fill={accent} />
         {/* Jyoti (Flame) */}
         <Path d={`M170 ${cy - 12}C167 ${cy - 7} 166 ${cy - 2} 170 ${cy}C174 ${cy - 2} 173 ${cy - 7} 170 ${cy - 12}Z`} fill={primary} />
-        <Circle cx="170" cy={cy - 5} r="1.8" fill="#F8DE95" />
+        <Circle cx="170" cy={cy - 5} r="1.8" fill={legacyColorValues["palette-legacy-ce5d9acf38"]} />
       </G>
     );
   }
@@ -434,9 +435,9 @@ const styles = StyleSheet.create({
   },
   textSafeZoneDebug: {
     borderWidth: 1,
-    borderColor: 'rgba(201, 153, 88, 0.65)',
+    borderColor: legacyColorValues["palette-legacy-7014bb25c5"],
     borderStyle: 'dashed',
-    backgroundColor: 'rgba(201, 153, 88, 0.04)',
+    backgroundColor: legacyColorValues["palette-legacy-4cbdca57ce"],
     borderRadius: 14,
   },
   crestRow: {
@@ -578,11 +579,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
     paddingVertical: 3,
     borderRadius: 6,
-    backgroundColor: '#351825',
+    backgroundColor: legacyColorValues["palette-legacy-de2432777c"],
     zIndex: 10,
   },
   safeZoneGuideText: {
-    color: '#F4E2C7',
+    color: legacyColorValues["palette-legacy-e537a2d3b9"],
     fontSize: 6.8,
     fontWeight: '800',
     letterSpacing: 0.6,

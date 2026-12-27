@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React,
@@ -57,7 +58,7 @@ export function VendorPackDetailModal({ visible, onClose, pack, guestCount }: Ve
             <View className="flex-row justify-between items-start mb-6">
               <View>
                 <View className="bg-[#FEF5E8] px-3 py-1 rounded-full self-start flex-row items-center mb-2">
-                  <Sparkles size={10} color="#D2AD6B" strokeWidth={3} />
+                  <Sparkles size={10} color={legacyColorValues["palette-legacy-84966afa5b"]} strokeWidth={3} />
                   <Text className="text-[#9A8F65] text-[10px] font-bold uppercase tracking-wider ml-1">{pack.tag}</Text>
                 </View>
                 <Text className="text-[#1A1A1A] text-[24px] font-serif font-bold">{pack.name}</Text>
@@ -66,7 +67,7 @@ export function VendorPackDetailModal({ visible, onClose, pack, guestCount }: Ve
                 onPress={onClose}
                 className="bg-[#F1E8DB] w-10 h-10 rounded-full items-center justify-center"
               >
-                <X size={20} color="#641E3D" />
+                <X size={20} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
               </VellureButton>
             </View>
 
@@ -76,7 +77,7 @@ export function VendorPackDetailModal({ visible, onClose, pack, guestCount }: Ve
               </Text>
 
               <View className="flex-row items-center mb-5">
-                <Award size={18} color="#D2AD6B" strokeWidth={1.5} />
+                <Award size={18} color={legacyColorValues["palette-legacy-84966afa5b"]} strokeWidth={1.5} />
                 <Text className="text-[#1A1A1A] text-[16px] font-serif font-bold ml-2">Included Vendors & Services</Text>
               </View>
 
@@ -107,7 +108,7 @@ export function VendorPackDetailModal({ visible, onClose, pack, guestCount }: Ve
               activeOpacity={0.88}
             >
               <Text className="text-white text-[15px] font-bold tracking-[0.8px] uppercase mr-2">Inquire This Package</Text>
-              <ArrowRight size={16} color="#FFFFFF" />
+              <ArrowRight size={16} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
             </VellureButton>
           </View>
         </View>

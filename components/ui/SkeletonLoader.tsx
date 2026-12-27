@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import React, { useEffect, useRef } from 'react';
 import { View, Animated, StyleSheet, Dimensions, StyleProp, ViewStyle } from 'react-native';
 
@@ -72,14 +73,14 @@ export function VendorCardSkeleton() {
 
 const styles = StyleSheet.create({
   skeletonBase: {
-    backgroundColor: '#EBDDC9',
+    backgroundColor: legacyColorValues["palette-legacy-1024a3df0b"],
   },
   cardSkeleton: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 22,
     padding: 14,
     borderWidth: 1,
-    borderColor: '#EFE5D5',
+    borderColor: legacyColorValues["palette-legacy-46b239e6b5"],
     marginBottom: 16,
   },
   contentSkeleton: {

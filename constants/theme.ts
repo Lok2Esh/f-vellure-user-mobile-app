@@ -1,50 +1,64 @@
+import { legacyColorValues } from '../design-system/colors.generated';
 /**
  * Vellure Design System Tokens
  * Luxury Indian Event Planning & Marketplace Identity
  */
 
-import { Platform } from 'react-native';
+import { colors as tokens } from '../design-system/colors.generated';
 
 export const colors = {
   // Brand Colors
-  primary: '#5B263E',
-  wine: '#6D304A',
-  wineDark: '#3A1727',
-  wineLight: '#A8667D',
-  gold: '#C99958',
-  goldDark: '#A97637',
-  goldLight: '#F4E2C7',
+  primary: tokens.light.accent,
+  wine: legacyColorValues["palette-legacy-9b6cbcd9aa"],
+  wineDark: legacyColorValues["palette-legacy-1d5886e6d4"],
+  wineLight: legacyColorValues["palette-legacy-7a99b8a122"],
+  gold: legacyColorValues["palette-legacy-6e3f06d01c"],
+  goldDark: legacyColorValues["palette-legacy-f53902c657"],
+  goldLight: legacyColorValues["palette-legacy-e537a2d3b9"],
 
   // Surfaces & Backgrounds
-  cream: '#FBF7F2',
-  surface: '#F8EFEA',
-  surfaceCard: '#FFFDFC',
-  surfaceDark: '#412031',
-  surfaceMuted: '#F1E7E2',
-  blush: '#E9D6D2',
-  blushLight: '#F7EEEA',
+  cream: tokens.light.background,
+  surface: legacyColorValues["palette-legacy-bd1aee02d2"],
+  surfaceCard: tokens.light.surface,
+  surfaceDark: legacyColorValues["palette-legacy-0dfc6eed3d"],
+  surfaceMuted: legacyColorValues["palette-legacy-437e8cbf0b"],
+  blush: legacyColorValues["palette-legacy-45daa3aab1"],
+  blushLight: tokens.light["accent-soft"],
 
   // Text & Typography
-  textPrimary: '#35262D',
-  textSecondary: '#76676D',
-  textMuted: '#A09297',
-  textInverse: '#FFFFFF',   // White text on dark
-  textGold: '#D2AD6B',      // Golden highlight text
+  textPrimary: tokens.light.text,
+  textSecondary: tokens.light.muted,
+  textMuted: legacyColorValues["palette-legacy-3670359446"],
+  textInverse: tokens.light["on-accent"],   // White text on dark
+  textGold: legacyColorValues["palette-legacy-84966afa5b"],      // Golden highlight text
 
   // Borders & Accents
-  borderLight: '#EFE4DE',
-  borderMedium: '#E3D5CE',
-  borderGold: 'rgba(201, 153, 88, 0.38)',
+  borderLight: tokens.light.border,
+  borderMedium: legacyColorValues["palette-legacy-a739f4496a"],
+  borderGold: legacyColorValues["palette-legacy-a5aee4fa40"],
 
   // Semantic Feedback
-  success: '#2F7D62',
-  successLight: '#DCFCE7',
-  warning: '#B7791F',
-  warningLight: '#FEF3C7',
-  error: '#B63A4A',
-  errorLight: '#FEE2E2',
-  info: '#2563EB',
-  infoLight: '#DBEAFE',
+  success: legacyColorValues["palette-legacy-250529f8a9"],
+  successLight: legacyColorValues["palette-legacy-64033be9a6"],
+  warning: legacyColorValues["palette-legacy-f145dd92a3"],
+  warningLight: legacyColorValues["palette-legacy-5106142d0d"],
+  error: legacyColorValues["palette-legacy-79116b8f08"],
+  errorLight: legacyColorValues["palette-legacy-4b54505300"],
+  info: legacyColorValues["palette-legacy-e7b00c296b"],
+  infoLight: legacyColorValues["palette-legacy-b1925ae209"],
+};
+
+/** Home-only Atelier roles sourced from the canonical global palette. */
+export const atelierColors = {
+  background: legacyColorValues['palette-atelier-background'],
+  surface: legacyColorValues['palette-atelier-surface'],
+  ink: legacyColorValues['palette-atelier-ink'],
+  muted: legacyColorValues['palette-atelier-muted'],
+  accent: legacyColorValues['palette-atelier-accent'],
+  sage: legacyColorValues['palette-atelier-sage'],
+  line: legacyColorValues['palette-atelier-line'],
+  hero: legacyColorValues['palette-atelier-hero'],
+  onAccent: legacyColorValues['palette-atelier-on-accent'],
 };
 
 export const theme = {
@@ -52,9 +66,9 @@ export const theme = {
     background: {
       primary: colors.cream,
       card: colors.surfaceCard,
-      iconContainer: '#FEF6EA',
-      cancelBtn: '#FCF5E8',
-      modalOverlay: 'rgba(0,0,0,0.5)',
+      iconContainer: legacyColorValues["palette-legacy-86aa15ac45"],
+      cancelBtn: legacyColorValues["palette-legacy-ffb90a72bb"],
+      modalOverlay: legacyColorValues["palette-legacy-4c85ca9b71"],
     },
     brand: {
       burgundy: colors.wine,
@@ -68,7 +82,7 @@ export const theme = {
       secondary: colors.textSecondary,
       tertiary: colors.textMuted,
       inverse: colors.textInverse,
-      disabled: '#A7A38B',
+      disabled: legacyColorValues["palette-legacy-d872cd16fa"],
     },
     border: {
       light: colors.borderLight,
@@ -79,8 +93,9 @@ export const theme = {
 };
 
 export const typography = {
-  serif: Platform.select({ ios: 'Georgia', android: 'serif', web: 'Georgia' }),
-  sans: Platform.select({ ios: 'Avenir Next', android: 'sans-serif', web: 'Inter, system-ui, sans-serif' }),
+  serif: 'PlexSerif',
+  sans: 'PlexSans',
+  medium: 'PlexSansMedium',
   titleLarge: { fontSize: 30, lineHeight: 35, fontWeight: '500' as const, letterSpacing: -0.7 },
   titleMedium: { fontSize: 22, lineHeight: 27, fontWeight: '500' as const, letterSpacing: -0.35 },
   titleSmall: { fontSize: 17, lineHeight: 22, fontWeight: '600' as const },
@@ -92,24 +107,26 @@ export const typography = {
 
 export const shadows = {
   subtle: {
-    shadowColor: '#641E3D',
+    shadowColor: legacyColorValues["palette-legacy-6f46d9113a"],
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.05,
     shadowRadius: 6,
     elevation: 2,
   },
   card: {
-    shadowColor: '#641E3D',
+    shadowColor: legacyColorValues["palette-legacy-6f46d9113a"],
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.08,
     shadowRadius: 14,
     elevation: 4,
   },
   luxury: {
-    shadowColor: '#450D23',
+    shadowColor: legacyColorValues["palette-legacy-1efc40d7e8"],
     shadowOffset: { width: 0, height: 12 },
     shadowOpacity: 0.18,
     shadowRadius: 24,
     elevation: 8,
   },
 };
+
+export const designColors = tokens.light;

@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, Pressable, Linking } from 'react-native';
 
@@ -30,11 +31,11 @@ export function PlannerEvidenceCard({ result }: { result: any }) {
 }
 
 const styles = StyleSheet.create({
-  card: { marginHorizontal: 20, marginBottom: 16, padding: 18, backgroundColor: '#FFFDF9', borderRadius: 20, borderWidth: 1, borderColor: '#EFE3CF', gap: 10 },
-  title: { fontSize: 18, fontWeight: '700', color: '#641E3D' },
-  body: { fontSize: 13, lineHeight: 20, color: '#65564E' },
-  label: { fontSize: 13, fontWeight: '600', color: '#49362D' },
-  gap: { fontSize: 13, lineHeight: 20, color: '#8A5A12' },
-  link: { fontSize: 13, color: '#641E3D', fontWeight: '600', paddingVertical: 5 },
-  source: { borderTopWidth: 1, borderTopColor: '#EFE3CF', paddingTop: 10 },
+  card: { marginHorizontal: 20, marginBottom: 16, padding: 18, backgroundColor: legacyColorValues["palette-legacy-904d42db67"], borderRadius: 20, borderWidth: 1, borderColor: legacyColorValues["palette-legacy-17c4bbd304"], gap: 10 },
+  title: { fontSize: 18, fontWeight: '700', color: legacyColorValues["palette-legacy-6f46d9113a"] },
+  body: { fontSize: 13, lineHeight: 20, color: legacyColorValues["palette-legacy-cc19112a06"] },
+  label: { fontSize: 13, fontWeight: '600', color: legacyColorValues["palette-legacy-d51ac62f20"] },
+  gap: { fontSize: 13, lineHeight: 20, color: legacyColorValues["palette-legacy-9d1454bc16"] },
+  link: { fontSize: 13, color: legacyColorValues["palette-legacy-6f46d9113a"], fontWeight: '600', paddingVertical: 5 },
+  source: { borderTopWidth: 1, borderTopColor: legacyColorValues["palette-legacy-17c4bbd304"], paddingTop: 10 },
 });

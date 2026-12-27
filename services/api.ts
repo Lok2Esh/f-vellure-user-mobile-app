@@ -1,5 +1,7 @@
+import { legacyColorValues } from '../design-system/colors.generated';
 import Constants from 'expo-constants';
-import { BudgetPlannerInput, createLocalBudgetPlan } from './localBudgetPlanner';
+export { generateBudgetMatch, PlannerRequestError, plannerCategoryId } from './customerPlanner';
+export type { PlannerBrief, CustomerPlannerResult } from './customerPlanner';
 
 // ============================================================
 // API Service — Strict Database & Plans Workspace Store Mode
@@ -100,35 +102,35 @@ export type EventPlanStatus =
 export const formatPlanStatus = (status: EventPlanStatus): { label: string; bg: string; text: string; border: string } => {
   switch (status) {
     case 'DRAFT':
-      return { label: 'Draft', bg: '#FAF5EC', text: '#8A7A70', border: '#EFE3CF' };
+      return { label: 'Draft', bg: legacyColorValues["palette-legacy-d2b004cafc"], text: legacyColorValues["palette-legacy-1e0d638989"], border: legacyColorValues["palette-legacy-17c4bbd304"] };
     case 'DETAILS_INCOMPLETE':
-      return { label: 'Complete Details', bg: '#FEF3C7', text: '#B45309', border: '#FDE68A' };
+      return { label: 'Complete Details', bg: legacyColorValues["palette-legacy-5106142d0d"], text: legacyColorValues["palette-legacy-13b406d84d"], border: legacyColorValues["palette-legacy-3fd4e05297"] };
     case 'PLANNING':
-      return { label: 'Planning in Progress', bg: '#FAF1E3', text: '#8A6A23', border: '#ECD8B5' };
+      return { label: 'Planning in Progress', bg: legacyColorValues["palette-legacy-de3794af84"], text: legacyColorValues["palette-legacy-33217be296"], border: legacyColorValues["palette-legacy-4646798648"] };
     case 'VENDORS_SHORTLISTED':
-      return { label: 'Vendors Shortlisted', bg: '#EFF6FF', text: '#1D4ED8', border: '#BFDBFE' };
+      return { label: 'Vendors Shortlisted', bg: legacyColorValues["palette-legacy-61eaaf6f10"], text: legacyColorValues["palette-legacy-d139a66934"], border: legacyColorValues["palette-legacy-b9669148c0"] };
     case 'ENQUIRIES_PENDING':
-      return { label: 'Enquiries Pending', bg: '#FDF4FF', text: '#A21CAF', border: '#F5D0FE' };
+      return { label: 'Enquiries Pending', bg: legacyColorValues["palette-legacy-378d49c086"], text: legacyColorValues["palette-legacy-5a3288f78e"], border: legacyColorValues["palette-legacy-80202c8d8e"] };
     case 'ENQUIRIES_SENT':
-      return { label: 'Waiting for Vendors', bg: '#EFF6FF', text: '#2563EB', border: '#BFDBFE' };
+      return { label: 'Waiting for Vendors', bg: legacyColorValues["palette-legacy-61eaaf6f10"], text: legacyColorValues["palette-legacy-e7b00c296b"], border: legacyColorValues["palette-legacy-b9669148c0"] };
     case 'QUOTES_RECEIVED':
-      return { label: 'Quotes Ready', bg: '#DCFCE7', text: '#15803D', border: '#BBF7D0' };
+      return { label: 'Quotes Ready', bg: legacyColorValues["palette-legacy-64033be9a6"], text: legacyColorValues["palette-legacy-7d4ff8ff7b"], border: legacyColorValues["palette-legacy-92cef0afb6"] };
     case 'REVIEWING_QUOTES':
-      return { label: 'Reviewing Quotes', bg: '#DCFCE7', text: '#166534', border: '#86EFAC' };
+      return { label: 'Reviewing Quotes', bg: legacyColorValues["palette-legacy-64033be9a6"], text: legacyColorValues["palette-legacy-e21c21ccc2"], border: legacyColorValues["palette-legacy-52cca7c6db"] };
     case 'READY_TO_BOOK':
-      return { label: 'Ready to Book', bg: '#FAF1E3', text: '#8A6A23', border: '#D2AD6B' };
+      return { label: 'Ready to Book', bg: legacyColorValues["palette-legacy-de3794af84"], text: legacyColorValues["palette-legacy-33217be296"], border: legacyColorValues["palette-legacy-84966afa5b"] };
     case 'BOOKING_REQUESTED':
-      return { label: 'Booking Requested', bg: '#FEF3C7', text: '#92400E', border: '#FDE68A' };
+      return { label: 'Booking Requested', bg: legacyColorValues["palette-legacy-5106142d0d"], text: legacyColorValues["palette-legacy-90b141cff8"], border: legacyColorValues["palette-legacy-3fd4e05297"] };
     case 'CONFIRMED_WITHOUT_PAYMENT':
-      return { label: 'Vendor Confirmed', bg: '#DCFCE7', text: '#15803D', border: '#BBF7D0' };
+      return { label: 'Vendor Confirmed', bg: legacyColorValues["palette-legacy-64033be9a6"], text: legacyColorValues["palette-legacy-7d4ff8ff7b"], border: legacyColorValues["palette-legacy-92cef0afb6"] };
     case 'COMPLETED':
-      return { label: 'Completed', bg: '#F3F4F6', text: '#4B5563', border: '#E5E7EB' };
+      return { label: 'Completed', bg: legacyColorValues["palette-legacy-8c857e7d93"], text: legacyColorValues["palette-legacy-d958fc4683"], border: legacyColorValues["palette-legacy-bfd4f8ffca"] };
     case 'CANCELLED':
-      return { label: 'Cancelled', bg: '#FEE2E2', text: '#B91C1C', border: '#FECACA' };
+      return { label: 'Cancelled', bg: legacyColorValues["palette-legacy-4b54505300"], text: legacyColorValues["palette-legacy-59dbd12595"], border: legacyColorValues["palette-legacy-22028368ab"] };
     case 'ARCHIVED':
-      return { label: 'Archived', bg: '#F3F4F6', text: '#6B7280', border: '#D1D5DB' };
+      return { label: 'Archived', bg: legacyColorValues["palette-legacy-8c857e7d93"], text: legacyColorValues["palette-legacy-66341b70b3"], border: legacyColorValues["palette-legacy-9643a6d44f"] };
     default:
-      return { label: 'In Progress', bg: '#FAF5EC', text: '#8A7A70', border: '#EFE3CF' };
+      return { label: 'In Progress', bg: legacyColorValues["palette-legacy-d2b004cafc"], text: legacyColorValues["palette-legacy-1e0d638989"], border: legacyColorValues["palette-legacy-17c4bbd304"] };
   }
 };
 
@@ -961,28 +963,6 @@ export const saveUserPreferences = async (payload: any) => {
   } catch (err) {
     console.error('Failed to save user preferences:', err);
     throw err;
-  }
-};
-
-export class PlannerRequestError extends Error {
-  constructor(message: string, public questions: string[] = []) { super(message); }
-}
-
-export const generateBudgetMatch = async (payload: BudgetPlannerInput): Promise<any> => {
-  try {
-    const response = await fetchWithTimeout(`${BASE_URL}/budget/generate`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
-    }, 5000);
-    const result = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      const questions = Array.isArray(result.clarificationQuestions) ? result.clarificationQuestions : [];
-      if (questions.length) throw new PlannerRequestError(result.error || 'More event details are needed.', questions);
-      throw new Error(result.error || `Planner service returned ${response.status}`);
-    }
-    return result;
-  } catch (error) {
-    if (error instanceof PlannerRequestError) throw error;
-    return createLocalBudgetPlan(payload);
   }
 };
 

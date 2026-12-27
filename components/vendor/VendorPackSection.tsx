@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React,
@@ -49,7 +50,7 @@ export function VendorPackSection({ budget, guestCount }: VendorPackSectionProps
   if (loading) {
     return (
       <View className="py-10 items-center justify-center">
-        <ActivityIndicator size="small" color="#641E3D" />
+        <ActivityIndicator size="small" color={legacyColorValues["palette-legacy-6f46d9113a"]} />
         <Text className="text-[#9A8F65] text-[10px] font-bold tracking-[1px] uppercase mt-2.5">
           Curating ideal packs...
         </Text>
@@ -66,7 +67,7 @@ export function VendorPackSection({ budget, guestCount }: VendorPackSectionProps
       <View className="flex-row items-center justify-between mb-4 px-1">
         <View className="flex-row items-center">
           <View className="bg-[#FEF5E8] w-8 h-8 rounded-full items-center justify-center mr-2.5">
-            <LayoutList size={14} color="#D2AD6B" strokeWidth={2.5} />
+            <LayoutList size={14} color={legacyColorValues["palette-legacy-84966afa5b"]} strokeWidth={2.5} />
           </View>
           <Text className="text-[#641E3D] text-[14px] font-bold tracking-[1.5px] uppercase">
             Curated Vendor Packs
@@ -74,7 +75,7 @@ export function VendorPackSection({ budget, guestCount }: VendorPackSectionProps
         </View>
         <VellureButton className="flex-row items-center">
           <Text className="text-[#9A8F65] text-[10px] font-bold uppercase mr-1">View All</Text>
-          <ChevronRight size={10} color="#9A8F65" strokeWidth={3} />
+          <ChevronRight size={10} color={legacyColorValues["palette-legacy-35ab5a08c3"]} strokeWidth={3} />
         </VellureButton>
       </View>
 

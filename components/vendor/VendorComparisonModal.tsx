@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import React, { useState, useMemo } from 'react';
 import {
   Modal,
@@ -86,6 +87,7 @@ type Props = {
   onClose: () => void;
   onRemove: (vendorId: string) => void;
   onViewVendor: (vendorId: string) => void;
+  allowCustomPackage?: boolean;
   onAddToPackage?: (vendor: ComparableVendor) => void;
 };
 
@@ -95,6 +97,7 @@ export function VendorComparisonModal({
   onClose,
   onRemove,
   onViewVendor,
+  allowCustomPackage = true,
   onAddToPackage,
 }: Props) {
   const [activeTab, setActiveTab] = useState<CompareTab>('ALL');
@@ -105,15 +108,13 @@ export function VendorComparisonModal({
   const vendorAnalytics = useMemo(() => {
     if (vendors.length === 0) return {};
 
-    const validPrices = vendors.map((v) => v.basePrice || 0).filter((p) => p > 0);
-    const minPrice = validPrices.length > 0 ? Math.min(...validPrices) : 0;
     const maxRating = Math.max(...vendors.map((v) => v.rating || 0));
 
     return vendors.reduce((acc, v) => {
       const price = v.basePrice || 0;
       const type = (v.priceType || 'STARTING_PRICE').toUpperCase();
       let projectedTotal = price;
-      let formulaNote = 'Flat package rate';
+      let formulaNote = !price ? 'No price listed' : type === 'FIXED' ? 'Listed event price' : 'Starting amount; confirm with the vendor';
 
       if (type === 'PER_PLATE' || type === 'PER_PERSON' || type === 'PER_GUEST') {
         projectedTotal = price * compareGuests;
@@ -124,20 +125,17 @@ export function VendorComparisonModal({
       }
 
       const highlights: string[] = [];
-      if (price > 0 && price === minPrice) highlights.push('Best Value');
       if (v.rating && v.rating === maxRating && v.rating >= 4.8) highlights.push('Highest Rated');
       if (v.verified) highlights.push('Verified Partner');
-      if (Number(v.experienceYears || 0) >= 8) highlights.push('Senior Master');
 
       acc[v.id] = {
         projectedTotal,
         formulaNote,
         highlights,
-        isLowestPrice: price > 0 && price === minPrice,
         isHighestRating: v.rating === maxRating,
       };
       return acc;
-    }, {} as Record<string, { projectedTotal: number; formulaNote: string; highlights: string[]; isLowestPrice: boolean; isHighestRating: boolean }>);
+    }, {} as Record<string, { projectedTotal: number; formulaNote: string; highlights: string[]; isHighestRating: boolean }>);
   }, [vendors, compareGuests]);
 
   if (!visible) return null;
@@ -159,7 +157,7 @@ export function VendorComparisonModal({
           <View style={styles.header}>
             <View style={styles.headerTitleWrap}>
               <View style={styles.titleIconBadge}>
-                <Scale size={18} color="#641E3D" strokeWidth={2.4} />
+                <Scale size={18} color={legacyColorValues["palette-legacy-6f46d9113a"]} strokeWidth={2.4} />
               </View>
               <View style={{ flex: 1 }}>
                 <View style={styles.titleRow}>
@@ -169,7 +167,7 @@ export function VendorComparisonModal({
                   </View>
                 </View>
                 <Text style={styles.subtitle} numberOfLines={1}>
-                  Detailed analytical breakdown with distinct separation
+                  Compare prices and details shared by each vendor.
                 </Text>
               </View>
             </View>
@@ -180,7 +178,7 @@ export function VendorComparisonModal({
               onPress={onClose}
               style={styles.closeButton}
             >
-              <X size={18} color="#2A121E" />
+              <X size={18} color={legacyColorValues["palette-legacy-dc73204e13"]} />
             </VellureButton>
           </View>
 
@@ -196,7 +194,7 @@ export function VendorComparisonModal({
                     onPress={() => setActiveTab(tab.key)}
                     style={[styles.tabPill, isActive && styles.tabPillActive]}
                   >
-                    <TabIcon size={12} color={isActive ? '#FFFFFF' : '#786B70'} />
+                    <TabIcon size={12} color={isActive ? legacyColorValues["palette-legacy-f2074b6cef"] : legacyColorValues["palette-legacy-4d86977c9f"]} />
                     <Text style={[styles.tabPillText, isActive && styles.tabPillTextActive]}>
                       {tab.label}
                     </Text>
@@ -209,7 +207,7 @@ export function VendorComparisonModal({
             {(activeTab === 'ALL' || activeTab === 'PRICING') && (
               <View style={styles.guestSimBar}>
                 <View style={styles.guestSimLabelWrap}>
-                  <Users size={12} color="#641E3D" />
+                  <Users size={12} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                   <Text style={styles.guestSimLabel}>Guest Scale Projection:</Text>
                 </View>
                 <View style={styles.guestPillRow}>
@@ -233,7 +231,7 @@ export function VendorComparisonModal({
           {vendors.length === 0 ? (
             <View style={styles.emptyWrap}>
               <EmptyStateCard
-                icon={<Scale size={32} color="#641E3D" />}
+                icon={<Scale size={32} color={legacyColorValues["palette-legacy-6f46d9113a"]} />}
                 title="No Specialists Selected"
                 description="Tap 'Compare' on 2 or more partners in the marketplace to see their side-by-side breakdown here."
               />
@@ -248,9 +246,7 @@ export function VendorComparisonModal({
               <View style={styles.heroRow}>
                 {vendors.map((vendor, index) => {
                   const analytics = vendorAnalytics[vendor.id];
-                  const imgUri =
-                    vendor.image ||
-                    'https://images.unsplash.com/photo-1519741497674-611481863552?w=800';
+                  const imgUri = vendor.image;
                   const isPrimaryPartner = index === 0;
 
                   return (
@@ -280,13 +276,13 @@ export function VendorComparisonModal({
 
                       {/* Image & Remove */}
                       <View style={styles.imageWrap}>
-                        <Image source={{ uri: imgUri }} style={styles.heroImage} />
+                        {imgUri ? <Image source={{ uri: imgUri }} style={styles.heroImage} /> : <View style={styles.heroImage} />}
                         <VellureButton
                           style={styles.removeIconBtn}
                           onPress={() => onRemove(vendor.id)}
                           accessibilityLabel={`Remove ${vendor.businessName} from comparison`}
                         >
-                          <Trash2 size={12} color="#B63A4A" />
+                          <Trash2 size={12} color={legacyColorValues["palette-legacy-79116b8f08"]} />
                         </VellureButton>
                         <View style={styles.catBadge}>
                           <Text style={styles.catBadgeText} numberOfLines={1}>
@@ -302,11 +298,9 @@ export function VendorComparisonModal({
                         </Text>
 
                         <View style={styles.ratingAndCityRow}>
-                          <RatingDisplay
-                            rating={vendor.rating || 4.8}
-                            reviewsCount={vendor.reviewsCount || 24}
-                            size="small"
-                          />
+                          {vendor.rating != null && vendor.rating > 0
+                            ? <RatingDisplay rating={vendor.rating} reviewsCount={vendor.reviewsCount} size="small" />
+                            : <Text style={styles.vendorCityText}>No rating yet</Text>}
                           <Text style={styles.vendorCityText} numberOfLines={1}>
                             • {vendor.city}
                           </Text>
@@ -322,7 +316,7 @@ export function VendorComparisonModal({
                                   hl === 'Best Value' ? styles.hlPillGreen : styles.hlPillGold,
                                 ]}
                               >
-                                <Sparkles size={8} color={hl === 'Best Value' ? '#287857' : '#8A6A23'} />
+                                <Sparkles size={8} color={hl === 'Best Value' ? legacyColorValues["palette-legacy-1253a36c45"] : legacyColorValues["palette-legacy-33217be296"]} />
                                 <Text
                                   style={[
                                     styles.hlPillText,
@@ -343,18 +337,18 @@ export function VendorComparisonModal({
                             style={styles.viewProfileBtn}
                           >
                             <Text style={styles.viewProfileText}>Profile</Text>
-                            <ChevronRight size={11} color="#FFFFFF" />
+                            <ChevronRight size={11} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
                           </VellureButton>
 
-                          <VellureButton
+                          {allowCustomPackage && <VellureButton
                             onPress={() => setAddToPackageTarget(vendor)}
                             style={styles.addSuiteBtn}
                             accessibilityRole="button"
                             accessibilityLabel={`Add ${vendor.businessName} to celebration suite`}
                           >
-                            <Package size={11} color="#641E3D" />
+                            <Package size={11} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                             <Text style={styles.addSuiteText}>+ Suite</Text>
-                          </VellureButton>
+                          </VellureButton>}
                         </View>
                       </View>
                     </View>
@@ -366,7 +360,7 @@ export function VendorComparisonModal({
               {(activeTab === 'ALL' || activeTab === 'PRICING') && (
                 <View style={styles.metricGroupCard}>
                   <View style={styles.sectionHeaderRow}>
-                    <IndianRupee size={13} color="#641E3D" />
+                    <IndianRupee size={13} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                     <Text style={styles.sectionHeaderTitle}>Pricing, Estimates & Payment Terms</Text>
                   </View>
 
@@ -412,7 +406,7 @@ export function VendorComparisonModal({
                           >
                             <Text style={styles.cellPartnerTag}>Partner {i + 1}</Text>
                             <Text style={styles.projectedValueText}>
-                              ₹{analytics?.projectedTotal?.toLocaleString('en-IN') || 'Quote Req.'}
+                              {analytics?.projectedTotal ? '₹' + analytics.projectedTotal.toLocaleString('en-IN') : 'No price listed'}
                             </Text>
                             <Text style={styles.projectedFormulaText} numberOfLines={2}>
                               ⚡ {analytics?.formulaNote}
@@ -437,7 +431,7 @@ export function VendorComparisonModal({
                         >
                           <Text style={styles.cellPartnerTag}>Partner {i + 1}</Text>
                           <Text style={styles.cellBoldText}>
-                            {v.paymentSchedule || '25% Booking • 50% Pre-event • 25% Completion'}
+                            {v.paymentSchedule || 'Not provided'}
                           </Text>
                         </View>
                       ))}
@@ -458,7 +452,7 @@ export function VendorComparisonModal({
                         >
                           <Text style={styles.cellPartnerTag}>Partner {i + 1}</Text>
                           <Text style={styles.cellSmallText}>
-                            {v.taxesPolicy || '18% GST Applicable'}
+                            {v.taxesPolicy || 'Not provided'}
                           </Text>
                         </View>
                       ))}
@@ -479,7 +473,7 @@ export function VendorComparisonModal({
                         >
                           <Text style={styles.cellPartnerTag}>Partner {i + 1}</Text>
                           <Text style={styles.cellBoldText}>
-                            {v.overtimeFee || '₹5,000 / additional hour'}
+                            {v.overtimeFee || 'Not provided'}
                           </Text>
                         </View>
                       ))}
@@ -500,7 +494,7 @@ export function VendorComparisonModal({
                         >
                           <Text style={styles.cellPartnerTag}>Partner {i + 1}</Text>
                           <Text style={styles.cellSmallText}>
-                            {v.travelFee || 'Complimentary within 35km radius'}
+                            {v.travelFee || 'Not provided'}
                           </Text>
                         </View>
                       ))}
@@ -521,7 +515,7 @@ export function VendorComparisonModal({
                         >
                           <Text style={styles.cellPartnerTag}>Partner {i + 1}</Text>
                           <Text style={styles.cellSmallText}>
-                            {v.cancellationPolicy || '100% Refund > 30 days before; Free date rescheduling'}
+                            {v.cancellationPolicy || 'Not provided'}
                           </Text>
                         </View>
                       ))}
@@ -534,7 +528,7 @@ export function VendorComparisonModal({
               {(activeTab === 'ALL' || activeTab === 'TRUST') && (
                 <View style={styles.metricGroupCard}>
                   <View style={styles.sectionHeaderRow}>
-                    <Award size={13} color="#641E3D" />
+                    <Award size={13} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                     <Text style={styles.sectionHeaderTitle}>Track Record, Trust & Crew Setup</Text>
                   </View>
 
@@ -571,10 +565,10 @@ export function VendorComparisonModal({
                         >
                           <Text style={styles.cellPartnerTag}>Partner {i + 1}</Text>
                           <Text style={styles.cellBoldText}>
-                            {v.experienceYears ? `${v.experienceYears}+ Years` : '7+ Years'}
+                            {v.experienceYears != null ? String(v.experienceYears) + ' years' : 'Experience not provided'}
                           </Text>
                           <Text style={styles.cellSmallText}>
-                            {v.eventsCompleted ? `${v.eventsCompleted}+ Celebrations` : '320+ Events'}
+                            {v.eventsCompleted != null ? String(v.eventsCompleted) + ' events' : 'Event count not provided'}
                           </Text>
                         </View>
                       ))}
@@ -595,9 +589,9 @@ export function VendorComparisonModal({
                         >
                           <Text style={styles.cellPartnerTag}>Partner {i + 1}</Text>
                           <View style={styles.badgePillGreen}>
-                            <Clock size={10} color="#287857" />
+                            <Clock size={10} color={legacyColorValues["palette-legacy-1253a36c45"]} />
                             <Text style={styles.badgeTextGreen}>
-                              {v.responseTime || '< 2 Hours'}
+                              {v.responseTime || 'Not provided'}
                             </Text>
                           </View>
                         </View>
@@ -619,7 +613,7 @@ export function VendorComparisonModal({
                         >
                           <Text style={styles.cellPartnerTag}>Partner {i + 1}</Text>
                           <Text style={styles.cellBoldText}>
-                            {v.teamSize || 'Lead Specialist + 4 Crew'}
+                            {v.teamSize || 'Not provided'}
                           </Text>
                         </View>
                       ))}
@@ -640,7 +634,7 @@ export function VendorComparisonModal({
                         >
                           <Text style={styles.cellPartnerTag}>Partner {i + 1}</Text>
                           <Text style={styles.cellSmallText}>
-                            {v.backupPlan || '100% Redundant Gear & Standby Lead'}
+                            {v.backupPlan || 'Not provided'}
                           </Text>
                         </View>
                       ))}
@@ -653,7 +647,7 @@ export function VendorComparisonModal({
               {(activeTab === 'ALL' || activeTab === 'SPECS') && (
                 <View style={styles.metricGroupCard}>
                   <View style={styles.sectionHeaderRow}>
-                    <MapPin size={13} color="#641E3D" />
+                    <MapPin size={13} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                     <Text style={styles.sectionHeaderTitle}>Location, Range & Operational Fit</Text>
                   </View>
 
@@ -671,7 +665,7 @@ export function VendorComparisonModal({
                         >
                           <Text style={styles.cellPartnerTag}>Partner {i + 1}</Text>
                           <Text style={styles.cellBoldText}>
-                            {v.city}, {v.state || 'Punjab'}
+                            {[v.city, v.state].filter(Boolean).join(', ')}
                           </Text>
                           <Text style={styles.cellSmallText}>
                             Regional + Destination
@@ -695,7 +689,7 @@ export function VendorComparisonModal({
                         >
                           <Text style={styles.cellPartnerTag}>Partner {i + 1}</Text>
                           <Text style={styles.cellBoldText}>
-                            {v.capacity || '200 – 900 Guests'}
+                            {v.capacity || 'Not provided'}
                           </Text>
                         </View>
                       ))}
@@ -716,7 +710,7 @@ export function VendorComparisonModal({
                         >
                           <Text style={styles.cellPartnerTag}>Partner {i + 1}</Text>
                           <Text style={styles.cellBoldText}>
-                            {v.setupTime || '3 Hours Prior to Event'}
+                            {v.setupTime || 'Not provided'}
                           </Text>
                         </View>
                       ))}
@@ -737,8 +731,8 @@ export function VendorComparisonModal({
                         >
                           <Text style={styles.cellPartnerTag}>Partner {i + 1}</Text>
                           <Text style={styles.cellSmallText}>
-                            {(v.specialization || ['Royal Weddings', 'Sangeet Nights', 'Cocktail Galas']).join(' • ')}
-                          </Text>
+                            {v.specialization?.join(' · ') || 'Not provided'}
+</Text>
                         </View>
                       ))}
                     </View>
@@ -750,7 +744,7 @@ export function VendorComparisonModal({
               {(activeTab === 'ALL' || activeTab === 'FEATURES') && (
                 <View style={styles.metricGroupCard}>
                   <View style={styles.sectionHeaderRow}>
-                    <Sparkles size={13} color="#641E3D" />
+                    <Sparkles size={13} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                     <Text style={styles.sectionHeaderTitle}>Inclusions, Timeline & Exclusions</Text>
                   </View>
 
@@ -768,14 +762,9 @@ export function VendorComparisonModal({
                         >
                           <Text style={styles.cellPartnerTag}>Partner {i + 1}</Text>
                           <View style={styles.inclusionsList}>
-                            {(v.amenities || v.features || [
-                              'Dedicated Lead Specialist',
-                              'Custom Theme Tailoring',
-                              'On-Site Setup & Rehearsal',
-                              'Backup Power & Support Lead',
-                            ]).map((item, idx) => (
+                            {(v.amenities?.length ? v.amenities : v.features?.length ? v.features : ['Not provided']).map((item, idx) => (
                               <View key={idx} style={styles.inclusionItem}>
-                                <CheckCircle2 size={11} color="#287857" style={{ marginTop: 2 }} />
+                                <CheckCircle2 size={11} color={legacyColorValues["palette-legacy-1253a36c45"]} style={{ marginTop: 2 }} />
                                 <Text style={styles.inclusionText}>{item}</Text>
                               </View>
                             ))}
@@ -799,7 +788,7 @@ export function VendorComparisonModal({
                         >
                           <Text style={styles.cellPartnerTag}>Partner {i + 1}</Text>
                           <Text style={styles.cellBoldText}>
-                            {v.deliveryTimeline || 'Highlights in 7 Days • Final in 25 Days'}
+                            {v.deliveryTimeline || 'Not provided'}
                           </Text>
                         </View>
                       ))}
@@ -820,7 +809,7 @@ export function VendorComparisonModal({
                         >
                           <Text style={styles.cellPartnerTag}>Partner {i + 1}</Text>
                           <Text style={styles.cellSmallText}>
-                            {v.customizationFlexibility || 'High (Custom themes & palettes)'}
+                            {v.customizationFlexibility || 'Not provided'}
                           </Text>
                         </View>
                       ))}
@@ -841,7 +830,7 @@ export function VendorComparisonModal({
                         >
                           <Text style={styles.cellPartnerTag}>Partner {i + 1}</Text>
                           <Text style={styles.cellSmallText}>
-                            {(v.exclusions || ['Outstation Lodging', 'Speciality Pyrotechnics', 'Overnight Extra Hours']).join(', ')}
+                            {v.exclusions?.join(', ') || 'Not provided'}
                           </Text>
                         </View>
                       ))}
@@ -854,7 +843,7 @@ export function VendorComparisonModal({
               {(activeTab === 'ALL' || activeTab === 'VERDICT') && (
                 <View style={styles.metricGroupCard}>
                   <View style={styles.sectionHeaderRow}>
-                    <Award size={13} color="#641E3D" />
+                    <Award size={13} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                     <Text style={styles.sectionHeaderTitle}>Strategic Comparison Verdict</Text>
                   </View>
 
@@ -868,21 +857,19 @@ export function VendorComparisonModal({
                         ]}
                       >
                         <View style={styles.verdictBadgeRow}>
-                          <Sparkles size={11} color={i === 0 ? '#641E3D' : '#8A6A23'} />
+                          <Sparkles size={11} color={i === 0 ? legacyColorValues["palette-legacy-6f46d9113a"] : legacyColorValues["palette-legacy-33217be296"]} />
                           <Text
                             style={[
                               styles.verdictBadgeText,
                               i === 0 ? styles.verdictText1 : styles.verdictText2,
                             ]}
                           >
-                            WHY CHOOSE PARTNER {i + 1}
+                            LISTING DETAILS FOR PARTNER {i + 1}
                           </Text>
                         </View>
                         <Text style={styles.verdictTitle}>{v.businessName}</Text>
                         <Text style={styles.verdictBody}>
-                          {v.verdictNote || (i === 0
-                            ? 'Best for grand celebrations requiring comprehensive crew and high-end specifications.'
-                            : 'Best value option with high agility, rapid turnaround, and dedicated director.')}
+                          {v.verdictNote || v.description || 'No additional details provided.'}
                         </Text>
                       </View>
                     ))}
@@ -926,11 +913,11 @@ export function VendorComparisonModal({
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(20, 10, 15, 0.65)',
+    backgroundColor: legacyColorValues["palette-legacy-a8f7ed0781"],
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: '#FDFBF7',
+    backgroundColor: legacyColorValues["palette-legacy-76b13c0c49"],
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,
     maxHeight: '94%',
@@ -943,11 +930,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     paddingTop: 18,
     paddingBottom: 12,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,
     borderBottomWidth: 1,
-    borderBottomColor: '#EFE3CF',
+    borderBottomColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   headerTitleWrap: {
     flexDirection: 'row',
@@ -960,11 +947,11 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   titleRow: {
     flexDirection: 'row',
@@ -972,27 +959,27 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   title: {
-    color: '#2A121E',
+    color: legacyColorValues["palette-legacy-dc73204e13"],
     fontSize: 16,
     fontWeight: '900',
     letterSpacing: -0.2,
   },
   countBadge: {
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     paddingHorizontal: 7,
     paddingVertical: 2,
     borderRadius: 5,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   countBadgeText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 9.5,
     fontWeight: '800',
     textTransform: 'uppercase',
   },
   subtitle: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 10.5,
     fontWeight: '500',
     marginTop: 1,
@@ -1003,15 +990,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 17,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   controlBar: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: '#EFE3CF',
+    borderBottomColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   tabsScroll: {
     paddingHorizontal: 16,
@@ -1024,21 +1011,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 5.5,
     borderRadius: 9,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   tabPillActive: {
-    backgroundColor: '#641E3D',
-    borderColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
+    borderColor: legacyColorValues["palette-legacy-6f46d9113a"],
   },
   tabPillText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 10.5,
     fontWeight: '700',
   },
   tabPillTextActive: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontWeight: '900',
   },
   guestSimBar: {
@@ -1049,7 +1036,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: 6,
     borderTopWidth: 1,
-    borderTopColor: '#F5EFE6',
+    borderTopColor: legacyColorValues["palette-legacy-13a5ca8a4d"],
   },
   guestSimLabelWrap: {
     flexDirection: 'row',
@@ -1057,7 +1044,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   guestSimLabel: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 10.5,
     fontWeight: '800',
   },
@@ -1069,21 +1056,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 6,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   guestPillActive: {
-    backgroundColor: '#641E3D',
-    borderColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
+    borderColor: legacyColorValues["palette-legacy-6f46d9113a"],
   },
   guestPillText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 10,
     fontWeight: '800',
   },
   guestPillTextActive: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontWeight: '900',
   },
   emptyWrap: {
@@ -1104,21 +1091,21 @@ const styles = StyleSheet.create({
   },
   heroCard: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 18,
     borderWidth: 1.5,
     overflow: 'hidden',
-    shadowColor: '#641E3D',
+    shadowColor: legacyColorValues["palette-legacy-6f46d9113a"],
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.06,
     shadowRadius: 8,
     elevation: 3,
   },
   heroCardPartner1: {
-    borderColor: '#E6D6C4',
+    borderColor: legacyColorValues["palette-legacy-ad6fd399c8"],
   },
   heroCardPartner2: {
-    borderColor: '#E2CEC2',
+    borderColor: legacyColorValues["palette-legacy-7e282be2f7"],
   },
   partnerNumberBadge: {
     paddingVertical: 4,
@@ -1128,12 +1115,12 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
   },
   partnerBadgeTheme1: {
-    backgroundColor: '#FAF2E6',
-    borderBottomColor: '#ECD8B5',
+    backgroundColor: legacyColorValues["palette-legacy-4c4406aaee"],
+    borderBottomColor: legacyColorValues["palette-legacy-4646798648"],
   },
   partnerBadgeTheme2: {
-    backgroundColor: '#FAF0F4',
-    borderBottomColor: '#F0D4E0',
+    backgroundColor: legacyColorValues["palette-legacy-44526bc6e2"],
+    borderBottomColor: legacyColorValues["palette-legacy-dd8e58fd25"],
   },
   partnerNumberBadgeText: {
     fontSize: 8.5,
@@ -1141,10 +1128,10 @@ const styles = StyleSheet.create({
     letterSpacing: 0.6,
   },
   partnerBadgeText1: {
-    color: '#8A6A23',
+    color: legacyColorValues["palette-legacy-33217be296"],
   },
   partnerBadgeText2: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
   },
   imageWrap: {
     position: 'relative',
@@ -1162,7 +1149,7 @@ const styles = StyleSheet.create({
     width: 24,
     height: 24,
     borderRadius: 12,
-    backgroundColor: 'rgba(255, 255, 255, 0.92)',
+    backgroundColor: legacyColorValues["palette-legacy-c801d51c67"],
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1170,14 +1157,14 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 6,
     left: 6,
-    backgroundColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 4,
     maxWidth: '85%',
   },
   catBadgeText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 7.5,
     fontWeight: '900',
     textTransform: 'uppercase',
@@ -1186,7 +1173,7 @@ const styles = StyleSheet.create({
     padding: 10,
   },
   vendorName: {
-    color: '#2A121E',
+    color: legacyColorValues["palette-legacy-dc73204e13"],
     fontSize: 12.5,
     fontWeight: '900',
     lineHeight: 16,
@@ -1199,7 +1186,7 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   vendorCityText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 9.5,
     fontWeight: '600',
     flexShrink: 1,
@@ -1220,22 +1207,22 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   hlPillGreen: {
-    backgroundColor: '#EBF8F2',
-    borderColor: '#C3ECD8',
+    backgroundColor: legacyColorValues["palette-legacy-6b97a3a254"],
+    borderColor: legacyColorValues["palette-legacy-aa9210910d"],
   },
   hlPillGold: {
-    backgroundColor: '#FAF5EC',
-    borderColor: '#EFE3CF',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   hlPillText: {
     fontSize: 8,
     fontWeight: '800',
   },
   hlTextGreen: {
-    color: '#287857',
+    color: legacyColorValues["palette-legacy-1253a36c45"],
   },
   hlTextGold: {
-    color: '#8A6A23',
+    color: legacyColorValues["palette-legacy-33217be296"],
   },
   heroActionBtnsRow: {
     flexDirection: 'row',
@@ -1252,7 +1239,7 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   viewProfileText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 10.5,
     fontWeight: '900',
   },
@@ -1260,28 +1247,28 @@ const styles = StyleSheet.create({
     height: 32,
     paddingHorizontal: 8,
     borderRadius: 8,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 3,
   },
   addSuiteText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 10,
     fontWeight: '900',
   },
   metricGroupCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 18,
     padding: 14,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     gap: 12,
     width: '100%',
-    shadowColor: '#641E3D',
+    shadowColor: legacyColorValues["palette-legacy-6f46d9113a"],
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.03,
     shadowRadius: 6,
@@ -1293,10 +1280,10 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingBottom: 7,
     borderBottomWidth: 1,
-    borderBottomColor: '#F5EFE6',
+    borderBottomColor: legacyColorValues["palette-legacy-13a5ca8a4d"],
   },
   sectionHeaderTitle: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 11.5,
     fontWeight: '900',
     textTransform: 'uppercase',
@@ -1306,7 +1293,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   rowLabel: {
-    color: '#8A7A70',
+    color: legacyColorValues["palette-legacy-1e0d638989"],
     fontSize: 9.5,
     fontWeight: '800',
     textTransform: 'uppercase',
@@ -1326,50 +1313,50 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   cellTheme1: {
-    backgroundColor: '#FAF5EC',
-    borderColor: '#EFE3CF',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   cellTheme2: {
-    backgroundColor: '#FAF2F5',
-    borderColor: '#EED9E2',
+    backgroundColor: legacyColorValues["palette-legacy-76b380ff2b"],
+    borderColor: legacyColorValues["palette-legacy-6a949d3f0c"],
   },
   cellPartnerTag: {
     fontSize: 7.5,
     fontWeight: '800',
     textTransform: 'uppercase',
-    color: '#A08E95',
+    color: legacyColorValues["palette-legacy-2cc22a7e54"],
     marginBottom: 1,
   },
   highlightCell: {
     borderWidth: 1.5,
   },
   highlightTheme1: {
-    backgroundColor: '#FAF1E3',
-    borderColor: '#DFCAA8',
+    backgroundColor: legacyColorValues["palette-legacy-de3794af84"],
+    borderColor: legacyColorValues["palette-legacy-e887a3c128"],
   },
   highlightTheme2: {
-    backgroundColor: '#F9ECF2',
-    borderColor: '#E8C5D5',
+    backgroundColor: legacyColorValues["palette-legacy-394f2127bb"],
+    borderColor: legacyColorValues["palette-legacy-afabab9076"],
   },
   cellBoldText: {
-    color: '#2A121E',
+    color: legacyColorValues["palette-legacy-dc73204e13"],
     fontSize: 11,
     fontWeight: '800',
     lineHeight: 15,
   },
   cellSmallText: {
-    color: '#524348',
+    color: legacyColorValues["palette-legacy-57e7726508"],
     fontSize: 9.5,
     lineHeight: 13.5,
     fontWeight: '600',
   },
   projectedValueText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 13,
     fontWeight: '900',
   },
   projectedFormulaText: {
-    color: '#8A6A23',
+    color: legacyColorValues["palette-legacy-33217be296"],
     fontSize: 8.5,
     fontWeight: '700',
     marginTop: 1,
@@ -1380,7 +1367,7 @@ const styles = StyleSheet.create({
     gap: 3.5,
   },
   badgeTextGreen: {
-    color: '#287857',
+    color: legacyColorValues["palette-legacy-1253a36c45"],
     fontSize: 10.5,
     fontWeight: '800',
   },
@@ -1393,7 +1380,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   inclusionText: {
-    color: '#2A121E',
+    color: legacyColorValues["palette-legacy-dc73204e13"],
     fontSize: 9.5,
     lineHeight: 13,
     fontWeight: '600',
@@ -1407,12 +1394,12 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   verdictTheme1: {
-    backgroundColor: '#FAF1E3',
-    borderColor: '#DFCAA8',
+    backgroundColor: legacyColorValues["palette-legacy-de3794af84"],
+    borderColor: legacyColorValues["palette-legacy-e887a3c128"],
   },
   verdictTheme2: {
-    backgroundColor: '#F9ECF2',
-    borderColor: '#E8C5D5',
+    backgroundColor: legacyColorValues["palette-legacy-394f2127bb"],
+    borderColor: legacyColorValues["palette-legacy-afabab9076"],
   },
   verdictBadgeRow: {
     flexDirection: 'row',
@@ -1425,18 +1412,18 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   verdictText1: {
-    color: '#8A6A23',
+    color: legacyColorValues["palette-legacy-33217be296"],
   },
   verdictText2: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
   },
   verdictTitle: {
-    color: '#2A121E',
+    color: legacyColorValues["palette-legacy-dc73204e13"],
     fontSize: 12,
     fontWeight: '900',
   },
   verdictBody: {
-    color: '#524348',
+    color: legacyColorValues["palette-legacy-57e7726508"],
     fontSize: 9.5,
     lineHeight: 14,
     fontWeight: '600',
@@ -1445,23 +1432,26 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     paddingTop: 10,
     borderTopWidth: 1,
-    borderTopColor: '#EFE3CF',
-    backgroundColor: '#FFFFFF',
+    borderTopColor: legacyColorValues["palette-legacy-17c4bbd304"],
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
   },
   footerDoneBtn: {
     height: 44,
     borderRadius: 12,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     alignItems: 'center',
     justifyContent: 'center',
   },
   footerDoneText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 12,
     fontWeight: '900',
     textTransform: 'uppercase',
     letterSpacing: 0.3,
   },
 });
+
+
+

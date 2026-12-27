@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Package, Sparkles } from 'lucide-react-native';
@@ -53,7 +54,7 @@ export function AiCuratedBundles({
   return (
     <View style={styles.container}>
       <View style={styles.badge}>
-        <Package size={12} color="#641E3D" />
+        <Package size={12} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
         <Text style={styles.badgeText}>Curated Multi-Vendor Packages</Text>
       </View>
       <Text style={styles.heading}>Recommended Starter Celebration Bundles</Text>
@@ -80,31 +81,31 @@ const styles = StyleSheet.create({
   badge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 8,
     gap: 4,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     alignSelf: 'flex-start',
     marginBottom: 4,
   },
   badgeText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 9,
     fontWeight: '900',
     textTransform: 'uppercase',
     letterSpacing: 0.3,
   },
   heading: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 16,
     fontWeight: '900',
     marginBottom: 2,
   },
   subText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     lineHeight: 16,
     marginBottom: 14,

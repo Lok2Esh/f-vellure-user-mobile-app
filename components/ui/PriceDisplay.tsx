@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import React from 'react';
 import { View, Text, StyleSheet, StyleProp, ViewStyle, TextStyle } from 'react-native';
 import { IndianRupee } from 'lucide-react-native';
@@ -139,7 +140,7 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   amountText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 14,
     fontWeight: '900',
   },
@@ -151,10 +152,10 @@ const styles = StyleSheet.create({
     lineHeight: 27,
   },
   amountInverse: {
-    color: '#F4D58D',
+    color: legacyColorValues["palette-legacy-9feaed5ab7"],
   },
   prefixText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '600',
   },
@@ -162,7 +163,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
   unitText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '600',
   },
@@ -170,7 +171,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
   quoteRequiredText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 12,
     fontWeight: '800',
   },
@@ -178,9 +179,9 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   supportingTextInverse: {
-    color: '#F4E8D6',
+    color: legacyColorValues["palette-legacy-1efacb6e39"],
   },
   quoteRequiredInverse: {
-    color: '#F4D58D',
+    color: legacyColorValues["palette-legacy-9feaed5ab7"],
   },
 });

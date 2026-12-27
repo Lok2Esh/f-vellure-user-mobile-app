@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React from 'react';
@@ -27,7 +28,7 @@ export function LegalInfoModal({ visible, onClose }: LegalInfoModalProps) {
               <Text style={styles.subtitle}>Trust, verification, and transparency guidelines</Text>
             </View>
             <VellureButton onPress={onClose} style={styles.closeBtn}>
-              <X size={18} color="#2D2025" />
+              <X size={18} color={legacyColorValues["palette-legacy-9d46466d1d"]} />
             </VellureButton>
           </View>
 
@@ -35,7 +36,7 @@ export function LegalInfoModal({ visible, onClose }: LegalInfoModalProps) {
             {/* 1. About Vellure */}
             <View style={styles.article}>
               <View style={styles.articleHeader}>
-                <Info size={15} color="#641E3D" />
+                <Info size={15} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                 <Text style={styles.articleTitle}>About Vellure</Text>
               </View>
               <Text style={styles.bodyText}>
@@ -46,7 +47,7 @@ export function LegalInfoModal({ visible, onClose }: LegalInfoModalProps) {
             {/* 2. Verification Process */}
             <View style={styles.article}>
               <View style={styles.articleHeader}>
-                <ShieldCheck size={15} color="#2F7D62" />
+                <ShieldCheck size={15} color={legacyColorValues["palette-legacy-250529f8a9"]} />
                 <Text style={styles.articleTitle}>Partner Verification Process</Text>
               </View>
               <Text style={styles.bodyText}>
@@ -57,7 +58,7 @@ export function LegalInfoModal({ visible, onClose }: LegalInfoModalProps) {
             {/* 3. Pricing Transparency */}
             <View style={styles.article}>
               <View style={styles.articleHeader}>
-                <Scale size={15} color="#8A6A23" />
+                <Scale size={15} color={legacyColorValues["palette-legacy-33217be296"]} />
                 <Text style={styles.articleTitle}>Pricing Transparency & Estimates</Text>
               </View>
               <Text style={styles.bodyText}>
@@ -68,7 +69,7 @@ export function LegalInfoModal({ visible, onClose }: LegalInfoModalProps) {
             {/* 4. Privacy & Terms */}
             <View style={styles.article}>
               <View style={styles.articleHeader}>
-                <FileText size={15} color="#641E3D" />
+                <FileText size={15} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                 <Text style={styles.articleTitle}>Privacy Policy & Data Security</Text>
               </View>
               <Text style={styles.bodyText}>
@@ -92,11 +93,11 @@ export function LegalInfoModal({ visible, onClose }: LegalInfoModalProps) {
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(20, 10, 15, 0.65)',
+    backgroundColor: legacyColorValues["palette-legacy-a8f7ed0781"],
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderTopLeftRadius: 26,
     borderTopRightRadius: 26,
     padding: 20,
@@ -109,15 +110,15 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     paddingBottom: 10,
     borderBottomWidth: 1,
-    borderBottomColor: '#F7EFE2',
+    borderBottomColor: legacyColorValues["palette-legacy-3fba4a49f8"],
   },
   title: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 17,
     fontWeight: '900',
   },
   subtitle: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '500',
     marginTop: 1,
@@ -129,12 +130,12 @@ const styles = StyleSheet.create({
     paddingBottom: 28,
   },
   article: {
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 16,
     padding: 14,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   articleHeader: {
     flexDirection: 'row',
@@ -143,12 +144,12 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   articleTitle: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 13,
     fontWeight: '800',
   },
   bodyText: {
-    color: '#4A3E44',
+    color: legacyColorValues["palette-legacy-35f334d130"],
     fontSize: 11,
     lineHeight: 17,
     fontWeight: '500',
@@ -159,14 +160,14 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   metaTitle: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 11,
     fontWeight: '800',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
   metaSub: {
-    color: '#9A8E94',
+    color: legacyColorValues["palette-legacy-6beb1be003"],
     fontSize: 10,
     marginTop: 2,
   },

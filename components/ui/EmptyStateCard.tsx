@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React from 'react';
@@ -42,25 +43,25 @@ export function EmptyStateCard({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 24,
     padding: 28,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#EFE5D5',
+    borderColor: legacyColorValues["palette-legacy-46b239e6b5"],
     marginVertical: 12,
   },
   iconWrap: {
     width: 64,
     height: 64,
     borderRadius: 32,
-    backgroundColor: '#FAF2E4',
+    backgroundColor: legacyColorValues["palette-legacy-3410589f36"],
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 14,
     borderWidth: 1,
-    borderColor: '#EAD7BC',
+    borderColor: legacyColorValues["palette-legacy-9d82f58667"],
   },
   title: {
     color: colors.textPrimary,
@@ -89,7 +90,7 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
   actionBtnText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 13,
     fontWeight: '800',
     letterSpacing: 0.4,

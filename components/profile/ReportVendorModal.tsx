@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React,
@@ -71,17 +72,17 @@ export function ReportVendorModal({ visible, onClose }: ReportVendorModalProps) 
         <View style={styles.sheet}>
           <View style={styles.header}>
             <View style={styles.titleRow}>
-              <ShieldAlert size={18} color="#B63A4A" />
+              <ShieldAlert size={18} color={legacyColorValues["palette-legacy-79116b8f08"]} />
               <Text style={styles.title}>Report a Vendor or Listing</Text>
             </View>
             <VellureButton onPress={onClose} style={styles.closeBtn}>
-              <X size={18} color="#2D2025" />
+              <X size={18} color={legacyColorValues["palette-legacy-9d46466d1d"]} />
             </VellureButton>
           </View>
 
           {/* Safety Notice */}
           <View style={styles.warningBox}>
-            <AlertTriangle size={14} color="#B45309" />
+            <AlertTriangle size={14} color={legacyColorValues["palette-legacy-13b406d84d"]} />
             <Text style={styles.warningText}>
               For emergency situations, please contact local emergency authorities immediately.
             </Text>
@@ -108,7 +109,7 @@ export function ReportVendorModal({ visible, onClose }: ReportVendorModalProps) 
                     <Text style={[styles.catOptionText, isSelected && styles.catOptionTextActive]}>
                       {cat}
                     </Text>
-                    {isSelected && <Check size={14} color="#641E3D" />}
+                    {isSelected && <Check size={14} color={legacyColorValues["palette-legacy-6f46d9113a"]} />}
                   </VellureButton>
                 );
               })}
@@ -141,11 +142,11 @@ export function ReportVendorModal({ visible, onClose }: ReportVendorModalProps) 
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(20, 10, 15, 0.65)',
+    backgroundColor: legacyColorValues["palette-legacy-a8f7ed0781"],
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderTopLeftRadius: 26,
     borderTopRightRadius: 26,
     padding: 20,
@@ -163,7 +164,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   title: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 16,
     fontWeight: '900',
   },
@@ -173,16 +174,16 @@ const styles = StyleSheet.create({
   warningBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FEF3C7',
+    backgroundColor: legacyColorValues["palette-legacy-5106142d0d"],
     padding: 10,
     borderRadius: 12,
     gap: 6,
     marginBottom: 14,
     borderWidth: 1,
-    borderColor: '#FDE68A',
+    borderColor: legacyColorValues["palette-legacy-3fd4e05297"],
   },
   warningText: {
-    color: '#92400E',
+    color: legacyColorValues["palette-legacy-90b141cff8"],
     fontSize: 11,
     fontWeight: '600',
     flex: 1,
@@ -192,7 +193,7 @@ const styles = StyleSheet.create({
     paddingBottom: 28,
   },
   inputLabel: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 10,
     fontWeight: '800',
     textTransform: 'uppercase',
@@ -200,14 +201,14 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   input: {
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 12,
     paddingHorizontal: 12,
     height: 42,
     fontSize: 12,
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     marginBottom: 8,
     outlineStyle: 'none',
     outlineWidth: 0,
@@ -222,46 +223,46 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 10,
     borderRadius: 10,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     gap: 8,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   catOptionActive: {
-    borderColor: '#641E3D',
-    backgroundColor: '#FAF1E3',
+    borderColor: legacyColorValues["palette-legacy-6f46d9113a"],
+    backgroundColor: legacyColorValues["palette-legacy-de3794af84"],
   },
   catOptionText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '600',
   },
   catOptionTextActive: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontWeight: '800',
   },
   descInput: {
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 12,
     padding: 12,
     fontSize: 12,
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     minHeight: 70,
     textAlignVertical: 'top',
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     outlineStyle: 'none',
     outlineWidth: 0,
   } as any,
   submitBtn: {
-    backgroundColor: '#B63A4A',
+    backgroundColor: legacyColorValues["palette-legacy-79116b8f08"],
     paddingVertical: 13,
     borderRadius: 14,
     alignItems: 'center',
     marginTop: 16,
   },
   submitBtnText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 12,
     fontWeight: '800',
   },

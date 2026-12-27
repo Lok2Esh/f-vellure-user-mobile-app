@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../design-system/colors.generated';
 import React from 'react';
 import { Stack, router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
@@ -11,7 +12,7 @@ export default function EventCreatedScreen() {
     <View style={styles.screen}>
       <Stack.Screen options={{ headerShown: false }} />
       <View style={styles.floralLeft}><FloralCorner /></View><View style={styles.floralRight}><FloralCorner mirrored /></View>
-      <View style={styles.successMark}><View style={styles.successInner}><Check size={28} color="#FFFFFF" strokeWidth={2.4} /></View><Sparkles size={22} color={colors.goldDark} style={styles.sparkle} /></View>
+      <View style={styles.successMark}><View style={styles.successInner}><Check size={28} color={legacyColorValues["palette-legacy-f2074b6cef"]} strokeWidth={2.4} /></View><Sparkles size={22} color={colors.goldDark} style={styles.sparkle} /></View>
       <Text style={styles.kicker}>YOUR JOURNEY BEGINS</Text>
       <Text style={styles.title}>Your event is ready{`\n`}to be beautifully planned.</Text>
       <Text style={styles.copy}>We’ve created your personalized workspace for Meera & Arjun’s wedding in Jaipur.</Text>

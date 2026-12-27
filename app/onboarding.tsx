@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../design-system/colors.generated';
 import React, { useState } from 'react';
 import { Stack, router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
@@ -38,7 +39,7 @@ export default function OnboardingScreen() {
         <View style={styles.dots}>{slides.map((_, dot) => <View key={dot} style={[styles.dot, dot === index && styles.dotActive]} />)}</View>
       </View>
       <View style={styles.footer}>
-        <PrimaryPill label={index === slides.length - 1 ? 'Begin Your Journey' : 'Continue'} icon={<ArrowRight size={18} color="#FFFFFF" />} onPress={next} />
+        <PrimaryPill label={index === slides.length - 1 ? 'Begin Your Journey' : 'Continue'} icon={<ArrowRight size={18} color={legacyColorValues["palette-legacy-f2074b6cef"]} />} onPress={next} />
       </View>
     </View>
   );
@@ -50,7 +51,7 @@ const styles = StyleSheet.create({
   wordmark: { color: colors.primary, fontFamily: typography.serif, fontSize: 26 },
   skip: { color: colors.textSecondary, fontSize: 11, fontWeight: '600', padding: 8 },
   artCard: { height: '42%', minHeight: 300, borderRadius: 30, overflow: 'hidden', backgroundColor: colors.blushLight },
-  iconBadge: { position: 'absolute', left: 20, top: 20, width: 52, height: 52, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,253,252,0.9)' },
+  iconBadge: { position: 'absolute', left: 20, top: 20, width: 52, height: 52, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: legacyColorValues["palette-legacy-21d8a5bf02"] },
   floral: { position: 'absolute', right: -12, bottom: -8, width: 120, height: 180, opacity: 0.55 },
   copyBlock: { alignItems: 'center', paddingHorizontal: 15, paddingTop: 28 },
   kicker: { color: colors.goldDark, fontSize: 8.5, fontWeight: '800', letterSpacing: 1.5 },

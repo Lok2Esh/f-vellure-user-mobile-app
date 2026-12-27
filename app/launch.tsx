@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../design-system/colors.generated';
 import React from 'react';
 import { Stack, router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
@@ -18,7 +19,7 @@ export default function LaunchScreen() {
       <View style={styles.art}><AbstractWaves /></View>
       <View style={styles.footer}>
         <Text style={styles.promise}>Plan memorable events{`\n`}effortlessly.</Text>
-        <PrimaryPill label="Get Started" icon={<ArrowRight size={18} color="#FFFFFF" />} onPress={() => router.push('/onboarding')} />
+        <PrimaryPill label="Get Started" icon={<ArrowRight size={18} color={legacyColorValues["palette-legacy-f2074b6cef"]} />} onPress={() => router.push('/onboarding')} />
         <Text style={styles.signoff}>DREAM  ·  PLAN  ·  CELEBRATE</Text>
       </View>
     </View>

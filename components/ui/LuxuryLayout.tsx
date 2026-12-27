@@ -14,6 +14,7 @@ import { ArrowLeft, Bell, ChevronRight, Sparkles } from 'lucide-react-native';
 import { router } from 'expo-router';
 import { colors, shadows, typography } from '../../constants/theme';
 import { VellureButton } from './VellureControls';
+import { FloralCanvas } from './FloralCanvas';
 
 export const luxury = {
   colors,
@@ -25,19 +26,24 @@ export function LuxuryScreen({
   children,
   scroll = true,
   contentStyle,
+  decorated = true,
+  backgroundColor = colors.cream,
 }: {
   children: React.ReactNode;
   scroll?: boolean;
   contentStyle?: StyleProp<ViewStyle>;
+  decorated?: boolean;
+  backgroundColor?: string;
 }) {
   const content = <View style={[styles.content, contentStyle]}>{children}</View>;
+  const body = scroll ? (
+    <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
+      {content}
+    </ScrollView>
+  ) : content;
   return (
-    <SafeAreaView style={styles.safe}>
-      {scroll ? (
-        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
-          {content}
-        </ScrollView>
-      ) : content}
+    <SafeAreaView style={[styles.safe, { backgroundColor }]}>
+      {decorated ? <FloralCanvas style={{ flex: 1 }}>{body}</FloralCanvas> : body}
     </SafeAreaView>
   );
 }

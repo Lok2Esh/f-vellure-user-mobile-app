@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton,
   VellureFieldTrigger,
@@ -11,7 +12,8 @@ import {
   StyleSheet,
   Pressable,
 } from 'react-native';
-import { Check, X } from 'lucide-react-native';
+import { X } from 'lucide-react-native';
+import { VellureChoiceList } from './VellureChoiceList';
 import { VellureSearchInput } from './VellureInputField';
 
 interface FormDropdownProps {
@@ -110,7 +112,7 @@ export function FormDropdown({
                 onPress={handleClose}
                 accessibilityLabel="Close options"
               >
-                <X size={18} color="#641E3D" />
+                <X size={18} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
               </VellureButton>
             </View>
 
@@ -138,35 +140,8 @@ export function FormDropdown({
                   <Text style={styles.emptyOptionsText}>No matches found</Text>
                 </View>
               ) : (
-                filteredOptions.map((opt, idx) => {
-                  const isSelected = value === opt;
-                  return (
-                    <VellureButton
-                      key={opt}
-                      style={[
-                        styles.optionItem,
-                        isSelected && styles.optionItemSelected,
-                        idx === filteredOptions.length - 1 && styles.optionItemLast,
-                      ]}
-                      onPress={() => handleSelect(opt)}
-                      activeOpacity={0.75}
-                    >
-                      <Text
-                        style={[
-                          styles.optionText,
-                          isSelected && styles.optionTextSelected,
-                        ]}
-                      >
-                        {opt}
-                      </Text>
-                      {isSelected && (
-                        <View style={styles.checkWrap}>
-                          <Check size={14} color="#641E3D" strokeWidth={2.5} />
-                        </View>
-                      )}
-                    </VellureButton>
-                  );
-                })
+                <VellureChoiceList options={filteredOptions.map(label => ({id: label, label}))}
+                  selected={value} onSelect={handleSelect} />
               )}
             </ScrollView>
           </Pressable>
@@ -185,7 +160,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   labelText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 10,
     fontWeight: '800',
     textTransform: 'uppercase',
@@ -193,7 +168,7 @@ const styles = StyleSheet.create({
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(20, 10, 15, 0.65)',
+    backgroundColor: legacyColorValues["palette-legacy-a8f7ed0781"],
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 20,
@@ -202,12 +177,12 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 380,
     maxHeight: '75%',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 24,
     padding: 20,
     borderWidth: 1,
-    borderColor: '#E8DCC8',
-    shadowColor: '#000000',
+    borderColor: legacyColorValues["palette-legacy-39ad944c8e"],
+    shadowColor: legacyColorValues["palette-legacy-7b2817bf9b"],
     shadowOffset: { width: 0, height: 12 },
     shadowOpacity: 0.25,
     shadowRadius: 24,
@@ -219,7 +194,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingBottom: 14,
     borderBottomWidth: 1,
-    borderBottomColor: '#F1E8DB',
+    borderBottomColor: legacyColorValues["palette-legacy-85557e88c5"],
     marginBottom: 8,
   },
   modalTitleRow: {
@@ -228,7 +203,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   modalTitle: {
-    color: '#2A121E',
+    color: legacyColorValues["palette-legacy-dc73204e13"],
     fontSize: 16,
     fontWeight: '900',
   },
@@ -236,14 +211,14 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     alignItems: 'center',
     justifyContent: 'center',
   },
   searchWrap: {
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: '#F4ECE1',
+    borderBottomColor: legacyColorValues["palette-legacy-940db2258f"],
     marginBottom: 6,
   },
   emptyOptions: {
@@ -252,45 +227,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   emptyOptionsText: {
-    color: '#8D7F85',
+    color: legacyColorValues["palette-legacy-f610970ff4"],
     fontSize: 13,
     fontWeight: '500',
   },
   optionsList: {
     maxHeight: 320,
-  },
-  optionItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingVertical: 14,
-    paddingHorizontal: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: '#FAF5EC',
-    borderRadius: 12,
-    marginVertical: 2,
-  },
-  optionItemSelected: {
-    backgroundColor: '#FAF5EC',
-  },
-  optionItemLast: {
-    borderBottomWidth: 0,
-  },
-  optionText: {
-    color: '#4A3E44',
-    fontSize: 13.5,
-    fontWeight: '600',
-  },
-  optionTextSelected: {
-    color: '#641E3D',
-    fontWeight: '900',
-  },
-  checkWrap: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    backgroundColor: '#F4D58D',
-    alignItems: 'center',
-    justifyContent: 'center',
   },
 });

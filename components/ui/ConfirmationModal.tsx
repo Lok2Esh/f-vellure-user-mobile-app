@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import React from 'react';
 import {
   Modal,
@@ -47,34 +48,34 @@ export function ConfirmationModal({
   const renderIcon = () => {
     switch (icon) {
       case 'trash':
-        return <Trash2 size={24} color="#B63A4A" strokeWidth={2.2} />;
+        return <Trash2 size={24} color={legacyColorValues["palette-legacy-79116b8f08"]} strokeWidth={2.2} />;
       case 'logout':
-        return <LogOut size={24} color="#641E3D" strokeWidth={2.2} />;
+        return <LogOut size={24} color={legacyColorValues["palette-legacy-6f46d9113a"]} strokeWidth={2.2} />;
       case 'alert':
-        return <AlertTriangle size={24} color="#D97706" strokeWidth={2.2} />;
+        return <AlertTriangle size={24} color={legacyColorValues["palette-legacy-4a08e4d0db"]} strokeWidth={2.2} />;
       case 'sparkles':
-        return <Sparkles size={24} color="#D2AD6B" strokeWidth={2.2} />;
+        return <Sparkles size={24} color={legacyColorValues["palette-legacy-84966afa5b"]} strokeWidth={2.2} />;
       case 'info':
-        return <Info size={24} color="#287857" strokeWidth={2.2} />;
+        return <Info size={24} color={legacyColorValues["palette-legacy-1253a36c45"]} strokeWidth={2.2} />;
       default:
-        return <HelpCircle size={24} color="#641E3D" strokeWidth={2.2} />;
+        return <HelpCircle size={24} color={legacyColorValues["palette-legacy-6f46d9113a"]} strokeWidth={2.2} />;
     }
   };
 
   const getIconBgColor = () => {
     switch (icon) {
       case 'trash':
-        return '#FDE8EA';
+        return legacyColorValues["palette-legacy-dc0ff11999"];
       case 'logout':
-        return '#FAF5EC';
+        return legacyColorValues["palette-legacy-d2b004cafc"];
       case 'alert':
-        return '#FEF3C7';
+        return legacyColorValues["palette-legacy-5106142d0d"];
       case 'sparkles':
-        return '#FAF5EC';
+        return legacyColorValues["palette-legacy-d2b004cafc"];
       case 'info':
-        return '#E6F4EA';
+        return legacyColorValues["palette-legacy-65355a0beb"];
       default:
-        return '#FAF5EC';
+        return legacyColorValues["palette-legacy-d2b004cafc"];
     }
   };
 
@@ -132,7 +133,7 @@ export function ConfirmationModal({
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(20, 10, 15, 0.65)',
+    backgroundColor: legacyColorValues["palette-legacy-a8f7ed0781"],
     justifyContent: 'center',
     alignItems: 'center',
     padding: 24,
@@ -140,17 +141,17 @@ const styles = StyleSheet.create({
   dialogCard: {
     width: '100%',
     maxWidth: 380,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 24,
     paddingHorizontal: 22,
     paddingTop: 24,
     paddingBottom: 20,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     ...Platform.select({
       ios: {
-        shadowColor: '#2A121E',
+        shadowColor: legacyColorValues["palette-legacy-dc73204e13"],
         shadowOffset: { width: 0, height: 10 },
         shadowOpacity: 0.18,
         shadowRadius: 20,
@@ -172,7 +173,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   title: {
-    color: '#2A121E',
+    color: legacyColorValues["palette-legacy-dc73204e13"],
     fontSize: 17,
     fontWeight: '900',
     textAlign: 'center',
@@ -180,7 +181,7 @@ const styles = StyleSheet.create({
     letterSpacing: -0.2,
   },
   message: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 13,
     lineHeight: 19,
     fontWeight: '500',
@@ -199,13 +200,13 @@ const styles = StyleSheet.create({
     height: 44,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E8DCC8',
-    backgroundColor: '#FAF5EC',
+    borderColor: legacyColorValues["palette-legacy-39ad944c8e"],
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     alignItems: 'center',
     justifyContent: 'center',
   },
   cancelBtnText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 12.5,
     fontWeight: '800',
   },
@@ -217,23 +218,23 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   confirmBtnDestructive: {
-    backgroundColor: '#B63A4A',
-    shadowColor: '#B63A4A',
+    backgroundColor: legacyColorValues["palette-legacy-79116b8f08"],
+    shadowColor: legacyColorValues["palette-legacy-79116b8f08"],
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.2,
     shadowRadius: 6,
     elevation: 3,
   },
   confirmBtnPrimary: {
-    backgroundColor: '#641E3D',
-    shadowColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
+    shadowColor: legacyColorValues["palette-legacy-6f46d9113a"],
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.2,
     shadowRadius: 6,
     elevation: 3,
   },
   confirmBtnText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 12.5,
     fontWeight: '900',
   },

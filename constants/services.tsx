@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../design-system/colors.generated';
 import React from 'react';
 import { 
   MapPin, 
@@ -34,164 +35,164 @@ export const SERVICE_REGISTRY: Record<string, ServiceMetadata> = {
     id: 'venue',
     label: 'Venues',
     icon: Building2,
-    color: '#641E3D'
+    color: legacyColorValues["palette-legacy-6f46d9113a"]
   },
   'Venue & Catering': {
     id: 'venue_catering',
     label: 'Venue & Catering',
     icon: MapPin,
-    color: '#800020' // Burgundy
+    color: legacyColorValues["palette-legacy-7415e49f6a"] // Burgundy
   },
   'Decor & Lighting': {
     id: 'decor_lighting',
     label: 'Decor & Lighting',
     icon: Flower,
-    color: '#D4AF37' // Gold
+    color: legacyColorValues["palette-legacy-ab070ae310"] // Gold
   },
   'Photography': {
     id: 'photography',
     label: 'Photography',
     icon: Camera,
-    color: '#BA0F6B' // Deep Pink
+    color: legacyColorValues["palette-legacy-91834ee74a"] // Deep Pink
   },
   'Videography': {
     id: 'videography',
     label: 'Videography & Films',
     icon: Video,
-    color: '#7A3154'
+    color: legacyColorValues["palette-legacy-c9617409c7"]
   },
   'Catering': {
     id: 'catering',
     label: 'Catering',
     icon: Utensils,
-    color: '#A35E2E'
+    color: legacyColorValues["palette-legacy-ed3fda7313"]
   },
   'Cake & Desserts': {
     id: 'cake_desserts',
     label: 'Cakes & Desserts',
     icon: CakeSlice,
-    color: '#B85772'
+    color: legacyColorValues["palette-legacy-43e5734910"]
   },
   'Bridal Wear': {
     id: 'bridal_wear',
     label: 'Bridal Wear',
     icon: Sparkles,
-    color: '#A63F69'
+    color: legacyColorValues["palette-legacy-b9e3d58446"]
   },
   'Groom Wear': {
     id: 'groom_wear',
     label: 'Groom Wear',
     icon: Scissors,
-    color: '#415A77'
+    color: legacyColorValues["palette-legacy-2f295d0265"]
   },
   'Choreography': {
     id: 'choreography',
     label: 'Choreography',
     icon: Music,
-    color: '#8B5E83'
+    color: legacyColorValues["palette-legacy-4a9ae1446a"]
   },
   'Gifts': {
     id: 'gifts',
     label: 'Gifts & Favors',
     icon: Gift,
-    color: '#9A7634'
+    color: legacyColorValues["palette-legacy-c052673b5d"]
   },
   'Makeup': {
     id: 'makeup',
     label: 'Makeup & Styling',
     icon: Scissors,
-    color: '#BA0F6B'
+    color: legacyColorValues["palette-legacy-91834ee74a"]
   },
   'Mehendi': {
     id: 'mehendi',
     label: 'Mehendi Artists',
     icon: Sparkles,
-    color: '#557A46'
+    color: legacyColorValues["palette-legacy-606762bb5c"]
   },
   'Attire & Makeup': {
     id: 'attire_makeup',
     label: 'Attire & Makeup',
     icon: Scissors,
-    color: '#F8C8DC' // Soft Pink
+    color: legacyColorValues["palette-legacy-af96ac6227"] // Soft Pink
   },
   'Miscellaneous': {
     id: 'miscellaneous',
     label: 'Miscellaneous',
     icon: Gift,
-    color: '#A0A0A0' // Grey
+    color: legacyColorValues["palette-legacy-2e4bf7e890"] // Grey
   },
   // Add new services here easily:
   'Entertainment': {
     id: 'entertainment',
     label: 'Music & DJ',
     icon: Music,
-    color: '#7B68EE' // Slate Blue
+    color: legacyColorValues["palette-legacy-7b5309eeb9"] // Slate Blue
   },
   'DJ': {
     id: 'dj',
     label: 'DJ & Music',
     icon: Music,
-    color: '#6852A3'
+    color: legacyColorValues["palette-legacy-374d852d1e"]
   },
   'Live Music': {
     id: 'live_music',
     label: 'Live Music',
     icon: Mic2,
-    color: '#6F4C8B'
+    color: legacyColorValues["palette-legacy-b33ddd122e"]
   },
   'Bartending': {
     id: 'bartending',
     label: 'Drinks & Bar',
     icon: Wine,
-    color: '#FF6347' // Tomato
+    color: legacyColorValues["palette-legacy-cc5358f9e4"] // Tomato
   },
   'Transport': {
     id: 'transport',
     label: 'Fleet & Cars',
     icon: Car,
-    color: '#4682B4' // Steel Blue
+    color: legacyColorValues["palette-legacy-fada2eb868"] // Steel Blue
   },
   'Accommodation': {
     id: 'accommodation',
     label: 'Guest Accommodation',
     icon: BedDouble,
-    color: '#4C6B7C'
+    color: legacyColorValues["palette-legacy-14fd44ef31"]
   },
   'Event Planning': {
     id: 'event_planning',
     label: 'Event Planners',
     icon: ClipboardList,
-    color: '#8A5C32'
+    color: legacyColorValues["palette-legacy-32544764b2"]
   },
   'Sound & Lighting': {
     id: 'sound_lighting',
     label: 'Sound & Lighting',
     icon: Lightbulb,
-    color: '#A47720'
+    color: legacyColorValues["palette-legacy-f2cc92b044"]
   },
   'Invitations': {
     id: 'invitations',
     label: 'Invitations & Printing',
     icon: Mail,
-    color: '#8C5A72'
+    color: legacyColorValues["palette-legacy-125fcda59b"]
   },
   'Security': {
     id: 'security',
     label: 'Security & Guest Safety',
     icon: ShieldCheck,
-    color: '#3F6B63'
+    color: legacyColorValues["palette-legacy-e5e9c99db4"]
   },
   'Ceremony Services': {
     id: 'ceremony_services',
     label: 'Ceremony Services',
     icon: HeartHandshake,
-    color: '#9A6C29'
+    color: legacyColorValues["palette-legacy-797a86d209"]
   },
   'Priest': {
     id: 'priest',
     label: 'Ceremony Services',
     icon: HeartHandshake,
-    color: '#9A6C29'
+    color: legacyColorValues["palette-legacy-797a86d209"]
   }
 };
 

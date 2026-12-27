@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import React, { useState, useMemo } from 'react';
 import {
   View,
@@ -153,7 +154,7 @@ export function CelebrationTypePickerModal({
           <View style={styles.header}>
             <View style={styles.headerTitleRow}>
               <View style={styles.headerIconWrap}>
-                <Sparkles size={16} color="#641E3D" />
+                <Sparkles size={16} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
               </View>
               <View>
                 <Text style={styles.headerTitle}>Select Celebration Type</Text>
@@ -168,7 +169,7 @@ export function CelebrationTypePickerModal({
               onPress={handleClose}
               accessibilityLabel="Close celebration type picker"
             >
-              <X size={18} color="#641E3D" />
+              <X size={18} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
             </VellureButton>
           </View>
 
@@ -266,7 +267,7 @@ export function CelebrationTypePickerModal({
 
                         {isSelected && (
                           <View style={styles.checkWrap}>
-                            <Check size={14} color="#641E3D" strokeWidth={2.5} />
+                            <Check size={14} color={legacyColorValues["palette-legacy-6f46d9113a"]} strokeWidth={2.5} />
                           </View>
                         )}
                       </VellureButton>
@@ -289,7 +290,7 @@ export function CelebrationTypePickerModal({
                     style={styles.customAddBtn}
                     onPress={() => handleSelect(searchQuery.trim())}
                   >
-                    <Plus size={16} color="#641E3D" strokeWidth={2.2} />
+                    <Plus size={16} color={legacyColorValues["palette-legacy-6f46d9113a"]} strokeWidth={2.2} />
                     <Text style={styles.customAddBtnText}>
                       Use "{searchQuery.trim()}" as Celebration Type
                     </Text>
@@ -338,7 +339,7 @@ export function CelebrationTypePickerModal({
                             <View style={styles.checkWrap}>
                               <Check
                                 size={14}
-                                color="#641E3D"
+                                color={legacyColorValues["palette-legacy-6f46d9113a"]}
                                 strokeWidth={2.5}
                               />
                             </View>
@@ -360,22 +361,22 @@ export function CelebrationTypePickerModal({
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(20, 10, 15, 0.65)',
+    backgroundColor: legacyColorValues["palette-legacy-a8f7ed0781"],
     justifyContent: 'flex-end',
   },
   backdrop: {
     ...StyleSheet.absoluteFillObject,
   },
   sheetContainer: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderTopLeftRadius: 32,
     borderTopRightRadius: 32,
     maxHeight: '85%',
     minHeight: 480,
     borderTopWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     paddingBottom: Platform.OS === 'ios' ? 36 : 24,
-    shadowColor: '#000000',
+    shadowColor: legacyColorValues["palette-legacy-7b2817bf9b"],
     shadowOffset: { width: 0, height: -8 },
     shadowOpacity: 0.15,
     shadowRadius: 18,
@@ -385,7 +386,7 @@ const styles = StyleSheet.create({
     width: 44,
     height: 5,
     borderRadius: 3,
-    backgroundColor: '#E6DCCE',
+    backgroundColor: legacyColorValues["palette-legacy-7d7bbba975"],
     alignSelf: 'center',
     marginTop: 10,
     marginBottom: 6,
@@ -397,7 +398,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#F4ECE1',
+    borderBottomColor: legacyColorValues["palette-legacy-940db2258f"],
   },
   headerTitleRow: {
     flexDirection: 'row',
@@ -408,20 +409,20 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     alignItems: 'center',
     justifyContent: 'center',
   },
   headerTitle: {
-    color: '#2A121E',
+    color: legacyColorValues["palette-legacy-dc73204e13"],
     fontSize: 16,
     fontWeight: '800',
     letterSpacing: -0.2,
   },
   headerSubtitle: {
-    color: '#7D6F75',
+    color: legacyColorValues["palette-legacy-2130957955"],
     fontSize: 11.5,
     fontWeight: '500',
   },
@@ -429,7 +430,7 @@ const styles = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: 17,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -446,7 +447,7 @@ const styles = StyleSheet.create({
     fontSize: 10,
     fontWeight: '800',
     letterSpacing: 1,
-    color: '#D2AD6B',
+    color: legacyColorValues["palette-legacy-84966afa5b"],
     marginBottom: 8,
   },
   quickPillsRow: {
@@ -457,21 +458,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 7,
     borderRadius: 20,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   quickPillActive: {
-    backgroundColor: '#641E3D',
-    borderColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
+    borderColor: legacyColorValues["palette-legacy-6f46d9113a"],
   },
   quickPillText: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#4A3E44',
+    color: legacyColorValues["palette-legacy-35f334d130"],
   },
   quickPillTextActive: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
   },
   listScroll: {
     flex: 1,
@@ -487,7 +488,7 @@ const styles = StyleSheet.create({
   categoryHeader: {
     paddingVertical: 6,
     borderBottomWidth: 1,
-    borderBottomColor: '#F4ECE1',
+    borderBottomColor: legacyColorValues["palette-legacy-940db2258f"],
     marginBottom: 6,
   },
   categoryTitle: {
@@ -495,7 +496,7 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     textTransform: 'uppercase',
     letterSpacing: 0.8,
-    color: '#A4959B',
+    color: legacyColorValues["palette-legacy-90f8feef6a"],
   },
   categoryItemsGrid: {
     gap: 2,
@@ -512,12 +513,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     borderRadius: 14,
     marginVertical: 2,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
   },
   optionItemActive: {
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderWidth: 1,
-    borderColor: '#E8DCC8',
+    borderColor: legacyColorValues["palette-legacy-39ad944c8e"],
   },
   optionLeft: {
     flexDirection: 'row',
@@ -529,10 +530,10 @@ const styles = StyleSheet.create({
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: '#D7CEC7',
+    backgroundColor: legacyColorValues["palette-legacy-b7edda7aa4"],
   },
   optionDotActive: {
-    backgroundColor: '#D2AD6B',
+    backgroundColor: legacyColorValues["palette-legacy-84966afa5b"],
     width: 8,
     height: 8,
     borderRadius: 4,
@@ -540,18 +541,18 @@ const styles = StyleSheet.create({
   optionText: {
     fontSize: 13.5,
     fontWeight: '600',
-    color: '#3B2D33',
+    color: legacyColorValues["palette-legacy-00b38b9322"],
     flex: 1,
   },
   optionTextActive: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontWeight: '800',
   },
   checkWrap: {
     width: 24,
     height: 24,
     borderRadius: 12,
-    backgroundColor: '#F4D58D',
+    backgroundColor: legacyColorValues["palette-legacy-9feaed5ab7"],
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -563,13 +564,13 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 13.5,
     fontWeight: '700',
-    color: '#4A3E44',
+    color: legacyColorValues["palette-legacy-35f334d130"],
     textAlign: 'center',
     marginBottom: 4,
   },
   emptySubtitle: {
     fontSize: 12,
-    color: '#8D7F85',
+    color: legacyColorValues["palette-legacy-f610970ff4"],
     textAlign: 'center',
   },
   customAddBtn: {
@@ -577,9 +578,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderWidth: 1,
-    borderColor: '#D2AD6B',
+    borderColor: legacyColorValues["palette-legacy-84966afa5b"],
     borderRadius: 14,
     paddingVertical: 12,
     paddingHorizontal: 16,
@@ -588,6 +589,6 @@ const styles = StyleSheet.create({
   customAddBtnText: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
   },
 });

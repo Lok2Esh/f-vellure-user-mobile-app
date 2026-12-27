@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import React from 'react';
 import { View, StyleSheet, StyleProp, ViewStyle, TextStyle } from 'react-native';
 import { colors } from '../../constants/theme';
@@ -141,52 +142,52 @@ const toneBgStyles = StyleSheet.create({
     backgroundColor: colors.gold,
   },
   success: {
-    backgroundColor: '#E7F7EF',
+    backgroundColor: legacyColorValues["palette-legacy-8b3eee7843"],
     borderWidth: 1,
-    borderColor: '#C3EBD5',
+    borderColor: legacyColorValues["palette-legacy-bec6734c01"],
   },
   warning: {
-    backgroundColor: '#FEF3C7',
+    backgroundColor: legacyColorValues["palette-legacy-5106142d0d"],
     borderWidth: 1,
-    borderColor: '#FDE68A',
+    borderColor: legacyColorValues["palette-legacy-3fd4e05297"],
   },
   error: {
-    backgroundColor: '#FEE2E2',
+    backgroundColor: legacyColorValues["palette-legacy-4b54505300"],
     borderWidth: 1,
-    borderColor: '#FECACA',
+    borderColor: legacyColorValues["palette-legacy-22028368ab"],
   },
   neutral: {
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderWidth: 1,
-    borderColor: '#E8DCC8',
+    borderColor: legacyColorValues["palette-legacy-39ad944c8e"],
   },
   glass: {
-    backgroundColor: 'rgba(0,0,0,0.45)',
+    backgroundColor: legacyColorValues["palette-legacy-554de51a1e"],
   },
   custom: {},
 });
 
 const toneTextStyles = StyleSheet.create({
   primary: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
   },
   gold: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
   },
   success: {
-    color: '#166534',
+    color: legacyColorValues["palette-legacy-e21c21ccc2"],
   },
   warning: {
-    color: '#92400E',
+    color: legacyColorValues["palette-legacy-90b141cff8"],
   },
   error: {
-    color: '#991B1B',
+    color: legacyColorValues["palette-legacy-71158e06f1"],
   },
   neutral: {
     color: colors.textPrimary,
   },
   glass: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
   },
   custom: {},
 });

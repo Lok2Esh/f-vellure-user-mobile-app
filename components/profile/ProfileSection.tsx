@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React from 'react';
@@ -88,7 +89,7 @@ export function ProfileMenuItem({
 
       <ChevronRight
         size={16}
-        color={destructive ? '#B63A4A' : '#A08F7E'}
+        color={destructive ? legacyColorValues["palette-legacy-79116b8f08"] : legacyColorValues["palette-legacy-3226779c38"]}
         style={{ marginLeft: 6 }}
       />
     </VellureButton>
@@ -100,7 +101,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   sectionTitle: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 12,
     fontWeight: '900',
     textTransform: 'uppercase',
@@ -109,19 +110,19 @@ const styles = StyleSheet.create({
     marginLeft: 4,
   },
   sectionSubtitle: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '500',
     marginBottom: 8,
     marginLeft: 4,
   },
   card: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 22,
     paddingVertical: 4,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
-    shadowColor: '#641E3D',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
+    shadowColor: legacyColorValues["palette-legacy-6f46d9113a"],
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.04,
     shadowRadius: 8,
@@ -136,62 +137,62 @@ const styles = StyleSheet.create({
   },
   menuItemBorder: {
     borderBottomWidth: 1,
-    borderBottomColor: '#F7EFE2',
+    borderBottomColor: legacyColorValues["palette-legacy-3fba4a49f8"],
   },
   iconWrap: {
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 12,
   },
   iconWrapDestructive: {
-    backgroundColor: '#FEE2E2',
+    backgroundColor: legacyColorValues["palette-legacy-4b54505300"],
   },
   copyCol: {
     flex: 1,
   },
   itemTitle: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 14,
     fontWeight: '800',
   },
   itemTitleDestructive: {
-    color: '#B63A4A',
+    color: legacyColorValues["palette-legacy-79116b8f08"],
   },
   itemDescription: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     lineHeight: 15,
     marginTop: 1,
     fontWeight: '500',
   },
   badgeWrap: {
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 8,
     marginLeft: 6,
   },
   badgeGold: {
-    backgroundColor: '#FAF1E3',
+    backgroundColor: legacyColorValues["palette-legacy-de3794af84"],
     borderWidth: 1,
-    borderColor: '#ECD8B5',
+    borderColor: legacyColorValues["palette-legacy-4646798648"],
   },
   badgeSuccess: {
-    backgroundColor: '#DCFCE7',
+    backgroundColor: legacyColorValues["palette-legacy-64033be9a6"],
   },
   badgeText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 10,
     fontWeight: '800',
   },
   badgeTextGold: {
-    color: '#8A6A23',
+    color: legacyColorValues["palette-legacy-33217be296"],
   },
   badgeTextSuccess: {
-    color: '#15803D',
+    color: legacyColorValues["palette-legacy-7d4ff8ff7b"],
   },
 });

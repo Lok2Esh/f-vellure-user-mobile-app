@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React from 'react';
@@ -40,7 +41,7 @@ export function ActivePlanHero({
       {/* Top Badge & Progress */}
       <View style={styles.headerRow}>
         <View style={styles.primaryBadge}>
-          <Sparkles size={11} color="#D2AD6B" />
+          <Sparkles size={11} color={legacyColorValues["palette-legacy-84966afa5b"]} />
           <Text style={styles.primaryBadgeText}>Primary Active Blueprint</Text>
         </View>
         <View style={[styles.statusBadge, { backgroundColor: statusBadge.bg }]}>
@@ -53,15 +54,15 @@ export function ActivePlanHero({
       <Text style={styles.titleText}>{plan.name}</Text>
       <View style={styles.metaRow}>
         <View style={styles.metaItem}>
-          <Calendar size={12} color="#D4C6CE" />
+          <Calendar size={12} color={legacyColorValues["palette-legacy-d835fa391d"]} />
           <Text style={styles.metaText}>{plan.eventDate || 'Flexible Date'}</Text>
         </View>
         <View style={styles.metaItem}>
-          <Users size={12} color="#D4C6CE" />
+          <Users size={12} color={legacyColorValues["palette-legacy-d835fa391d"]} />
           <Text style={styles.metaText}>{plan.guestCount} Guests</Text>
         </View>
         <View style={styles.metaItem}>
-          <IndianRupee size={12} color="#D4C6CE" />
+          <IndianRupee size={12} color={legacyColorValues["palette-legacy-d835fa391d"]} />
           <Text style={styles.metaText}>{budgetFormatted}</Text>
         </View>
       </View>
@@ -95,7 +96,7 @@ export function ActivePlanHero({
 
       {/* Next Step Box */}
       <View style={styles.nextStepBox}>
-        <CheckCircle2 size={13} color="#34D399" />
+        <CheckCircle2 size={13} color={legacyColorValues["palette-legacy-0f176030df"]} />
         <Text style={styles.nextStepText} numberOfLines={1}>
           Next: {plan.nextRecommendedStep}
         </Text>
@@ -110,7 +111,7 @@ export function ActivePlanHero({
           accessibilityRole="button"
           accessibilityLabel="Edit AI Budget"
         >
-          <Sliders size={13} color="#641E3D" />
+          <Sliders size={13} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
           <Text style={styles.secUtilityBtnText}>Edit AI Budget</Text>
         </VellureButton>
 
@@ -126,7 +127,7 @@ export function ActivePlanHero({
           accessibilityRole="button"
           accessibilityLabel="Find More Vendors"
         >
-          <Store size={13} color="#641E3D" />
+          <Store size={13} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
           <Text style={styles.secUtilityBtnText}>Find Vendors</Text>
         </VellureButton>
       </View>
@@ -140,7 +141,7 @@ export function ActivePlanHero({
           accessibilityRole="button"
           accessibilityLabel="Open plan workspace details"
         >
-          <FolderKanban size={14} color="#641E3D" />
+          <FolderKanban size={14} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
           <Text style={styles.workspaceBtnText}>View Workspace</Text>
         </VellureButton>
 
@@ -152,7 +153,7 @@ export function ActivePlanHero({
           accessibilityLabel="Resume planning with AI"
         >
           <Text style={styles.resumeBtnText}>Resume Plan</Text>
-          <ArrowRight size={13} color="#FFFFFF" />
+          <ArrowRight size={13} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
         </VellureButton>
       </View>
     </View>
@@ -161,14 +162,14 @@ export function ActivePlanHero({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#2A121E',
+    backgroundColor: legacyColorValues["palette-legacy-dc73204e13"],
     borderRadius: 24,
     padding: 18,
     borderWidth: 1,
-    borderColor: '#4A2333',
+    borderColor: legacyColorValues["palette-legacy-b7845cc769"],
     marginHorizontal: 20,
     marginBottom: 16,
-    shadowColor: '#2A121E',
+    shadowColor: legacyColorValues["palette-legacy-dc73204e13"],
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.25,
     shadowRadius: 18,
@@ -183,16 +184,16 @@ const styles = StyleSheet.create({
   primaryBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(210, 173, 107, 0.18)',
+    backgroundColor: legacyColorValues["palette-legacy-8950217e44"],
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 8,
     gap: 4,
     borderWidth: 1,
-    borderColor: 'rgba(210, 173, 107, 0.35)',
+    borderColor: legacyColorValues["palette-legacy-bd7b3f4582"],
   },
   primaryBadgeText: {
-    color: '#F4D374',
+    color: legacyColorValues["palette-legacy-60277a0375"],
     fontSize: 9,
     fontWeight: '900',
     textTransform: 'uppercase',
@@ -208,7 +209,7 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   titleText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 18,
     fontWeight: '900',
     marginBottom: 4,
@@ -225,7 +226,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   metaText: {
-    color: '#D4C6CE',
+    color: legacyColorValues["palette-legacy-d835fa391d"],
     fontSize: 11,
     fontWeight: '600',
   },
@@ -236,32 +237,32 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   progressLabel: {
-    color: '#D4C6CE',
+    color: legacyColorValues["palette-legacy-d835fa391d"],
     fontSize: 10,
     fontWeight: '700',
     textTransform: 'uppercase',
   },
   progressValue: {
-    color: '#34D399',
+    color: legacyColorValues["palette-legacy-0f176030df"],
     fontSize: 11,
     fontWeight: '900',
   },
   progressTrack: {
     height: 6,
-    backgroundColor: 'rgba(255, 255, 255, 0.12)',
+    backgroundColor: legacyColorValues["palette-legacy-b749cc2591"],
     borderRadius: 3,
     overflow: 'hidden',
     marginBottom: 12,
   },
   progressFill: {
     height: '100%',
-    backgroundColor: '#D2AD6B',
+    backgroundColor: legacyColorValues["palette-legacy-84966afa5b"],
     borderRadius: 3,
   },
   metricsGrid: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.06)',
+    backgroundColor: legacyColorValues["palette-legacy-3748776e48"],
     borderRadius: 14,
     paddingVertical: 8,
     marginBottom: 12,
@@ -271,12 +272,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   metricNum: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 14,
     fontWeight: '900',
   },
   metricText: {
-    color: '#D4C6CE',
+    color: legacyColorValues["palette-legacy-d835fa391d"],
     fontSize: 9,
     fontWeight: '700',
     textTransform: 'uppercase',
@@ -284,22 +285,22 @@ const styles = StyleSheet.create({
   metricDivider: {
     width: 1,
     height: 18,
-    backgroundColor: 'rgba(255, 255, 255, 0.15)',
+    backgroundColor: legacyColorValues["palette-legacy-5089217ef2"],
   },
   nextStepBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: legacyColorValues["palette-legacy-c34f5a2a4d"],
     borderRadius: 12,
     paddingHorizontal: 10,
     paddingVertical: 8,
     gap: 6,
     marginBottom: 14,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderColor: legacyColorValues["palette-legacy-d635c939da"],
   },
   nextStepText: {
-    color: '#F4ECEF',
+    color: legacyColorValues["palette-legacy-6696aa8fc5"],
     fontSize: 11,
     fontWeight: '700',
     flex: 1,
@@ -314,13 +315,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     paddingVertical: 9,
     borderRadius: 12,
     gap: 6,
   },
   secUtilityBtnText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 11,
     fontWeight: '800',
   },
@@ -333,13 +334,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FAF1E3',
+    backgroundColor: legacyColorValues["palette-legacy-de3794af84"],
     paddingVertical: 11,
     borderRadius: 12,
     gap: 6,
   },
   workspaceBtnText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 12,
     fontWeight: '800',
   },
@@ -348,15 +349,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
     paddingVertical: 11,
     borderRadius: 12,
     gap: 6,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.2)',
+    borderColor: legacyColorValues["palette-legacy-2bfbe87360"],
   },
   resumeBtnText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 12,
     fontWeight: '800',
   },

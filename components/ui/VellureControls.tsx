@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import React, { forwardRef } from 'react';
 import {
   Platform,
@@ -16,19 +17,24 @@ import {
 } from 'react-native';
 import { Check, ChevronDown, Clock3 } from 'lucide-react-native';
 
+import { colors } from '../../constants/theme';
+
 const palette = {
-  burgundy: '#641E3D',
-  burgundyPressed: '#50152F',
-  gold: '#D2AD6B',
-  champagne: '#FAF5EC',
-  border: '#E8DCC8',
-  ink: '#2D2025',
-  muted: '#786B70',
-  white: '#FFFFFF',
-  danger: '#B42318',
+  burgundy: legacyColorValues["palette-legacy-6f46d9113a"],
+  burgundyPressed: legacyColorValues["palette-legacy-d413538737"],
+  gold: legacyColorValues["palette-legacy-84966afa5b"],
+  champagne: legacyColorValues["palette-legacy-d2b004cafc"],
+  border: legacyColorValues["palette-legacy-39ad944c8e"],
+  ink: legacyColorValues["palette-legacy-9d46466d1d"],
+  muted: legacyColorValues["palette-legacy-4d86977c9f"],
+  white: legacyColorValues["palette-legacy-f2074b6cef"],
+  danger: legacyColorValues["palette-legacy-0dcdbfad72"],
 };
 
 export type VellureButtonVariant =
+  | 'base'
+  | 'solid'
+  | 'text'
   | 'unstyled'
   | 'primary'
   | 'secondary'
@@ -39,6 +45,8 @@ export type VellureButtonVariant =
 export interface VellureButtonProps extends TouchableOpacityProps {
   variant?: VellureButtonVariant;
   fullWidth?: boolean;
+  leadingIcon?: React.ReactNode;
+  trailingIcon?: React.ReactNode;
 }
 
 /**
@@ -56,7 +64,10 @@ export const VellureButton = forwardRef<View, VellureButtonProps>(
       disabled,
       fullWidth,
       style,
-      variant = 'unstyled',
+      variant = style ? 'unstyled' : 'base',
+      leadingIcon,
+      trailingIcon,
+      children,
       ...props
     },
     ref
@@ -77,7 +88,11 @@ export const VellureButton = forwardRef<View, VellureButtonProps>(
           style,
         ]}
         {...props}
-      />
+      >
+        {leadingIcon}
+        {children}
+        {trailingIcon}
+      </TouchableOpacity>
     );
   }
 );
@@ -91,7 +106,7 @@ export const VellureTextInput = forwardRef<TextInput, VellureTextInputProps>(
   function VellureTextInput(
     {
       inputStyle,
-      placeholderTextColor = '#9A8E94',
+      placeholderTextColor = legacyColorValues["palette-legacy-6beb1be003"],
       selectionColor = palette.gold,
       style,
       ...props
@@ -117,7 +132,7 @@ export interface VellureSwitchProps extends SwitchProps {
 /** Shared boolean switch with brand defaults and overridable native props. */
 export function VellureSwitch({
   activeColor = palette.burgundy,
-  ios_backgroundColor = '#D8D0C5',
+  ios_backgroundColor = legacyColorValues["palette-legacy-a73f91a74a"],
   thumbColor,
   trackColor,
   ...props
@@ -126,7 +141,7 @@ export function VellureSwitch({
     <Switch
       ios_backgroundColor={ios_backgroundColor}
       thumbColor={thumbColor ?? palette.white}
-      trackColor={trackColor ?? { false: '#D8D0C5', true: activeColor }}
+      trackColor={trackColor ?? { false: legacyColorValues["palette-legacy-a73f91a74a"], true: activeColor }}
       {...props}
     />
   );
@@ -204,13 +219,16 @@ export function VellureFieldTrigger({
 
 const variantStyles = StyleSheet.create({
   unstyled: {},
+  base: {},
+  text: {},
+  solid: { backgroundColor: colors.primary, borderColor: colors.primary },
   primary: {
     backgroundColor: palette.burgundy,
     borderColor: palette.burgundy,
   },
   secondary: {
     backgroundColor: palette.gold,
-    borderColor: '#B98F48',
+    borderColor: legacyColorValues["palette-legacy-e28ad2d771"],
   },
   outline: {
     backgroundColor: palette.white,
@@ -232,7 +250,7 @@ const styles = StyleSheet.create({
   },
   buttonSized: {
     minHeight: 44,
-    borderRadius: 14,
+    borderRadius: 8,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
@@ -264,7 +282,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: 6,
     borderWidth: 1.5,
-    borderColor: '#B9AA9F',
+    borderColor: legacyColorValues["palette-legacy-fd55c88dbe"],
     backgroundColor: palette.white,
   },
   checkboxBoxChecked: {
@@ -305,3 +323,4 @@ const styles = StyleSheet.create({
     color: palette.muted,
   },
 });
+

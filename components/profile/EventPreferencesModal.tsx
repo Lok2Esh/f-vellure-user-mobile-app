@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React,
@@ -121,13 +122,13 @@ export function EventPreferencesModal({
               <Text style={styles.subtitle}>Curates personalized vendor matches</Text>
             </View>
             <VellureButton onPress={onClose} style={styles.closeBtn}>
-              <X size={18} color="#2D2025" />
+              <X size={18} color={legacyColorValues["palette-legacy-9d46466d1d"]} />
             </VellureButton>
           </View>
 
           {/* Explanation Banner */}
           <View style={styles.infoBanner}>
-            <Info size={14} color="#8A6A23" />
+            <Info size={14} color={legacyColorValues["palette-legacy-33217be296"]} />
             <Text style={styles.infoText}>
               Vellure uses these preferences exclusively to recommend relevant vendors and packages.
             </Text>
@@ -237,7 +238,7 @@ export function EventPreferencesModal({
             {/* Footer Buttons */}
             <View style={styles.footerRow}>
               <VellureButton style={styles.resetBtn} onPress={handleReset} activeOpacity={0.75}>
-                <RotateCcw size={13} color="#641E3D" />
+                <RotateCcw size={13} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                 <Text style={styles.resetBtnText}>Reset</Text>
               </VellureButton>
 
@@ -248,7 +249,7 @@ export function EventPreferencesModal({
                 activeOpacity={0.88}
               >
                 {isSaving ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={legacyColorValues["palette-legacy-f2074b6cef"]} />
                 ) : (
                   <Text style={styles.saveBtnText}>Save Preferences</Text>
                 )}
@@ -264,11 +265,11 @@ export function EventPreferencesModal({
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(20, 10, 15, 0.65)',
+    backgroundColor: legacyColorValues["palette-legacy-a8f7ed0781"],
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderTopLeftRadius: 26,
     borderTopRightRadius: 26,
     padding: 20,
@@ -281,12 +282,12 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   title: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 17,
     fontWeight: '900',
   },
   subtitle: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '500',
     marginTop: 1,
@@ -297,16 +298,16 @@ const styles = StyleSheet.create({
   infoBanner: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FAF1E3',
+    backgroundColor: legacyColorValues["palette-legacy-de3794af84"],
     padding: 10,
     borderRadius: 12,
     gap: 6,
     marginBottom: 16,
     borderWidth: 1,
-    borderColor: '#ECD8B5',
+    borderColor: legacyColorValues["palette-legacy-4646798648"],
   },
   infoText: {
-    color: '#6A531C',
+    color: legacyColorValues["palette-legacy-ab57d99d88"],
     fontSize: 11,
     fontWeight: '600',
     flex: 1,
@@ -316,7 +317,7 @@ const styles = StyleSheet.create({
     paddingBottom: 28,
   },
   sectionHeading: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 11,
     fontWeight: '800',
     textTransform: 'uppercase',
@@ -333,21 +334,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 7,
     borderRadius: 12,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   chipActive: {
-    backgroundColor: '#641E3D',
-    borderColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
+    borderColor: legacyColorValues["palette-legacy-6f46d9113a"],
   },
   chipText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '700',
   },
   chipTextActive: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontWeight: '800',
   },
   footerRow: {
@@ -362,30 +363,30 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderRadius: 14,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     gap: 5,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   resetBtnText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 12,
     fontWeight: '800',
   },
   saveBtn: {
     flex: 1,
-    backgroundColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
     paddingVertical: 14,
     borderRadius: 16,
     alignItems: 'center',
-    shadowColor: '#641E3D',
+    shadowColor: legacyColorValues["palette-legacy-6f46d9113a"],
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.25,
     shadowRadius: 8,
     elevation: 3,
   },
   saveBtnText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 13,
     fontWeight: '900',
     letterSpacing: 0.3,

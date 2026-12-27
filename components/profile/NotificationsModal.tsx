@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton,
   VellureSwitch } from "@/components/ui/VellureControls";
@@ -63,13 +64,13 @@ export function NotificationsModal({ visible, onClose }: NotificationsModalProps
               <Text style={styles.subtitle}>Manage quotation alerts and updates</Text>
             </View>
             <VellureButton onPress={onClose} style={styles.closeBtn}>
-              <X size={18} color="#2D2025" />
+              <X size={18} color={legacyColorValues["palette-legacy-9d46466d1d"]} />
             </VellureButton>
           </View>
 
           {isLoading ? (
             <View style={styles.centerBox}>
-              <ActivityIndicator size="small" color="#641E3D" />
+              <ActivityIndicator size="small" color={legacyColorValues["palette-legacy-6f46d9113a"]} />
             </View>
           ) : (
             <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
@@ -84,8 +85,8 @@ export function NotificationsModal({ visible, onClose }: NotificationsModalProps
                 <VellureSwitch
                   value={prefs.vendorResponses}
                   onValueChange={() => handleToggle('vendorResponses')}
-                  trackColor={{ false: '#EFE3CF', true: '#641E3D' }}
-                  thumbColor="#FFFFFF"
+                  trackColor={{ false: legacyColorValues["palette-legacy-17c4bbd304"], true: legacyColorValues["palette-legacy-6f46d9113a"] }}
+                  thumbColor={legacyColorValues["palette-legacy-f2074b6cef"]}
                 />
               </View>
 
@@ -97,8 +98,8 @@ export function NotificationsModal({ visible, onClose }: NotificationsModalProps
                 <VellureSwitch
                   value={prefs.quoteUpdates}
                   onValueChange={() => handleToggle('quoteUpdates')}
-                  trackColor={{ false: '#EFE3CF', true: '#641E3D' }}
-                  thumbColor="#FFFFFF"
+                  trackColor={{ false: legacyColorValues["palette-legacy-17c4bbd304"], true: legacyColorValues["palette-legacy-6f46d9113a"] }}
+                  thumbColor={legacyColorValues["palette-legacy-f2074b6cef"]}
                 />
               </View>
 
@@ -110,8 +111,8 @@ export function NotificationsModal({ visible, onClose }: NotificationsModalProps
                 <VellureSwitch
                   value={prefs.eventReminders}
                   onValueChange={() => handleToggle('eventReminders')}
-                  trackColor={{ false: '#EFE3CF', true: '#641E3D' }}
-                  thumbColor="#FFFFFF"
+                  trackColor={{ false: legacyColorValues["palette-legacy-17c4bbd304"], true: legacyColorValues["palette-legacy-6f46d9113a"] }}
+                  thumbColor={legacyColorValues["palette-legacy-f2074b6cef"]}
                 />
               </View>
 
@@ -126,8 +127,8 @@ export function NotificationsModal({ visible, onClose }: NotificationsModalProps
                 <VellureSwitch
                   value={prefs.planningRecommendations}
                   onValueChange={() => handleToggle('planningRecommendations')}
-                  trackColor={{ false: '#EFE3CF', true: '#641E3D' }}
-                  thumbColor="#FFFFFF"
+                  trackColor={{ false: legacyColorValues["palette-legacy-17c4bbd304"], true: legacyColorValues["palette-legacy-6f46d9113a"] }}
+                  thumbColor={legacyColorValues["palette-legacy-f2074b6cef"]}
                 />
               </View>
 
@@ -139,8 +140,8 @@ export function NotificationsModal({ visible, onClose }: NotificationsModalProps
                 <VellureSwitch
                   value={prefs.partnerOffers}
                   onValueChange={() => handleToggle('partnerOffers')}
-                  trackColor={{ false: '#EFE3CF', true: '#641E3D' }}
-                  thumbColor="#FFFFFF"
+                  trackColor={{ false: legacyColorValues["palette-legacy-17c4bbd304"], true: legacyColorValues["palette-legacy-6f46d9113a"] }}
+                  thumbColor={legacyColorValues["palette-legacy-f2074b6cef"]}
                 />
               </View>
 
@@ -155,8 +156,8 @@ export function NotificationsModal({ visible, onClose }: NotificationsModalProps
                 <VellureSwitch
                   value={prefs.pushEnabled}
                   onValueChange={() => handleToggle('pushEnabled')}
-                  trackColor={{ false: '#EFE3CF', true: '#641E3D' }}
-                  thumbColor="#FFFFFF"
+                  trackColor={{ false: legacyColorValues["palette-legacy-17c4bbd304"], true: legacyColorValues["palette-legacy-6f46d9113a"] }}
+                  thumbColor={legacyColorValues["palette-legacy-f2074b6cef"]}
                 />
               </View>
 
@@ -168,8 +169,8 @@ export function NotificationsModal({ visible, onClose }: NotificationsModalProps
                 <VellureSwitch
                   value={prefs.smsMarketing}
                   onValueChange={() => handleToggle('smsMarketing')}
-                  trackColor={{ false: '#EFE3CF', true: '#641E3D' }}
-                  thumbColor="#FFFFFF"
+                  trackColor={{ false: legacyColorValues["palette-legacy-17c4bbd304"], true: legacyColorValues["palette-legacy-6f46d9113a"] }}
+                  thumbColor={legacyColorValues["palette-legacy-f2074b6cef"]}
                 />
               </View>
 
@@ -181,8 +182,8 @@ export function NotificationsModal({ visible, onClose }: NotificationsModalProps
                 <VellureSwitch
                   value={prefs.emailMarketing}
                   onValueChange={() => handleToggle('emailMarketing')}
-                  trackColor={{ false: '#EFE3CF', true: '#641E3D' }}
-                  thumbColor="#FFFFFF"
+                  trackColor={{ false: legacyColorValues["palette-legacy-17c4bbd304"], true: legacyColorValues["palette-legacy-6f46d9113a"] }}
+                  thumbColor={legacyColorValues["palette-legacy-f2074b6cef"]}
                 />
               </View>
             </ScrollView>
@@ -196,11 +197,11 @@ export function NotificationsModal({ visible, onClose }: NotificationsModalProps
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(20, 10, 15, 0.65)',
+    backgroundColor: legacyColorValues["palette-legacy-a8f7ed0781"],
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderTopLeftRadius: 26,
     borderTopRightRadius: 26,
     padding: 20,
@@ -213,15 +214,15 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     paddingBottom: 10,
     borderBottomWidth: 1,
-    borderBottomColor: '#F7EFE2',
+    borderBottomColor: legacyColorValues["palette-legacy-3fba4a49f8"],
   },
   title: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 17,
     fontWeight: '900',
   },
   subtitle: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '500',
     marginTop: 1,
@@ -237,7 +238,7 @@ const styles = StyleSheet.create({
     paddingBottom: 28,
   },
   sectionHeading: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 11,
     fontWeight: '800',
     textTransform: 'uppercase',
@@ -251,19 +252,19 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#F7EFE2',
+    borderBottomColor: legacyColorValues["palette-legacy-3fba4a49f8"],
   },
   rowInfo: {
     flex: 1,
     paddingRight: 16,
   },
   rowTitle: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 13,
     fontWeight: '800',
   },
   rowDesc: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     marginTop: 2,
     lineHeight: 15,

@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React,
@@ -68,6 +69,8 @@ import { CalendarModal } from '../../components/ui/CalendarModal';
 import { VendorWorkHistory, VendorWorkItem } from '../../components/vendor/VendorWorkHistory';
 import { VendorServiceCatalog } from '../../components/vendor/VendorServiceCatalog';
 import { colors } from '../../constants/theme';
+import { localVendorCatalogueEnabled } from '../../services/vendorCatalogue';
+import { LocalVendorDetail } from '../../components/vendor/LocalVendorDetail';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const PAGE_PADDING = 18;
@@ -160,6 +163,14 @@ function normalizeVendor(raw: any): NormalizedVendor {
 }
 
 export default function VendorDetailsScreen() {
+  const params = useLocalSearchParams<{ id?: string; source?: string; request?: string }>();
+  if (params.id && params.source === 'local' && localVendorCatalogueEnabled()) {
+    return <LocalVendorDetail key={params.id} id={params.id} openRequest={params.request === '1'} />;
+  }
+  return <LegacyVendorDetails />;
+}
+
+function LegacyVendorDetails() {
   const { id } = useLocalSearchParams();
   const vendorId = Array.isArray(id) ? id[0] : id;
 
@@ -249,7 +260,7 @@ export default function VendorDetailsScreen() {
   if (isLoading) {
     return (
       <View style={styles.centerScreen}>
-        <ActivityIndicator size="large" color="#641E3D" />
+        <ActivityIndicator size="large" color={legacyColorValues["palette-legacy-6f46d9113a"]} />
         <Text style={styles.loadingText}>Loading verified partner profile...</Text>
       </View>
     );
@@ -258,7 +269,7 @@ export default function VendorDetailsScreen() {
   if (!vendor) {
     return (
       <View style={styles.centerScreen}>
-        <Store size={44} color="#641E3D" />
+        <Store size={44} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
         <Text style={styles.emptyTitle}>This vendor is no longer available</Text>
         <Text style={styles.emptyCopy}>
           The requested specialist listing may have been updated, relocated, or temporarily unlisted.
@@ -336,7 +347,7 @@ export default function VendorDetailsScreen() {
         <Modal visible={true} transparent animationType="fade" onRequestClose={() => setFullscreenImage(null)}>
           <View style={styles.fullscreenModal}>
             <VellureButton style={styles.closeFullscreenBtn} onPress={() => setFullscreenImage(null)}>
-              <X size={24} color="#FFFFFF" />
+              <X size={24} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
             </VellureButton>
             <Image source={{ uri: fullscreenImage }} style={styles.fullscreenImg} resizeMode="contain" />
           </View>
@@ -368,7 +379,7 @@ export default function VendorDetailsScreen() {
 
           {/* Navigation Bar Over Hero */}
           <VellureButton onPress={() => router.back()} style={styles.backButton} accessibilityRole="button" accessibilityLabel="Go back">
-            <ArrowLeft size={20} color="#FFFFFF" strokeWidth={2.4} />
+            <ArrowLeft size={20} color={legacyColorValues["palette-legacy-f2074b6cef"]} strokeWidth={2.4} />
           </VellureButton>
 
           <View style={styles.topRightActions}>
@@ -379,7 +390,7 @@ export default function VendorDetailsScreen() {
               accessibilityRole="button"
               accessibilityLabel="Compare partner"
             >
-              <Scale size={16} color={isComparing ? '#641E3D' : '#FFFFFF'} strokeWidth={2.2} />
+              <Scale size={16} color={isComparing ? legacyColorValues["palette-legacy-6f46d9113a"] : legacyColorValues["palette-legacy-f2074b6cef"]} strokeWidth={2.2} />
             </VellureButton>
 
             <VellureButton
@@ -391,8 +402,8 @@ export default function VendorDetailsScreen() {
             >
               <Heart
                 size={16}
-                color={isSaved ? '#E11D48' : '#FFFFFF'}
-                fill={isSaved ? '#E11D48' : 'transparent'}
+                color={isSaved ? legacyColorValues["palette-legacy-cb2995bdee"] : legacyColorValues["palette-legacy-f2074b6cef"]}
+                fill={isSaved ? legacyColorValues["palette-legacy-cb2995bdee"] : 'transparent'}
                 strokeWidth={2.2}
               />
             </VellureButton>
@@ -409,7 +420,7 @@ export default function VendorDetailsScreen() {
         <View style={styles.profileCard}>
           <View style={styles.categoryRow}>
             <View style={styles.categoryChip}>
-              <CategoryIcon size={12} color="#641E3D" />
+              <CategoryIcon size={12} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
               <Text style={styles.categoryChipText}>{serviceMeta.label}</Text>
             </View>
             <VerifiedBadge status={vendor.status} isVerified={vendor.verified} size="medium" />
@@ -418,7 +429,7 @@ export default function VendorDetailsScreen() {
           <Text style={styles.vendorName}>{vendor.businessName}</Text>
 
           <View style={styles.locationLine}>
-            <MapPin size={13} color="#8C6F3E" />
+            <MapPin size={13} color={legacyColorValues["palette-legacy-2c5ea3a326"]} />
             <Text style={styles.locationText}>
               {[vendor.locality, vendor.city].filter(Boolean).join(', ') || 'Location not published'}
               {vendor.serviceRadiusKm ? ` (Serves within ${vendor.serviceRadiusKm} km)` : ''}
@@ -474,9 +485,9 @@ export default function VendorDetailsScreen() {
               accessibilityLabel={inCustomPackage ? "In custom package" : "Add to custom package"}
             >
               {inCustomPackage ? (
-                <CheckCircle2 size={16} color="#287857" strokeWidth={2.4} />
+                <CheckCircle2 size={16} color={legacyColorValues["palette-legacy-1253a36c45"]} strokeWidth={2.4} />
               ) : (
-                <Package size={16} color="#641E3D" />
+                <Package size={16} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
               )}
               <View style={styles.customPackageHeroCopy}>
                 <Text style={[styles.customPackageHeroTitle, inCustomPackage && styles.customPackageHeroTitleActive]}>
@@ -505,13 +516,13 @@ export default function VendorDetailsScreen() {
         {activePlan && (
           <View style={styles.planMatchCard}>
             <View style={styles.planMatchHeader}>
-              <Sparkles size={14} color="#8A6A23" />
+              <Sparkles size={14} color={legacyColorValues["palette-legacy-33217be296"]} />
               <Text style={styles.planMatchTitle}>Match for your {activePlan.eventType} in {activePlan.city}</Text>
             </View>
 
             <View style={styles.matchChipsRow}>
               <View style={[styles.matchPill, isCityMatch && styles.matchPillActive]}>
-                <CheckCircle2 size={11} color={isCityMatch ? '#287857' : '#8A7A70'} />
+                <CheckCircle2 size={11} color={isCityMatch ? legacyColorValues["palette-legacy-1253a36c45"] : legacyColorValues["palette-legacy-1e0d638989"]} />
                 <Text style={[styles.matchPillText, isCityMatch && styles.matchPillTextActive]}>
                   {isCityMatch ? `Operates in ${activePlan.city}` : `Located in ${vendor.city}`}
                 </Text>
@@ -519,7 +530,7 @@ export default function VendorDetailsScreen() {
 
               {activePlan.guestCount && vendor.capacityMax ? (
                 <View style={[styles.matchPill, isCapacityMatch && styles.matchPillActive]}>
-                  <CheckCircle2 size={11} color={isCapacityMatch ? '#287857' : '#8A7A70'} />
+                  <CheckCircle2 size={11} color={isCapacityMatch ? legacyColorValues["palette-legacy-1253a36c45"] : legacyColorValues["palette-legacy-1e0d638989"]} />
                   <Text style={[styles.matchPillText, isCapacityMatch && styles.matchPillTextActive]}>
                     Fits {activePlan.guestCount} guests
                   </Text>
@@ -528,7 +539,7 @@ export default function VendorDetailsScreen() {
 
               {activePlan.budgetMax && vendor.basePrice ? (
                 <View style={[styles.matchPill, isBudgetMatch && styles.matchPillActive]}>
-                  <CheckCircle2 size={11} color={isBudgetMatch ? '#287857' : '#8A7A70'} />
+                  <CheckCircle2 size={11} color={isBudgetMatch ? legacyColorValues["palette-legacy-1253a36c45"] : legacyColorValues["palette-legacy-1e0d638989"]} />
                   <Text style={[styles.matchPillText, isBudgetMatch && styles.matchPillTextActive]}>
                     Within budget allocation
                   </Text>
@@ -541,7 +552,7 @@ export default function VendorDetailsScreen() {
               onPress={() => setPlanModalVisible(true)}
               activeOpacity={0.82}
             >
-              <Briefcase size={13} color="#641E3D" />
+              <Briefcase size={13} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
               <Text style={styles.addPlanQuickText}>Add to "{activePlan.name}"</Text>
             </VellureButton>
           </View>
@@ -593,7 +604,7 @@ export default function VendorDetailsScreen() {
                   <View style={styles.amenitiesWrap}>
                     {vendor.amenities.map((amenity, i) => (
                       <View key={i} style={styles.amenityChip}>
-                        <CheckCircle2 size={11} color="#287857" />
+                        <CheckCircle2 size={11} color={legacyColorValues["palette-legacy-1253a36c45"]} />
                         <Text style={styles.amenityChipText}>{amenity}</Text>
                       </View>
                     ))}
@@ -605,7 +616,7 @@ export default function VendorDetailsScreen() {
                 <>
                   <Text style={[styles.sectionHeading, { marginTop: 16 }]}>Lead Coordinator</Text>
                   <View style={styles.coordinatorCard}>
-                    <ShieldCheck size={20} color="#D2AD6B" />
+                    <ShieldCheck size={20} color={legacyColorValues["palette-legacy-84966afa5b"]} />
                     <View>
                       <Text style={styles.coordinatorName}>{vendor.user.name}</Text>
                       <Text style={styles.coordinatorRole}>Vendor account contact</Text>
@@ -661,7 +672,7 @@ export default function VendorDetailsScreen() {
                       onPress={() => setPlanModalVisible(true)}
                       activeOpacity={0.8}
                     >
-                      <Briefcase size={12} color="#641E3D" />
+                      <Briefcase size={12} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                       <Text style={styles.pkgAddText}>Add Package to Plan</Text>
                     </VellureButton>
 
@@ -670,7 +681,7 @@ export default function VendorDetailsScreen() {
                       onPress={() => setInquiryModalVisible(true)}
                       activeOpacity={0.88}
                     >
-                      <Send size={12} color="#FFFFFF" />
+                      <Send size={12} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
                       <Text style={styles.pkgQuoteText}>Request Quote</Text>
                     </VellureButton>
                   </View>
@@ -684,7 +695,7 @@ export default function VendorDetailsScreen() {
             <View style={styles.sectionBlock}>
               <View style={styles.reviewsSummaryRow}>
                 <View style={styles.reviewBigScore}>
-                  <Star size={24} color="#D2AD6B" fill="#D2AD6B" />
+                  <Star size={24} color={legacyColorValues["palette-legacy-84966afa5b"]} fill={legacyColorValues["palette-legacy-84966afa5b"]} />
                   <Text style={styles.reviewBigScoreText}>{vendor.rating ? vendor.rating.toFixed(1) : 'New'}</Text>
                 </View>
                 <View>
@@ -714,7 +725,7 @@ export default function VendorDetailsScreen() {
 
               {vendor.policies?.advance ? (
                 <View style={styles.policyRow}>
-                  <FileCheck size={16} color="#641E3D" />
+                  <FileCheck size={16} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                   <View style={styles.policyCopy}>
                     <Text style={styles.policyTitle}>Advance Booking Policy</Text>
                     <Text style={styles.policyDesc}>{vendor.policies.advance}</Text>
@@ -724,7 +735,7 @@ export default function VendorDetailsScreen() {
 
               {vendor.policies?.cancellation || vendor.policies?.rescheduling ? (
                 <View style={styles.policyRow}>
-                  <FileCheck size={16} color="#641E3D" />
+                  <FileCheck size={16} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                   <View style={styles.policyCopy}>
                     <Text style={styles.policyTitle}>Cancellation & Rescheduling</Text>
                     {vendor.policies.cancellation ? <Text style={styles.policyDesc}>{vendor.policies.cancellation}</Text> : null}
@@ -735,7 +746,7 @@ export default function VendorDetailsScreen() {
 
               {vendor.policies?.travel ? (
                 <View style={styles.policyRow}>
-                  <FileCheck size={16} color="#641E3D" />
+                  <FileCheck size={16} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                   <View style={styles.policyCopy}>
                     <Text style={styles.policyTitle}>Travel & Outstation Coverage</Text>
                     <Text style={styles.policyDesc}>{vendor.policies.travel}</Text>
@@ -761,7 +772,7 @@ export default function VendorDetailsScreen() {
         {/* ──── 6. AVAILABILITY REQUEST WIDGET ──── */}
         <View style={styles.availabilityCard}>
           <View style={styles.availHeader}>
-            <Calendar size={15} color="#641E3D" />
+            <Calendar size={15} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
             <Text style={styles.availTitle}>Check Date Availability</Text>
           </View>
           <Text style={styles.availSubtitle}>
@@ -773,11 +784,11 @@ export default function VendorDetailsScreen() {
             onPress={() => setCalendarModalVisible(true)}
             activeOpacity={0.85}
           >
-            <Calendar size={13} color="#D2AD6B" />
+            <Calendar size={13} color={legacyColorValues["palette-legacy-84966afa5b"]} />
             <Text style={styles.availDateBtnText}>
               {selectedInquiryDate ? `Date: ${selectedInquiryDate}` : 'Select Celebration Date'}
             </Text>
-            <ChevronRight size={14} color="#641E3D" />
+            <ChevronRight size={14} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
           </VellureButton>
         </View>
       </ScrollView>
@@ -792,7 +803,7 @@ export default function VendorDetailsScreen() {
           accessibilityLabel={`View custom package with ${customPackage.vendors.length} vendors`}
         >
           <View style={styles.floatingVendorPackageIcon}>
-            <Package size={15} color="#F4D58D" />
+            <Package size={15} color={legacyColorValues["palette-legacy-9feaed5ab7"]} />
           </View>
           <View style={styles.floatingVendorPackageCopy}>
             <Text style={styles.floatingVendorPackageTitle}>Custom Package Active</Text>
@@ -813,7 +824,7 @@ export default function VendorDetailsScreen() {
           onPress={handleToggleFavorite}
           activeOpacity={0.8}
         >
-          <Heart size={18} color={isSaved ? '#E11D48' : '#641E3D'} fill={isSaved ? '#E11D48' : 'transparent'} />
+          <Heart size={18} color={isSaved ? legacyColorValues["palette-legacy-cb2995bdee"] : legacyColorValues["palette-legacy-6f46d9113a"]} fill={isSaved ? legacyColorValues["palette-legacy-cb2995bdee"] : 'transparent'} />
         </VellureButton>
 
         <VellureButton
@@ -821,7 +832,7 @@ export default function VendorDetailsScreen() {
           onPress={handleToggleCustomPackage}
           activeOpacity={0.85}
         >
-          {inCustomPackage ? <CheckCircle2 size={15} color="#287857" strokeWidth={2.4} /> : <Package size={15} color="#641E3D" />}
+          {inCustomPackage ? <CheckCircle2 size={15} color={legacyColorValues["palette-legacy-1253a36c45"]} strokeWidth={2.4} /> : <Package size={15} color={legacyColorValues["palette-legacy-6f46d9113a"]} />}
           <Text style={[styles.stickyPackageBtnText, inCustomPackage && styles.stickyPackageBtnTextActive]}>
             {inCustomPackage ? 'In Package' : '+ Package'}
           </Text>
@@ -832,7 +843,7 @@ export default function VendorDetailsScreen() {
           onPress={() => setPlanModalVisible(true)}
           activeOpacity={0.85}
         >
-          <Briefcase size={14} color="#641E3D" />
+          <Briefcase size={14} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
           <Text style={styles.stickyPlanBtnText}>Plan</Text>
         </VellureButton>
 
@@ -841,7 +852,7 @@ export default function VendorDetailsScreen() {
           onPress={() => setInquiryModalVisible(true)}
           activeOpacity={0.88}
         >
-          <Send size={14} color="#FFFFFF" />
+          <Send size={14} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
           <Text style={styles.stickyQuoteBtnText}>Request Quote</Text>
         </VellureButton>
       </View>
@@ -872,23 +883,23 @@ export default function VendorDetailsScreen() {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: '#FDFBF7',
+    backgroundColor: legacyColorValues["palette-legacy-76b13c0c49"],
   },
   centerScreen: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FDFBF7',
+    backgroundColor: legacyColorValues["palette-legacy-76b13c0c49"],
     paddingHorizontal: 28,
   },
   loadingText: {
     marginTop: 14,
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 13,
     fontWeight: '700',
   },
   emptyTitle: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 18,
     fontWeight: '900',
     marginTop: 12,
@@ -896,7 +907,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   emptyCopy: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 12,
     textAlign: 'center',
     lineHeight: 18,
@@ -907,26 +918,26 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   primaryBtn: {
-    backgroundColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
     paddingHorizontal: 18,
     paddingVertical: 10,
     borderRadius: 12,
   },
   primaryBtnText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 12,
     fontWeight: '800',
   },
   secondaryBtn: {
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     paddingHorizontal: 18,
     paddingVertical: 10,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   secondaryBtnText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 12,
     fontWeight: '800',
   },
@@ -936,7 +947,7 @@ const styles = StyleSheet.create({
   hero: {
     height: 270,
     width: '100%',
-    backgroundColor: '#2A151D',
+    backgroundColor: legacyColorValues["palette-legacy-9045a460ad"],
     position: 'relative',
   },
   heroScroll: {
@@ -961,7 +972,7 @@ const styles = StyleSheet.create({
   },
   heroShade: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(20, 10, 15, 0.35)',
+    backgroundColor: legacyColorValues["palette-legacy-3f4971fa44"],
   },
   backButton: {
     position: 'absolute',
@@ -972,9 +983,9 @@ const styles = StyleSheet.create({
     borderRadius: 19,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(0,0,0,0.42)',
+    backgroundColor: legacyColorValues["palette-legacy-86def6ffcd"],
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.25)',
+    borderColor: legacyColorValues["palette-legacy-aacf6e2b68"],
   },
   topRightActions: {
     position: 'absolute',
@@ -989,41 +1000,41 @@ const styles = StyleSheet.create({
     borderRadius: 19,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(0,0,0,0.42)',
+    backgroundColor: legacyColorValues["palette-legacy-86def6ffcd"],
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.25)',
+    borderColor: legacyColorValues["palette-legacy-aacf6e2b68"],
   },
   actionRoundBtnActive: {
-    backgroundColor: '#FAF5EC',
-    borderColor: '#D2AD6B',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
+    borderColor: legacyColorValues["palette-legacy-84966afa5b"],
   },
   actionRoundBtnSaved: {
-    backgroundColor: '#FFFFFF',
-    borderColor: '#FECDD3',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
+    borderColor: legacyColorValues["palette-legacy-80dcfeb3e3"],
   },
   galleryCountBadge: {
     position: 'absolute',
     bottom: 16,
     right: 18,
-    backgroundColor: 'rgba(0,0,0,0.6)',
+    backgroundColor: legacyColorValues["palette-legacy-f71fbab138"],
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 12,
   },
   galleryCountText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 10,
     fontWeight: '800',
   },
   profileCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     marginHorizontal: PAGE_PADDING,
     marginTop: -20,
     borderRadius: 24,
     padding: 18,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
-    shadowColor: '#641E3D',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
+    shadowColor: legacyColorValues["palette-legacy-6f46d9113a"],
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.08,
     shadowRadius: 12,
@@ -1038,22 +1049,22 @@ const styles = StyleSheet.create({
   categoryChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     paddingHorizontal: 8,
     paddingVertical: 3.5,
     borderRadius: 8,
     gap: 4,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   categoryChipText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 9,
     fontWeight: '900',
     textTransform: 'uppercase',
   },
   vendorName: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 20,
     fontWeight: '900',
     marginBottom: 4,
@@ -1065,7 +1076,7 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   locationText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '600',
     flex: 1,
@@ -1073,25 +1084,25 @@ const styles = StyleSheet.create({
   metricsBar: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 14,
     paddingVertical: 10,
     paddingHorizontal: 8,
     marginBottom: 14,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   metricItem: {
     flex: 1,
     alignItems: 'center',
   },
   metricValue: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 13,
     fontWeight: '900',
   },
   metricSub: {
-    color: '#8A7A70',
+    color: legacyColorValues["palette-legacy-1e0d638989"],
     fontSize: 8,
     fontWeight: '800',
     textTransform: 'uppercase',
@@ -1100,14 +1111,14 @@ const styles = StyleSheet.create({
   metricDivider: {
     width: 1,
     height: 24,
-    backgroundColor: '#EFE3CF',
+    backgroundColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   pricingPanel: {
-    backgroundColor: '#2A121E',
+    backgroundColor: legacyColorValues["palette-legacy-dc73204e13"],
     borderRadius: 16,
     padding: 14,
     borderWidth: 1,
-    borderColor: '#5B3042',
+    borderColor: legacyColorValues["palette-legacy-551eaec432"],
   },
   pricingHeader: {
     alignItems: 'flex-start',
@@ -1115,7 +1126,7 @@ const styles = StyleSheet.create({
     marginBottom: 7,
   },
   pricingHeading: {
-    color: '#F4E8D6',
+    color: legacyColorValues["palette-legacy-1efacb6e39"],
     fontSize: 10,
     fontWeight: '900',
     textTransform: 'uppercase',
@@ -1125,18 +1136,18 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   pricingDisclaimer: {
-    color: '#CBBBC1',
+    color: legacyColorValues["palette-legacy-63e56ee958"],
     fontSize: 9.5,
     lineHeight: 14,
   },
   planMatchCard: {
-    backgroundColor: '#FFFDF9',
+    backgroundColor: legacyColorValues["palette-legacy-904d42db67"],
     marginHorizontal: PAGE_PADDING,
     marginTop: 12,
     borderRadius: 18,
     padding: 14,
     borderWidth: 1,
-    borderColor: '#ECD8B5',
+    borderColor: legacyColorValues["palette-legacy-4646798648"],
   },
   planMatchHeader: {
     flexDirection: 'row',
@@ -1145,7 +1156,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   planMatchTitle: {
-    color: '#8A6A23',
+    color: legacyColorValues["palette-legacy-33217be296"],
     fontSize: 11,
     fontWeight: '900',
     textTransform: 'uppercase',
@@ -1159,40 +1170,40 @@ const styles = StyleSheet.create({
   matchPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     paddingHorizontal: 8,
     paddingVertical: 3.5,
     borderRadius: 8,
     gap: 4,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   matchPillActive: {
-    backgroundColor: '#EAF7F0',
-    borderColor: '#C2EAD4',
+    backgroundColor: legacyColorValues["palette-legacy-2e5546adf3"],
+    borderColor: legacyColorValues["palette-legacy-28dd2d7560"],
   },
   matchPillText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 10,
     fontWeight: '700',
   },
   matchPillTextActive: {
-    color: '#287857',
+    color: legacyColorValues["palette-legacy-1253a36c45"],
     fontWeight: '800',
   },
   addPlanQuickBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     paddingVertical: 8,
     borderRadius: 10,
     gap: 5,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   addPlanQuickText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 11,
     fontWeight: '800',
   },
@@ -1207,21 +1218,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: 13,
     paddingVertical: 7,
     borderRadius: 10,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   tabBtnActive: {
-    backgroundColor: '#641E3D',
-    borderColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
+    borderColor: legacyColorValues["palette-legacy-6f46d9113a"],
   },
   tabBtnText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '700',
   },
   tabBtnTextActive: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontWeight: '800',
   },
   tabContentArea: {
@@ -1231,13 +1242,13 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   sectionHeading: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 15,
     fontWeight: '900',
     marginBottom: 8,
   },
   bodyParagraph: {
-    color: '#5A4D52',
+    color: legacyColorValues["palette-legacy-99ace893a9"],
     fontSize: 12,
     lineHeight: 18,
   },
@@ -1249,45 +1260,45 @@ const styles = StyleSheet.create({
   amenityChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     paddingHorizontal: 9,
     paddingVertical: 4.5,
     borderRadius: 8,
     gap: 4,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   amenityChipText: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 11,
     fontWeight: '700',
   },
   coordinatorCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 14,
     padding: 12,
     gap: 10,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   coordinatorName: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 13,
     fontWeight: '900',
   },
   coordinatorRole: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 10,
     fontWeight: '600',
   },
   itemCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 16,
     padding: 14,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     marginBottom: 10,
   },
   itemHeader: {
@@ -1297,14 +1308,14 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   itemTitle: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 13,
     fontWeight: '900',
     flex: 1,
     marginRight: 6,
   },
   itemDesc: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     lineHeight: 16,
     marginBottom: 10,
@@ -1313,25 +1324,25 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     paddingHorizontal: 9,
     paddingVertical: 5,
     borderRadius: 8,
     gap: 4,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   itemEnquireText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 10,
     fontWeight: '800',
   },
   packageCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 18,
     padding: 16,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     marginBottom: 12,
   },
   packageHeader: {
@@ -1345,37 +1356,37 @@ const styles = StyleSheet.create({
     marginRight: 8,
   },
   pkgTitle: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 15,
     fontWeight: '900',
   },
   pkgScale: {
-    color: '#8A7A70',
+    color: legacyColorValues["palette-legacy-1e0d638989"],
     fontSize: 10,
     fontWeight: '700',
     marginTop: 2,
   },
   pkgDesc: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     lineHeight: 16,
     marginBottom: 10,
   },
   inclusionsBox: {
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 12,
     padding: 10,
     marginBottom: 12,
   },
   inclusionsTitle: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 10,
     fontWeight: '800',
     textTransform: 'uppercase',
     marginBottom: 4,
   },
   incItem: {
-    color: '#4A3E44',
+    color: legacyColorValues["palette-legacy-35f334d130"],
     fontSize: 11,
     lineHeight: 16,
   },
@@ -1388,15 +1399,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     paddingVertical: 9,
     borderRadius: 10,
     gap: 5,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   pkgAddText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 11,
     fontWeight: '800',
   },
@@ -1405,34 +1416,34 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
     paddingVertical: 9,
     borderRadius: 10,
     gap: 5,
   },
   pkgQuoteText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 11,
     fontWeight: '800',
   },
   portfolioCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 18,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     marginBottom: 12,
   },
   portfolioImg: {
     width: '100%',
     height: 160,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
   },
   portfolioBody: {
     padding: 12,
   },
   portfolioTitle: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 14,
     fontWeight: '900',
     marginBottom: 4,
@@ -1448,31 +1459,31 @@ const styles = StyleSheet.create({
     gap: 3,
   },
   portfolioMetaText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 10,
     fontWeight: '600',
   },
   portfolioScope: {
-    color: '#5A4D52',
+    color: legacyColorValues["palette-legacy-99ace893a9"],
     fontSize: 11,
     lineHeight: 15,
   },
   emptyCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 16,
     padding: 20,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     gap: 6,
   },
   emptyCardTitle: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 13,
     fontWeight: '900',
   },
   emptyCardCopy: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     textAlign: 'center',
     lineHeight: 16,
@@ -1481,12 +1492,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 16,
     padding: 12,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   reviewBigScore: {
     flexDirection: 'row',
@@ -1494,25 +1505,25 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   reviewBigScoreText: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 22,
     fontWeight: '900',
   },
   reviewHeading: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 13,
     fontWeight: '900',
   },
   reviewSub: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 10,
   },
   reviewCardItem: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 14,
     padding: 12,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     marginBottom: 8,
   },
   reviewCardTop: {
@@ -1522,72 +1533,72 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   reviewerName: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 12,
     fontWeight: '800',
   },
   reviewEventTag: {
-    color: '#8A7A70',
+    color: legacyColorValues["palette-legacy-1e0d638989"],
     fontSize: 10,
     fontWeight: '600',
     marginBottom: 6,
   },
   reviewText: {
-    color: '#4A3E44',
+    color: legacyColorValues["palette-legacy-35f334d130"],
     fontSize: 11,
     lineHeight: 16,
   },
   policyRow: {
     flexDirection: 'row',
     gap: 8,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 14,
     padding: 12,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     marginBottom: 8,
   },
   policyCopy: {
     flex: 1,
   },
   policyTitle: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 12,
     fontWeight: '800',
     marginBottom: 2,
   },
   policyDesc: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     lineHeight: 15,
   },
   faqCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 12,
     padding: 12,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     marginBottom: 8,
   },
   faqQuestion: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 12,
     fontWeight: '800',
     marginBottom: 4,
   },
   faqAnswer: {
-    color: '#5A4D52',
+    color: legacyColorValues["palette-legacy-99ace893a9"],
     fontSize: 11,
     lineHeight: 16,
   },
   availabilityCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 20,
     marginHorizontal: PAGE_PADDING,
     marginTop: 8,
     padding: 16,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   availHeader: {
     flexDirection: 'row',
@@ -1596,13 +1607,13 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   availTitle: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 13,
     fontWeight: '900',
     textTransform: 'uppercase',
   },
   availSubtitle: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     lineHeight: 16,
     marginBottom: 12,
@@ -1611,15 +1622,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 12,
     paddingHorizontal: 14,
     paddingVertical: 11,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   availDateBtnText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 12,
     fontWeight: '800',
     flex: 1,
@@ -1630,16 +1641,16 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: PAGE_PADDING,
     paddingTop: 12,
     paddingBottom: 24,
     borderTopWidth: 1,
-    borderTopColor: '#EFE3CF',
+    borderTopColor: legacyColorValues["palette-legacy-17c4bbd304"],
     gap: 8,
-    shadowColor: '#000000',
+    shadowColor: legacyColorValues["palette-legacy-7b2817bf9b"],
     shadowOffset: { width: 0, height: -4 },
     shadowOpacity: 0.06,
     shadowRadius: 10,
@@ -1649,120 +1660,120 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
   customPackageHeroBtn: {
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 16,
     padding: 12,
     borderWidth: 1.5,
-    borderColor: '#D2AD6B',
+    borderColor: legacyColorValues["palette-legacy-84966afa5b"],
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
   },
   customPackageHeroBtnActive: {
-    backgroundColor: '#ECF8F1',
-    borderColor: '#A5CDBE',
+    backgroundColor: legacyColorValues["palette-legacy-7691388814"],
+    borderColor: legacyColorValues["palette-legacy-f280bc0d2e"],
   },
   customPackageHeroCopy: { flex: 1 },
-  customPackageHeroTitle: { color: '#641E3D', fontSize: 12.5, fontWeight: '900' },
-  customPackageHeroTitleActive: { color: '#287857' },
-  customPackageHeroSub: { color: '#786B70', fontSize: 9.5, marginTop: 2, fontWeight: '600' },
+  customPackageHeroTitle: { color: legacyColorValues["palette-legacy-6f46d9113a"], fontSize: 12.5, fontWeight: '900' },
+  customPackageHeroTitleActive: { color: legacyColorValues["palette-legacy-1253a36c45"] },
+  customPackageHeroSub: { color: legacyColorValues["palette-legacy-4d86977c9f"], fontSize: 9.5, marginTop: 2, fontWeight: '600' },
   customPackageViewBtn: {
-    backgroundColor: '#287857',
+    backgroundColor: legacyColorValues["palette-legacy-1253a36c45"],
     paddingHorizontal: 9,
     paddingVertical: 5,
     borderRadius: 8,
   },
-  customPackageViewText: { color: '#FFFFFF', fontSize: 10, fontWeight: '900', textTransform: 'uppercase' },
+  customPackageViewText: { color: legacyColorValues["palette-legacy-f2074b6cef"], fontSize: 10, fontWeight: '900', textTransform: 'uppercase' },
   floatingVendorPackageBar: {
     position: 'absolute',
     bottom: 80,
     left: 18,
     right: 18,
-    backgroundColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
     borderRadius: 18,
     padding: 12,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    shadowColor: '#641E3D',
+    shadowColor: legacyColorValues["palette-legacy-6f46d9113a"],
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.28,
     shadowRadius: 12,
     elevation: 8,
     borderWidth: 1,
-    borderColor: 'rgba(244, 213, 141, 0.3)',
+    borderColor: legacyColorValues["palette-legacy-cf77080df1"],
     zIndex: 99,
   },
   floatingVendorPackageIcon: {
     width: 34,
     height: 34,
     borderRadius: 10,
-    backgroundColor: 'rgba(255, 255, 255, 0.12)',
+    backgroundColor: legacyColorValues["palette-legacy-b749cc2591"],
     alignItems: 'center',
     justifyContent: 'center',
   },
   floatingVendorPackageCopy: { flex: 1 },
-  floatingVendorPackageTitle: { color: '#F4D58D', fontSize: 9.5, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.4 },
-  floatingVendorPackageSubtitle: { color: '#FFFFFF', fontSize: 11.5, fontWeight: '800', marginTop: 1 },
+  floatingVendorPackageTitle: { color: legacyColorValues["palette-legacy-9feaed5ab7"], fontSize: 9.5, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.4 },
+  floatingVendorPackageSubtitle: { color: legacyColorValues["palette-legacy-f2074b6cef"], fontSize: 11.5, fontWeight: '800', marginTop: 1 },
   floatingVendorPackageAction: {
-    backgroundColor: '#F4D58D',
+    backgroundColor: legacyColorValues["palette-legacy-9feaed5ab7"],
     paddingHorizontal: 9,
     paddingVertical: 5,
     borderRadius: 8,
   },
-  floatingVendorPackageActionText: { color: '#2A121E', fontSize: 9.5, fontWeight: '900', textTransform: 'uppercase' },
+  floatingVendorPackageActionText: { color: legacyColorValues["palette-legacy-dc73204e13"], fontSize: 9.5, fontWeight: '900', textTransform: 'uppercase' },
   stickyHeartBtn: {
     width: 44,
     height: 44,
     borderRadius: 12,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   stickyHeartBtnActive: {
-    backgroundColor: '#FFF0F3',
-    borderColor: '#FECDD3',
+    backgroundColor: legacyColorValues["palette-legacy-94d0ad3e6c"],
+    borderColor: legacyColorValues["palette-legacy-80dcfeb3e3"],
   },
   stickyPackageBtn: {
     flex: 1.1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     height: 44,
     borderRadius: 12,
     gap: 4,
     borderWidth: 1,
-    borderColor: '#D2AD6B',
+    borderColor: legacyColorValues["palette-legacy-84966afa5b"],
   },
   stickyPackageBtnActive: {
-    backgroundColor: '#ECF8F1',
-    borderColor: '#BFE6CF',
+    backgroundColor: legacyColorValues["palette-legacy-7691388814"],
+    borderColor: legacyColorValues["palette-legacy-06605b0743"],
   },
   stickyPackageBtnText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 11,
     fontWeight: '900',
   },
   stickyPackageBtnTextActive: {
-    color: '#287857',
+    color: legacyColorValues["palette-legacy-1253a36c45"],
   },
   stickyPlanBtn: {
     flex: 0.9,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     height: 44,
     borderRadius: 12,
     gap: 4,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   stickyPlanBtnText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 11,
     fontWeight: '800',
   },
@@ -1771,19 +1782,19 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
     height: 44,
     borderRadius: 12,
     gap: 5,
   },
   stickyQuoteBtnText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 11.5,
     fontWeight: '800',
   },
   fullscreenModal: {
     flex: 1,
-    backgroundColor: '#000000',
+    backgroundColor: legacyColorValues["palette-legacy-7b2817bf9b"],
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -1799,3 +1810,4 @@ const styles = StyleSheet.create({
     height: SCREEN_WIDTH * 1.2,
   },
 });
+

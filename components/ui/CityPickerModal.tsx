@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React,
@@ -72,7 +73,7 @@ export function CityPickerModal({ visible, onClose, onSelect, cities }: CityPick
           </View>
 
           {/* Search Bar */}
-          <View className="px-5 py-3 border-b" style={{ borderColor: theme.colors.border.light, backgroundColor: '#FFFFFF' }}>
+          <View className="px-5 py-3 border-b" style={{ borderColor: theme.colors.border.light, backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"] }}>
             <VellureSearchInput
               placeholder="Search city or state..."
               value={searchQuery}

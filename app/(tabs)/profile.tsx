@@ -1,3 +1,5 @@
+import { FloralCanvas } from '../../components/ui/FloralCanvas';
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React,
@@ -46,8 +48,8 @@ import {
   fetchSavedVendorIds,
   fetchVendorsData,
 } from '../../services/api';
-import { getSelectedLocation, subscribeSelectedLocation } from '../../services/locationStore';
-import { colors } from '../../constants/theme';
+
+import { colors, designColors, typography } from '../../constants/theme';
 
 // Profile Components
 import { ProfileHeader } from '../../components/profile/ProfileHeader';
@@ -79,8 +81,8 @@ export default function ProfileScreen() {
     fullName: 'Event Host',
     displayName: 'Host',
     primaryCity: 'Patiala',
-    emailVerified: true,
-    phoneVerified: true,
+    emailVerified: false,
+    phoneVerified: false,
     isAuthenticated: true,
   });
 
@@ -131,8 +133,14 @@ export default function ProfileScreen() {
         fetchVendorsData().catch(() => ({})),
       ]);
 
-      const activeCity = getSelectedLocation().city;
-      setProfile(prof ? { ...prof, primaryCity: activeCity || prof.primaryCity } : prof);
+      // The local prototype profile is not proof of an authenticated or verified identity.
+      setProfile(prof.id === 'guest_user' ? {
+        ...prof,
+        phone: prof.phone === '+91 98765 43210' ? undefined : prof.phone,
+        email: prof.email === 'host@vellure.in' ? undefined : prof.email,
+        phoneVerified: false,
+        emailVerified: false,
+      } : prof);
       setActivePlan(plan);
       setInquiries(inqs);
 
@@ -147,12 +155,7 @@ export default function ProfileScreen() {
     }
   }, []);
 
-  useEffect(() => {
-    const unsubscribe = subscribeSelectedLocation((loc) => {
-      setProfile((p) => (p ? { ...p, primaryCity: loc.city } : p));
-    });
-    return unsubscribe;
-  }, []);
+
 
   useFocusEffect(
     useCallback(() => {
@@ -195,14 +198,14 @@ export default function ProfileScreen() {
   if (isLoading && !refreshing) {
     return (
       <View style={styles.centerScreen}>
-        <ActivityIndicator size="large" color="#641E3D" />
+        <ActivityIndicator size="large" color={legacyColorValues["palette-legacy-6f46d9113a"]} />
         <Text style={styles.loadingText}>Loading Host Account Center...</Text>
       </View>
     );
   }
 
   return (
-    <View style={styles.screen}>
+    <FloralCanvas style={styles.screen}>
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
@@ -250,7 +253,7 @@ export default function ProfileScreen() {
             subtitle="Manage blueprints, shortlisted partners, and quotations"
           >
             <ProfileMenuItem
-              icon={<FolderKanban size={17} color="#641E3D" />}
+              icon={<FolderKanban size={17} color={legacyColorValues["palette-legacy-6f46d9113a"]} />}
               title="My Events & Blueprints"
               description="Active and past celebration timelines"
               badgeValue={activePlan ? '1 Active' : undefined}
@@ -258,7 +261,7 @@ export default function ProfileScreen() {
               onPress={() => router.push('/(tabs)/plans')}
             />
             <ProfileMenuItem
-              icon={<FileText size={17} color="#641E3D" />}
+              icon={<FileText size={17} color={legacyColorValues["palette-legacy-6f46d9113a"]} />}
               title="Enquiries and Quotes"
               description="Review quotation proposals from verified specialists"
               badgeValue={inquiries.length > 0 ? `${inquiries.length} Sent` : undefined}
@@ -266,21 +269,21 @@ export default function ProfileScreen() {
               onPress={() => setEnquiriesOpen(true)}
             />
             <ProfileMenuItem
-              icon={<Heart size={17} color="#641E3D" />}
+              icon={<Heart size={17} color={legacyColorValues["palette-legacy-6f46d9113a"]} />}
               title="Saved Vendors Wishlist"
               description="Shortlisted venues, photographers, and caterers"
               badgeValue={savedVendors.length > 0 ? `${savedVendors.length} Saved` : undefined}
               onPress={() => setSavedVendorsOpen(true)}
             />
             <ProfileMenuItem
-              icon={<Package size={17} color="#641E3D" />}
+              icon={<Package size={17} color={legacyColorValues["palette-legacy-6f46d9113a"]} />}
               title="Saved Curated Packages"
               description="Bundled celebrations with pre-negotiated rates"
               badgeValue="2 Bundles"
               onPress={() => setSavedPackagesOpen(true)}
             />
             <ProfileMenuItem
-              icon={<SlidersHorizontal size={17} color="#641E3D" />}
+              icon={<SlidersHorizontal size={17} color={legacyColorValues["palette-legacy-6f46d9113a"]} />}
               title="Event Preferences"
               description="Theme, dietary, and celebration priorities"
               isLast
@@ -294,7 +297,7 @@ export default function ProfileScreen() {
             subtitle="Tailor local suggestions and celebration styles"
           >
             <ProfileMenuItem
-              icon={<MapPin size={17} color="#641E3D" />}
+              icon={<MapPin size={17} color={legacyColorValues["palette-legacy-6f46d9113a"]} />}
               title="Preferred City"
               description="Current host market"
               badgeValue={profile.primaryCity || 'Patiala'}
@@ -302,13 +305,13 @@ export default function ProfileScreen() {
               onPress={() => setLocationsOpen(true)}
             />
             <ProfileMenuItem
-              icon={<Columns3 size={17} color="#641E3D" />}
+              icon={<Columns3 size={17} color={legacyColorValues["palette-legacy-6f46d9113a"]} />}
               title="Saved Locations & Venues"
               description="Residences, celebration palaces, and cities"
               onPress={() => setLocationsOpen(true)}
             />
             <ProfileMenuItem
-              icon={<Sparkles size={17} color="#641E3D" />}
+              icon={<Sparkles size={17} color={legacyColorValues["palette-legacy-6f46d9113a"]} />}
               title="Ceremony & Dietary Settings"
               description="Inclusive traditions and multi-cuisine preferences"
               isLast
@@ -322,7 +325,7 @@ export default function ProfileScreen() {
             subtitle="Configure quotation alerts, reminders, and digests"
           >
             <ProfileMenuItem
-              icon={<Bell size={17} color="#641E3D" />}
+              icon={<Bell size={17} color={legacyColorValues["palette-legacy-6f46d9113a"]} />}
               title="Notification Center & Alerts"
               description="Instant SMS, push, and email quote updates"
               badgeValue="Active"
@@ -330,7 +333,7 @@ export default function ProfileScreen() {
               onPress={() => setNotificationsOpen(true)}
             />
             <ProfileMenuItem
-              icon={<Flame size={17} color="#641E3D" />}
+              icon={<Flame size={17} color={legacyColorValues["palette-legacy-6f46d9113a"]} />}
               title="Partner Perks & Recommendations"
               description="Seasonal upgrades and exclusive partner offers"
               isLast
@@ -344,13 +347,13 @@ export default function ProfileScreen() {
             subtitle="Verified credentials, privacy controls, and data exports"
           >
             <ProfileMenuItem
-              icon={<ShieldCheck size={17} color="#641E3D" />}
+              icon={<ShieldCheck size={17} color={legacyColorValues["palette-legacy-6f46d9113a"]} />}
               title="Personal Information & Credentials"
               description="Linked mobile number and registered email"
               onPress={() => setSecurityOpen(true)}
             />
             <ProfileMenuItem
-              icon={<FileLock size={17} color="#641E3D" />}
+              icon={<FileLock size={17} color={legacyColorValues["palette-legacy-6f46d9113a"]} />}
               title="Privacy Controls & Export Data"
               description="Manage data retention and download event summary"
               isLast
@@ -364,7 +367,7 @@ export default function ProfileScreen() {
             subtitle="Dedicated event advisor desk and safety help"
           >
             <ProfileMenuItem
-              icon={<Headphones size={17} color="#641E3D" />}
+              icon={<Headphones size={17} color={legacyColorValues["palette-legacy-6f46d9113a"]} />}
               title="Vellure Event Concierge"
               description="Senior advisor helpline: 1800 200 4500 (9am-9pm IST)"
               badgeValue="Advisor Desk"
@@ -372,13 +375,13 @@ export default function ProfileScreen() {
               onPress={() => setConciergeOpen(true)}
             />
             <ProfileMenuItem
-              icon={<HelpCircle size={17} color="#641E3D" />}
+              icon={<HelpCircle size={17} color={legacyColorValues["palette-legacy-6f46d9113a"]} />}
               title="Help Center & FAQs"
               description="Common questions about booking and verification"
               onPress={() => setLegalOpen(true)}
             />
             <ProfileMenuItem
-              icon={<ShieldAlert size={17} color="#B63A4A" />}
+              icon={<ShieldAlert size={17} color={legacyColorValues["palette-legacy-79116b8f08"]} />}
               title="Report a Vendor or Concern"
               description="Submit an inquiry to Vellure Trust & Safety"
               isLast
@@ -392,7 +395,7 @@ export default function ProfileScreen() {
             subtitle="Transparent policies and marketplace terms"
           >
             <ProfileMenuItem
-              icon={<FileText size={17} color="#641E3D" />}
+              icon={<FileText size={17} color={legacyColorValues["palette-legacy-6f46d9113a"]} />}
               title="How Vellure Works & Policies"
               description="Verification standards, pricing transparency & privacy"
               badgeValue="v1.0.0"
@@ -410,7 +413,7 @@ export default function ProfileScreen() {
               accessibilityRole="button"
               accessibilityLabel="Log out of account"
             >
-              <LogOut size={16} color="#641E3D" />
+              <LogOut size={16} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
               <Text style={styles.logoutBtnText}>Log Out of Account</Text>
             </VellureButton>
 
@@ -421,7 +424,7 @@ export default function ProfileScreen() {
               accessibilityRole="button"
               accessibilityLabel="Delete Vellure account"
             >
-              <Trash2 size={14} color="#B63A4A" />
+              <Trash2 size={14} color={legacyColorValues["palette-legacy-79116b8f08"]} />
               <Text style={styles.deleteAccountBtnText}>Clear Saved Data / Delete Account</Text>
             </VellureButton>
           </View>
@@ -429,12 +432,12 @@ export default function ProfileScreen() {
       </ScrollView>
 
       {/* ──── ALL SUB-SCREEN MODALS ──── */}
-      <EditProfileModal
+      {editProfileOpen && <EditProfileModal
         visible={editProfileOpen}
         profile={profile}
         onClose={() => setEditProfileOpen(false)}
-        onProfileUpdated={(updated) => setProfile(updated)}
-      />
+        onProfileUpdated={setProfile}
+      />}
 
       <EventPreferencesModal
         visible={preferencesOpen}
@@ -515,23 +518,23 @@ export default function ProfileScreen() {
         onConfirm={confirmModal.onConfirm}
         onClose={() => setConfirmModal((prev) => ({ ...prev, visible: false }))}
       />
-    </View>
+    </FloralCanvas>
   );
 }
 
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: '#FDFBF7',
+    backgroundColor: colors.cream,
   },
   centerScreen: {
     flex: 1,
-    backgroundColor: '#FDFBF7',
+    backgroundColor: legacyColorValues["palette-legacy-76b13c0c49"],
     alignItems: 'center',
     justifyContent: 'center',
   },
   loadingText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 14,
     fontWeight: '700',
     marginTop: 14,
@@ -555,17 +558,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     paddingVertical: 14,
     paddingHorizontal: 24,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     width: '100%',
     gap: 8,
   },
   logoutBtnText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 13,
     fontWeight: '800',
   },
@@ -576,8 +579,10 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   deleteAccountBtnText: {
-    color: '#B63A4A',
+    color: legacyColorValues["palette-legacy-79116b8f08"],
     fontSize: 11,
     fontWeight: '700',
   },
 });
+
+

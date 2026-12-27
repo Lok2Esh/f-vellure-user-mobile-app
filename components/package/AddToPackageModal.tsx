@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import React, { useState, useEffect } from 'react';
 import {
   Modal,
@@ -197,7 +198,7 @@ export function AddToPackageModal({
           <View style={styles.header}>
             <View style={styles.headerTitleRow}>
               <View style={styles.iconCircle}>
-                <PackagePlus size={18} color="#641E3D" />
+                <PackagePlus size={18} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.headerTitle}>Add to Celebration Suite</Text>
@@ -212,7 +213,7 @@ export function AddToPackageModal({
               accessibilityRole="button"
               accessibilityLabel="Close package selection modal"
             >
-              <X size={18} color="#2D2025" />
+              <X size={18} color={legacyColorValues["palette-legacy-9d46466d1d"]} />
             </VellureButton>
           </View>
 
@@ -240,7 +241,7 @@ export function AddToPackageModal({
           {/* ──── 3. SUCCESS BANNER ──── */}
           {successBanner && (
             <View style={styles.successToast}>
-              <CheckCircle2 size={16} color="#287857" />
+              <CheckCircle2 size={16} color={legacyColorValues["palette-legacy-1253a36c45"]} />
               <Text style={styles.successToastText} numberOfLines={2}>
                 {successBanner.message}
               </Text>
@@ -262,7 +263,7 @@ export function AddToPackageModal({
             {showCreateForm ? (
               <View style={styles.createCard}>
                 <View style={styles.createCardHeader}>
-                  <Sparkles size={14} color="#8A6A23" />
+                  <Sparkles size={14} color={legacyColorValues["palette-legacy-33217be296"]} />
                   <Text style={styles.createCardTitle}>Create New Custom Suite</Text>
                 </View>
 
@@ -274,7 +275,7 @@ export function AddToPackageModal({
                     value={newSuiteName}
                     onChangeText={setNewSuiteName}
                     placeholder="e.g. Royal Wedding Suite, Sangeet Night"
-                    placeholderTextColor="#A4959B"
+                    placeholderTextColor={legacyColorValues["palette-legacy-90f8feef6a"]}
                   />
                 </View>
 
@@ -299,7 +300,7 @@ export function AddToPackageModal({
                       value={newCity}
                       onChangeText={setNewCity}
                       placeholder="e.g. Patiala"
-                      placeholderTextColor="#A4959B"
+                      placeholderTextColor={legacyColorValues["palette-legacy-90f8feef6a"]}
                     />
                   </View>
 
@@ -311,7 +312,7 @@ export function AddToPackageModal({
                       onChangeText={setNewBudgetLakhs}
                       keyboardType="numeric"
                       placeholder="20"
-                      placeholderTextColor="#A4959B"
+                      placeholderTextColor={legacyColorValues["palette-legacy-90f8feef6a"]}
                     />
                   </View>
                 </View>
@@ -330,7 +331,7 @@ export function AddToPackageModal({
                     style={styles.confirmCreateBtn}
                     onPress={handleCreateAndAdd}
                   >
-                    <Plus size={14} color="#FFFFFF" />
+                    <Plus size={14} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
                     <Text style={styles.confirmCreateText}>Create & Add Specialist</Text>
                   </VellureButton>
                 </View>
@@ -343,7 +344,7 @@ export function AddToPackageModal({
                 activeOpacity={0.85}
               >
                 <View style={styles.createTriggerIconWrap}>
-                  <Plus size={16} color="#641E3D" strokeWidth={2.4} />
+                  <Plus size={16} color={legacyColorValues["palette-legacy-6f46d9113a"]} strokeWidth={2.4} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.createTriggerTitle}>+ Create New Celebration Suite</Text>
@@ -356,7 +357,7 @@ export function AddToPackageModal({
 
             {/* EXISTING CELEBRATION SUITES LIST */}
             <View style={styles.sectionTitleRow}>
-              <Package size={13} color="#641E3D" />
+              <Package size={13} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
               <Text style={styles.sectionTitle}>
                 Your Celebration Suites ({allPackages.length})
               </Text>
@@ -407,7 +408,7 @@ export function AddToPackageModal({
                     {inThisPackage ? (
                       <View style={styles.inPackageStatusRow}>
                         <View style={styles.addedBadge}>
-                          <Check size={11} color="#287857" strokeWidth={3} />
+                          <Check size={11} color={legacyColorValues["palette-legacy-1253a36c45"]} strokeWidth={3} />
                           <Text style={styles.addedBadgeText}>Already in Suite</Text>
                         </View>
                         <VellureButton
@@ -415,7 +416,7 @@ export function AddToPackageModal({
                           onPress={() => handleRemoveFromPackage(pkg)}
                           accessibilityLabel={`Remove ${vendorName} from ${pkg.name}`}
                         >
-                          <Trash2 size={12} color="#B63A4A" />
+                          <Trash2 size={12} color={legacyColorValues["palette-legacy-79116b8f08"]} />
                           <Text style={styles.removePkgText}>Remove</Text>
                         </VellureButton>
                       </View>
@@ -426,7 +427,7 @@ export function AddToPackageModal({
                         onPress={() => handleAddToExistingPackage(pkg)}
                         accessibilityLabel={`Add ${vendorName} to ${pkg.name}`}
                       >
-                        <Plus size={13} color="#FFFFFF" strokeWidth={2.4} />
+                        <Plus size={13} color={legacyColorValues["palette-legacy-f2074b6cef"]} strokeWidth={2.4} />
                         <Text style={styles.addPkgBtnText}>Add to this Suite</Text>
                       </VellureButton>
                     )}
@@ -436,7 +437,7 @@ export function AddToPackageModal({
                       onPress={() => handleOpenSuite(pkg.id)}
                     >
                       <Text style={styles.openPkgBtnText}>View Suite</Text>
-                      <ChevronRight size={11} color="#641E3D" />
+                      <ChevronRight size={11} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                     </VellureButton>
                   </View>
                 </View>
@@ -462,11 +463,11 @@ export function AddToPackageModal({
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(20, 10, 15, 0.65)',
+    backgroundColor: legacyColorValues["palette-legacy-a8f7ed0781"],
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: '#FDFBF7',
+    backgroundColor: legacyColorValues["palette-legacy-76b13c0c49"],
     borderTopLeftRadius: 26,
     borderTopRightRadius: 26,
     maxHeight: '90%',
@@ -480,8 +481,8 @@ const styles = StyleSheet.create({
     paddingTop: 18,
     paddingBottom: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#EFE3CF',
-    backgroundColor: '#FFFFFF',
+    borderBottomColor: legacyColorValues["palette-legacy-17c4bbd304"],
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderTopLeftRadius: 26,
     borderTopRightRadius: 26,
   },
@@ -496,19 +497,19 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   headerTitle: {
-    color: '#2A121E',
+    color: legacyColorValues["palette-legacy-dc73204e13"],
     fontSize: 16,
     fontWeight: '900',
   },
   headerSubtitle: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 10.5,
     fontWeight: '500',
     marginTop: 1,
@@ -517,21 +518,21 @@ const styles = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: 17,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   vendorPreviewCard: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderBottomWidth: 1,
-    borderBottomColor: '#EFE3CF',
+    borderBottomColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   vendorThumb: {
     width: 44,
@@ -547,19 +548,19 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   vendorCatText: {
-    color: '#8A6A23',
+    color: legacyColorValues["palette-legacy-33217be296"],
     fontSize: 9,
     fontWeight: '900',
     textTransform: 'uppercase',
     letterSpacing: 0.3,
   },
   vendorCityText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 9,
     fontWeight: '600',
   },
   vendorNameText: {
-    color: '#2A121E',
+    color: legacyColorValues["palette-legacy-dc73204e13"],
     fontSize: 13,
     fontWeight: '900',
     marginVertical: 1,
@@ -568,26 +569,26 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: '#EBF8F2',
+    backgroundColor: legacyColorValues["palette-legacy-6b97a3a254"],
     paddingHorizontal: 14,
     paddingVertical: 10,
     borderBottomWidth: 1,
-    borderBottomColor: '#C3ECD8',
+    borderBottomColor: legacyColorValues["palette-legacy-aa9210910d"],
   },
   successToastText: {
-    color: '#287857',
+    color: legacyColorValues["palette-legacy-1253a36c45"],
     fontSize: 11,
     fontWeight: '800',
     flex: 1,
   },
   toastCtaBtn: {
-    backgroundColor: '#287857',
+    backgroundColor: legacyColorValues["palette-legacy-1253a36c45"],
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 6,
   },
   toastCtaText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 10,
     fontWeight: '900',
   },
@@ -599,38 +600,38 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 16,
     padding: 12,
     borderWidth: 1.5,
-    borderColor: '#ECD8B5',
+    borderColor: legacyColorValues["palette-legacy-4646798648"],
     borderStyle: 'dashed',
   },
   createTriggerIconWrap: {
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     alignItems: 'center',
     justifyContent: 'center',
   },
   createTriggerTitle: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 13,
     fontWeight: '900',
   },
   createTriggerSubtitle: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 10,
     fontWeight: '500',
     marginTop: 1,
   },
   createCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 18,
     padding: 14,
     borderWidth: 1,
-    borderColor: '#ECD8B5',
+    borderColor: legacyColorValues["palette-legacy-4646798648"],
     gap: 10,
   },
   createCardHeader: {
@@ -639,10 +640,10 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingBottom: 6,
     borderBottomWidth: 1,
-    borderBottomColor: '#F5EFE6',
+    borderBottomColor: legacyColorValues["palette-legacy-13a5ca8a4d"],
   },
   createCardTitle: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 12.5,
     fontWeight: '900',
     textTransform: 'uppercase',
@@ -652,20 +653,20 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   inputLabel: {
-    color: '#8A7A70',
+    color: legacyColorValues["palette-legacy-1e0d638989"],
     fontSize: 9.5,
     fontWeight: '800',
     textTransform: 'uppercase',
   },
   textInput: {
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 8,
     fontSize: 12,
-    color: '#2A121E',
+    color: legacyColorValues["palette-legacy-dc73204e13"],
     fontWeight: '700',
   },
   typeChipsRow: {
@@ -676,21 +677,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: 9,
     paddingVertical: 4.5,
     borderRadius: 8,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   typeChipActive: {
-    backgroundColor: '#641E3D',
-    borderColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
+    borderColor: legacyColorValues["palette-legacy-6f46d9113a"],
   },
   typeChipText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 10.5,
     fontWeight: '700',
   },
   typeChipTextActive: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontWeight: '900',
   },
   twoColRow: {
@@ -707,12 +708,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 9,
     borderRadius: 10,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   cancelFormText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '800',
   },
@@ -726,7 +727,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   confirmCreateText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 11.5,
     fontWeight: '900',
   },
@@ -737,23 +738,23 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   sectionTitle: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 11,
     fontWeight: '900',
     textTransform: 'uppercase',
     letterSpacing: 0.3,
   },
   packageCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 16,
     padding: 12,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     gap: 10,
   },
   packageCardAdded: {
-    borderColor: '#C3ECD8',
-    backgroundColor: '#FCFDFD',
+    borderColor: legacyColorValues["palette-legacy-aa9210910d"],
+    backgroundColor: legacyColorValues["palette-legacy-908bc7b8f1"],
   },
   packageCardActive: {
     borderWidth: 1.5,
@@ -770,26 +771,26 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   pkgName: {
-    color: '#2A121E',
+    color: legacyColorValues["palette-legacy-dc73204e13"],
     fontSize: 13.5,
     fontWeight: '900',
   },
   activeTag: {
-    backgroundColor: '#FAF1E3',
+    backgroundColor: legacyColorValues["palette-legacy-de3794af84"],
     paddingHorizontal: 6,
     paddingVertical: 1.5,
     borderRadius: 4,
     borderWidth: 1,
-    borderColor: '#ECD8B5',
+    borderColor: legacyColorValues["palette-legacy-4646798648"],
   },
   activeTagText: {
-    color: '#8A6A23',
+    color: legacyColorValues["palette-legacy-33217be296"],
     fontSize: 8.5,
     fontWeight: '800',
     textTransform: 'uppercase',
   },
   pkgMetaText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 10,
     fontWeight: '600',
     marginTop: 2,
@@ -798,12 +799,12 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
   },
   pkgPriceTotal: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 13,
     fontWeight: '900',
   },
   pkgSpecialistsCount: {
-    color: '#8A7A70',
+    color: legacyColorValues["palette-legacy-1e0d638989"],
     fontSize: 9.5,
     fontWeight: '700',
   },
@@ -813,7 +814,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingTop: 8,
     borderTopWidth: 1,
-    borderTopColor: '#F7EFE4',
+    borderTopColor: legacyColorValues["palette-legacy-e681d816d8"],
   },
   inPackageStatusRow: {
     flexDirection: 'row',
@@ -824,15 +825,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 3.5,
-    backgroundColor: '#EBF8F2',
+    backgroundColor: legacyColorValues["palette-legacy-6b97a3a254"],
     paddingHorizontal: 7,
     paddingVertical: 3,
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: '#C3ECD8',
+    borderColor: legacyColorValues["palette-legacy-aa9210910d"],
   },
   addedBadgeText: {
-    color: '#287857',
+    color: legacyColorValues["palette-legacy-1253a36c45"],
     fontSize: 10,
     fontWeight: '800',
   },
@@ -844,7 +845,7 @@ const styles = StyleSheet.create({
     paddingVertical: 3,
   },
   removePkgText: {
-    color: '#B63A4A',
+    color: legacyColorValues["palette-legacy-79116b8f08"],
     fontSize: 10,
     fontWeight: '800',
   },
@@ -857,7 +858,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   addPkgBtnText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 10.5,
     fontWeight: '900',
   },
@@ -869,7 +870,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   openPkgBtnText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 10.5,
     fontWeight: '800',
   },

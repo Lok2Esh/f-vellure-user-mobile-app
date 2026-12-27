@@ -1,93 +1,137 @@
-import React, { useState } from 'react';
-import { Stack, router } from 'expo-router';
+import React, { useCallback, useState } from 'react';
+import { Stack, router, useFocusEffect } from 'expo-router';
 import { Image, StyleSheet, Text, View } from 'react-native';
-import { CheckCircle2, ChevronRight, Plus } from 'lucide-react-native';
-import { colors, typography } from '../constants/theme';
+import { ChevronRight, Plus } from 'lucide-react-native';
+
+import type { RequestStatus, ServiceRequest } from '../../vellure-backend/local-pilot/models';
 import { LuxuryCard, LuxuryScreen, PrimaryPill, ScreenHeader } from '../components/ui/LuxuryLayout';
 import { VellureButton } from '../components/ui/VellureControls';
+import { colors, typography } from '../constants/theme';
+import { customerPilot, errorText, pilotPhoto } from '../services/marketplacePilot';
 
-type BookingTab = 'Confirmed' | 'Pending' | 'Payments';
-const bookings = [
-  { name: 'The Leela Palace', category: 'Venue', paid: '₹3,00,000', total: '₹6,00,000', status: 'Confirmed', image: require('../assets/images/celebrations/wedding.jpg') },
-  { name: 'Priya Events & Decor', category: 'Decor & Styling', paid: '₹2,00,000', total: '₹4,00,000', status: 'Confirmed', image: require('../assets/images/celebrations/reception.jpg') },
-  { name: 'Spice Affairs Catering', category: 'Catering', paid: '₹1,00,000', total: '₹5,00,000', status: 'Pending', image: require('../assets/images/celebrations/private-party.jpg') },
-  { name: 'The Moment Makers', category: 'Photography', paid: 'Paid in full', total: '₹2,00,000', status: 'Confirmed', image: require('../assets/images/celebrations/engagement.jpg') },
-];
+const tabs = ['Confirmed', 'Requests', 'Payments'] as const;
+type BookingTab = typeof tabs[number];
+type LoadState = { status: 'loading' } | { status: 'ready'; rows: ServiceRequest[] } | { status: 'error'; message: string };
+const statuses: Record<RequestStatus, string> = {
+  pending: 'Awaiting vendor response',
+  accepted: 'Accepted by vendor',
+  declined: 'Declined by vendor',
+  booked: 'Booking confirmed',
+};
+const emptyText: Record<BookingTab, string> = {
+  Confirmed: 'No confirmed bookings yet.',
+  Requests: 'No service requests yet.',
+  Payments: 'No simulated payment activity yet.',
+};
+const inr = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2, minimumFractionDigits: 0 });
+const calendarDate = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const money = (paise: number) => inr.format(paise / 100);
+const date = (day: string) => calendarDate.format(new Date(day + 'T00:00:00Z'));
+const agreedOrListed = (row: ServiceRequest) => row.offer?.status === 'agreed' ? row.offer.pricePaise : row.listedPricePaise;
+const paymentLabel = (row: ServiceRequest) => row.payment?.status === 'paid' ? 'Simulated payment successful' : 'Simulated payment failed';
 
 export default function BookingsScreen() {
   const [tab, setTab] = useState<BookingTab>('Confirmed');
-  const visible = tab === 'Payments' ? bookings : bookings.filter((booking) => booking.status === tab);
+  const [selectedId, select] = useState<string>();
+  const [refresh, setRefresh] = useState(0);
+  const [state, setState] = useState<LoadState>({ status: 'loading' });
+
+  useFocusEffect(useCallback(() => {
+    let active = true;
+    setState({ status: 'loading' });
+    void (async () => {
+      try {
+        const session = await customerPilot.session();
+        const rows = await customerPilot.requests(session.token);
+        if (active) setState({ status: 'ready', rows });
+      } catch (error) {
+        if (active) setState({ status: 'error', message: errorText(error) });
+      }
+    })();
+    return () => { active = false; };
+  }, [refresh]));
+
+  const rows = state.status === 'ready' ? state.rows : [];
+  const selected = rows.find(row => row.id === selectedId);
+  const visible = rows.filter(row => tab === 'Confirmed' ? row.status === 'booked'
+    : tab === 'Requests' ? row.status !== 'booked' : row.payment !== null);
+  const confirmed = rows.filter(row => row.status === 'booked').reduce((total, row) => total + agreedOrListed(row), 0);
+  const paid = rows.reduce((total, row) => total + (row.payment?.status === 'paid' ? row.payment.pricePaise : 0), 0);
+
   return (
     <LuxuryScreen>
       <Stack.Screen options={{ headerShown: false }} />
-      <ScreenHeader title="Bookings & Payments" subtitle="All your celebration partners, in one place." />
+      <ScreenHeader title="Bookings & Payments" subtitle="Track requests, confirmed bookings and test payments." />
       <View style={styles.tabs}>
-        {(['Confirmed', 'Pending', 'Payments'] as BookingTab[]).map((item) => (
-          <VellureButton key={item} style={[styles.tab, tab === item && styles.tabActive]} onPress={() => setTab(item)}>
-            <Text style={[styles.tabText, tab === item && styles.tabTextActive]}>{item}</Text>
+        {tabs.map(item => (
+          <VellureButton key={item} accessibilityRole="tab" aria-selected={tab === item} accessibilityState={{ selected: tab === item }}
+            style={[styles.tab, tab === item && styles.active]} onPress={() => { setTab(item); select(undefined); }}>
+            <Text style={[styles.label, tab === item && styles.activeLabel]}>{item}</Text>
           </VellureButton>
         ))}
       </View>
-
-      <LuxuryCard style={styles.summary}>
-        <View>
-          <Text style={styles.summaryLabel}>Total celebration value</Text>
-          <Text style={styles.summaryValue}>₹17,00,000</Text>
-        </View>
-        <View style={styles.summaryDivider} />
-        <View>
-          <Text style={styles.summaryLabel}>Paid to date</Text>
-          <Text style={styles.summaryPaid}>₹8,00,000</Text>
-        </View>
-      </LuxuryCard>
-
-      <LuxuryCard style={styles.list}>
-        {visible.map((booking, index) => (
-          <VellureButton key={booking.name} style={[styles.bookingRow, index === visible.length - 1 && styles.lastRow]} onPress={() => router.push(tab === 'Payments' ? '/payment-detail' : '/booking-detail')}>
-            <Image source={booking.image} style={styles.image} />
-            <View style={styles.copy}>
-              <View style={styles.nameRow}>
-                <Text style={styles.name} numberOfLines={1}>{booking.name}</Text>
-                {booking.status === 'Confirmed' ? <CheckCircle2 size={13} color={colors.success} /> : null}
+      {state.status === 'loading' ? <Text accessibilityLiveRegion="polite" style={styles.note}>Loading your service activity…</Text> : null}
+      {state.status === 'error' ? <LuxuryCard style={styles.panel}><Text accessibilityRole="alert" style={styles.note}>{state.message}</Text>
+        <VellureButton variant="outline" onPress={() => setRefresh(value => value + 1)}><Text style={styles.action}>Retry</Text></VellureButton>
+      </LuxuryCard> : null}
+      {state.status === 'ready' && selected ? (
+        <LuxuryCard style={styles.panel}>
+          <VellureButton variant="text" onPress={() => select(undefined)}><Text style={styles.action}>Back to {tab.toLowerCase()}</Text></VellureButton>
+          <Text accessibilityRole="header" style={styles.heading}>{selected.listing.title}</Text>
+          <Text style={styles.note}>{selected.listing.vendorName} · {selected.listing.city}</Text>
+          <Text style={styles.note}>{date(selected.eventDate)} · {selected.guests} guests</Text>
+          <Text style={styles.note}>{statuses[selected.status]}</Text>
+          <Text style={styles.heading}>{money(tab === 'Payments' && selected.payment ? selected.payment.pricePaise : agreedOrListed(selected))}</Text>
+          {selected.payment ? <View style={styles.detail}>
+            <Text style={styles.label}>{paymentLabel(selected)}</Text>
+            <Text selectable style={styles.note}>Reference: {selected.payment.reference}</Text>
+            <Text style={styles.note}>Test mode. No money was charged.</Text>
+          </View> : null}
+        </LuxuryCard>
+      ) : null}
+      {state.status === 'ready' && !selected ? <>
+        {rows.length ? <LuxuryCard style={styles.summary}>
+          <View><Text style={styles.note}>Confirmed value</Text><Text style={styles.heading}>{money(confirmed)}</Text></View>
+          <View><Text style={styles.note}>Simulated paid</Text><Text style={styles.heading}>{money(paid)}</Text></View>
+        </LuxuryCard> : null}
+        <LuxuryCard style={styles.list}>
+          {visible.length ? visible.map(row => {
+            const photo = pilotPhoto(row.listing.photos[0] ?? '');
+            return <VellureButton key={row.id} style={styles.row} onPress={() => select(row.id)}
+              accessibilityLabel={'View ' + row.listing.title}>
+              {photo ? <Image accessible={false} source={{ uri: photo }} style={styles.image} /> : null}
+              <View style={styles.copy}>
+                <Text style={styles.label}>{row.listing.title}</Text>
+                <Text style={styles.note}>{tab === 'Payments' ? paymentLabel(row) : statuses[row.status]}</Text>
+                <Text style={styles.note}>{date(row.eventDate)} · {money(tab === 'Payments' && row.payment ? row.payment.pricePaise : agreedOrListed(row))}</Text>
               </View>
-              <Text style={styles.category}>{booking.category}</Text>
-              <View style={styles.paymentRow}>
-                <Text style={styles.total}>{booking.total}</Text>
-                <Text style={styles.paid}>{booking.paid}</Text>
-              </View>
-            </View>
-            <ChevronRight size={17} color={colors.textMuted} />
-          </VellureButton>
-        ))}
-        {visible.length === 0 ? <Text style={styles.empty}>No bookings in this stage yet.</Text> : null}
-      </LuxuryCard>
-      <PrimaryPill label="Book a Vendor" icon={<Plus size={18} color="#FFFFFF" />} style={styles.button} onPress={() => router.push('/(tabs)/vendors')} />
+              <ChevronRight size={16} color={colors.textMuted} />
+            </VellureButton>;
+          }) : <Text style={styles.empty}>{emptyText[tab]}</Text>}
+        </LuxuryCard>
+      </> : null}
+      {!selected ? <PrimaryPill label="Browse vendors" icon={<Plus size={18} color={colors.textInverse} />}
+        style={styles.cta} onPress={() => router.push('/(tabs)/vendors')} /> : null}
     </LuxuryScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  tabs: { flexDirection: 'row', padding: 4, borderRadius: 18, backgroundColor: colors.surfaceMuted },
-  tab: { flex: 1, minHeight: 37, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  tabActive: { backgroundColor: colors.primary },
-  tabText: { color: colors.textSecondary, fontSize: 10.5 },
-  tabTextActive: { color: colors.textInverse, fontWeight: '600' },
-  summary: { marginTop: 14, padding: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around' },
-  summaryLabel: { color: colors.textSecondary, fontSize: 9.5 },
-  summaryValue: { color: colors.primary, fontFamily: typography.serif, fontSize: 21, marginTop: 3 },
-  summaryPaid: { color: colors.success, fontFamily: typography.serif, fontSize: 18, marginTop: 3 },
-  summaryDivider: { width: 1, height: 38, backgroundColor: colors.borderMedium },
+  tabs: { flexDirection: 'row', padding: 4, borderRadius: 14, backgroundColor: colors.surfaceMuted },
+  tab: { flex: 1, minHeight: 44, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  active: { backgroundColor: colors.primary },
+  action: { color: colors.primary, fontFamily: typography.sans, fontSize: 13, fontWeight: '600' },
+  activeLabel: { color: colors.textInverse },
+  label: { color: colors.textPrimary, fontFamily: typography.sans, fontSize: 13, fontWeight: '600' },
+  heading: { color: colors.primary, fontFamily: typography.serif, fontSize: 21 },
+  note: { color: colors.textSecondary, fontFamily: typography.sans, fontSize: 12, lineHeight: 19 },
+  summary: { marginTop: 14, padding: 16, flexDirection: 'row', flexWrap: 'wrap', gap: 20, justifyContent: 'space-between' },
+  panel: { marginTop: 14, padding: 16, gap: 10, alignItems: 'flex-start' },
+  detail: { gap: 4 },
   list: { marginTop: 14, overflow: 'hidden' },
-  bookingRow: { minHeight: 82, padding: 11, flexDirection: 'row', alignItems: 'center', gap: 10, borderBottomWidth: 1, borderBottomColor: colors.borderLight },
-  lastRow: { borderBottomWidth: 0 },
-  image: { width: 58, height: 58, borderRadius: 13 },
-  copy: { flex: 1 },
-  nameRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  name: { maxWidth: '88%', color: colors.primary, fontFamily: typography.serif, fontSize: 14 },
-  category: { color: colors.textSecondary, fontSize: 9.5, marginTop: 2 },
-  paymentRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 7 },
-  total: { color: colors.textPrimary, fontSize: 11, fontWeight: '700' },
-  paid: { color: colors.success, fontSize: 9, fontWeight: '600' },
-  empty: { padding: 30, color: colors.textSecondary, textAlign: 'center' },
-  button: { marginTop: 16 },
+  row: { minHeight: 72, padding: 12, flexDirection: 'row', alignItems: 'center', gap: 10, borderBottomWidth: 1, borderBottomColor: colors.borderLight },
+  image: { width: 48, height: 48, borderRadius: 8, backgroundColor: colors.surfaceMuted },
+  copy: { flex: 1, minWidth: 0, gap: 3 },
+  empty: { padding: 16, color: colors.textSecondary },
+  cta: { marginTop: 16 },
 });

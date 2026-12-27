@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React from 'react';
@@ -58,7 +59,7 @@ export function PackageCard({
       >
         <View style={styles.topRow}>
           <View style={styles.badge}>
-            <Sparkles size={10} color="#8A6A23" />
+            <Sparkles size={10} color={legacyColorValues["palette-legacy-33217be296"]} />
             <Text style={styles.badgeText}>{eventType}</Text>
           </View>
           <Text style={styles.priceText}>{price}</Text>
@@ -92,7 +93,7 @@ export function PackageCard({
       <View style={styles.cardBody}>
         <View style={styles.topRow}>
           <View style={styles.badge}>
-            <Sparkles size={10} color="#8A6A23" />
+            <Sparkles size={10} color={legacyColorValues["palette-legacy-33217be296"]} />
             <Text style={styles.badgeText}>{eventType}</Text>
           </View>
           <Text style={styles.priceText}>Est. {price}</Text>
@@ -117,7 +118,7 @@ export function PackageCard({
             accessibilityRole="button"
             accessibilityLabel={`Request quotes for ${title}`}
           >
-            <Send size={13} color="#FFFFFF" />
+            <Send size={13} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
             <Text style={styles.inquireBtnText}>Request Quotes for this Bundle</Text>
           </VellureButton>
         ) : null}
@@ -128,24 +129,24 @@ export function PackageCard({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 22,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     marginBottom: 16,
     overflow: 'hidden',
-    shadowColor: '#641E3D',
+    shadowColor: legacyColorValues["palette-legacy-6f46d9113a"],
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.05,
     shadowRadius: 10,
     elevation: 3,
   },
   compactCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 20,
     padding: 16,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     marginBottom: 12,
   },
   coverImage: {
@@ -164,33 +165,33 @@ const styles = StyleSheet.create({
   badge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 6,
     gap: 4,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   badgeText: {
-    color: '#8A6A23',
+    color: legacyColorValues["palette-legacy-33217be296"],
     fontSize: 10,
     fontWeight: '800',
     textTransform: 'uppercase',
   },
   priceText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 13,
     fontWeight: '900',
   },
   titleText: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 16,
     fontWeight: '900',
     marginBottom: 2,
   },
   taglineText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     lineHeight: 16,
     marginBottom: 10,
@@ -202,18 +203,18 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   servicePill: {
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 6,
   },
   servicePillText: {
-    color: '#4A3E44',
+    color: legacyColorValues["palette-legacy-35f334d130"],
     fontSize: 10,
     fontWeight: '700',
   },
   moreText: {
-    color: '#8A7A70',
+    color: legacyColorValues["palette-legacy-1e0d638989"],
     fontSize: 10,
     fontWeight: '700',
     alignSelf: 'center',
@@ -223,13 +224,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
     paddingVertical: 10,
     borderRadius: 12,
     gap: 6,
   },
   inquireBtnText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 12,
     fontWeight: '800',
   },

@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Star } from 'lucide-react-native';
@@ -35,7 +36,7 @@ export function RatingDisplay({
 
   return (
     <View style={styles.container}>
-      <Star size={starSize} color="#D2AD6B" fill="#D2AD6B" />
+      <Star size={starSize} color={legacyColorValues["palette-legacy-84966afa5b"]} fill={legacyColorValues["palette-legacy-84966afa5b"]} />
       <Text style={[styles.ratingText, size === 'large' && styles.ratingLarge]}>
         {formattedRating}
       </Text>
@@ -55,7 +56,7 @@ const styles = StyleSheet.create({
     gap: 3,
   },
   ratingText: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 11,
     fontWeight: '800',
   },
@@ -63,7 +64,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   countText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '600',
   },
@@ -71,15 +72,15 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
   newBadge: {
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   newText: {
-    color: '#8A6A23',
+    color: legacyColorValues["palette-legacy-33217be296"],
     fontSize: 9,
     fontWeight: '800',
   },

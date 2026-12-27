@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React,
@@ -61,7 +62,7 @@ export function ConciergeModal({ visible, onClose }: ConciergeModalProps) {
           <View style={styles.header}>
             <View style={styles.headerTitleRow}>
               <View style={styles.iconWrap}>
-                <Headphones size={18} color="#D2AD6B" />
+                <Headphones size={18} color={legacyColorValues["palette-legacy-84966afa5b"]} />
               </View>
               <View>
                 <Text style={styles.title}>Vellure Event Concierge</Text>
@@ -69,7 +70,7 @@ export function ConciergeModal({ visible, onClose }: ConciergeModalProps) {
               </View>
             </View>
             <VellureButton onPress={onClose} style={styles.closeBtn}>
-              <X size={18} color="#2D2025" />
+              <X size={18} color={legacyColorValues["palette-legacy-9d46466d1d"]} />
             </VellureButton>
           </View>
 
@@ -79,25 +80,25 @@ export function ConciergeModal({ visible, onClose }: ConciergeModalProps) {
               <Text style={styles.scopeHeading}>What our advisors can assist you with:</Text>
               <View style={styles.scopeList}>
                 <View style={styles.scopeItem}>
-                  <Building2 size={13} color="#641E3D" />
+                  <Building2 size={13} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                   <Text style={styles.scopeText}>Palace & banquet date availability checks</Text>
                 </View>
                 <View style={styles.scopeItem}>
-                  <Sparkles size={13} color="#641E3D" />
+                  <Sparkles size={13} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                   <Text style={styles.scopeText}>Multi-day itinerary coordination (Mehendi to Reception)</Text>
                 </View>
                 <View style={styles.scopeItem}>
-                  <CalendarCheck size={13} color="#641E3D" />
+                  <CalendarCheck size={13} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                   <Text style={styles.scopeText}>Package customisation & quote comparison</Text>
                 </View>
                 <View style={styles.scopeItem}>
-                  <ShieldCheck size={13} color="#641E3D" />
+                  <ShieldCheck size={13} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                   <Text style={styles.scopeText}>Special guest hospitality & dietary requirements</Text>
                 </View>
               </View>
 
               <View style={styles.hoursBox}>
-                <Clock size={12} color="#8A6A23" />
+                <Clock size={12} color={legacyColorValues["palette-legacy-33217be296"]} />
                 <Text style={styles.hoursText}>
                   Advisory Hours: 9:00 AM – 9:00 PM IST (Mon – Sun)
                 </Text>
@@ -110,7 +111,7 @@ export function ConciergeModal({ visible, onClose }: ConciergeModalProps) {
               onPress={() => Alert.alert('Helpline Call', 'Connecting to Vellure Advisory Desk at +91 1800 200 4500 (Toll Free)')}
               activeOpacity={0.85}
             >
-              <Phone size={16} color="#FFFFFF" />
+              <Phone size={16} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
               <Text style={styles.callBtnText}>Call Concierge Desk: 1800 200 4500</Text>
             </VellureButton>
 
@@ -157,10 +158,10 @@ export function ConciergeModal({ visible, onClose }: ConciergeModalProps) {
                 activeOpacity={0.88}
               >
                 {isSubmitting ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={legacyColorValues["palette-legacy-f2074b6cef"]} />
                 ) : (
                   <>
-                    <Send size={14} color="#FFFFFF" />
+                    <Send size={14} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
                     <Text style={styles.submitBtnText}>Submit Consultation Request</Text>
                   </>
                 )}
@@ -176,11 +177,11 @@ export function ConciergeModal({ visible, onClose }: ConciergeModalProps) {
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(20, 10, 15, 0.65)',
+    backgroundColor: legacyColorValues["palette-legacy-a8f7ed0781"],
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderTopLeftRadius: 26,
     borderTopRightRadius: 26,
     padding: 20,
@@ -193,7 +194,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     paddingBottom: 10,
     borderBottomWidth: 1,
-    borderBottomColor: '#F7EFE2',
+    borderBottomColor: legacyColorValues["palette-legacy-3fba4a49f8"],
   },
   headerTitleRow: {
     flexDirection: 'row',
@@ -204,17 +205,17 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#2A121E',
+    backgroundColor: legacyColorValues["palette-legacy-dc73204e13"],
     alignItems: 'center',
     justifyContent: 'center',
   },
   title: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 16,
     fontWeight: '900',
   },
   subtitle: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '500',
   },
@@ -225,15 +226,15 @@ const styles = StyleSheet.create({
     paddingBottom: 28,
   },
   scopeCard: {
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 18,
     padding: 14,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     marginBottom: 14,
   },
   scopeHeading: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 12,
     fontWeight: '900',
     marginBottom: 8,
@@ -247,23 +248,23 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   scopeText: {
-    color: '#4A3E44',
+    color: legacyColorValues["palette-legacy-35f334d130"],
     fontSize: 11,
     fontWeight: '600',
   },
   hoursBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FAF1E3',
+    backgroundColor: legacyColorValues["palette-legacy-de3794af84"],
     padding: 8,
     borderRadius: 10,
     gap: 6,
     marginTop: 10,
     borderWidth: 1,
-    borderColor: '#ECD8B5',
+    borderColor: legacyColorValues["palette-legacy-4646798648"],
   },
   hoursText: {
-    color: '#8A6A23',
+    color: legacyColorValues["palette-legacy-33217be296"],
     fontSize: 10,
     fontWeight: '800',
   },
@@ -271,32 +272,32 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#2F7D62',
+    backgroundColor: legacyColorValues["palette-legacy-250529f8a9"],
     paddingVertical: 12,
     borderRadius: 14,
     gap: 8,
     marginBottom: 16,
   },
   callBtnText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 13,
     fontWeight: '800',
   },
   formCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 18,
     padding: 14,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   formHeading: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 13,
     fontWeight: '900',
     marginBottom: 10,
   },
   inputLabel: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 10,
     fontWeight: '800',
     textTransform: 'uppercase',
@@ -312,45 +313,45 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 10,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   typePillActive: {
-    backgroundColor: '#641E3D',
-    borderColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
+    borderColor: legacyColorValues["palette-legacy-6f46d9113a"],
   },
   typePillText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 10,
     fontWeight: '700',
   },
   typePillTextActive: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontWeight: '800',
   },
   input: {
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 12,
     paddingHorizontal: 12,
     height: 42,
     fontSize: 12,
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     outlineStyle: 'none',
     outlineWidth: 0,
   } as any,
   notesInput: {
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 12,
     padding: 12,
     fontSize: 12,
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     minHeight: 64,
     textAlignVertical: 'top',
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     outlineStyle: 'none',
     outlineWidth: 0,
   } as any,
@@ -358,14 +359,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
     paddingVertical: 13,
     borderRadius: 14,
     gap: 6,
     marginTop: 14,
   },
   submitBtnText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 12,
     fontWeight: '800',
   },

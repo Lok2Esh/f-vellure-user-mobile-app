@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../../design-system/colors.generated';
 import React from 'react';
 import { View, Image, StyleSheet } from 'react-native';
 import { Store, ShieldCheck, ChevronRight } from 'lucide-react-native';
@@ -55,7 +56,7 @@ export function AiPackageServiceItemRow({
           )}
           {item.verified ? (
             <View style={styles.avatarVerifiedBadge}>
-              <ShieldCheck size={9} color="#FFFFFF" strokeWidth={2.5} />
+              <ShieldCheck size={9} color={legacyColorValues["palette-legacy-f2074b6cef"]} strokeWidth={2.5} />
             </View>
           ) : null}
         </View>
@@ -135,17 +136,17 @@ const styles = StyleSheet.create({
     height: 44,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   vendorAvatarPlaceholder: {
     width: 44,
     height: 44,
     borderRadius: 12,
-    backgroundColor: '#FFFDF9',
+    backgroundColor: legacyColorValues["palette-legacy-904d42db67"],
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   avatarVerifiedBadge: {
     position: 'absolute',
@@ -154,11 +155,11 @@ const styles = StyleSheet.create({
     width: 16,
     height: 16,
     borderRadius: 8,
-    backgroundColor: '#3E7B52',
+    backgroundColor: legacyColorValues["palette-legacy-194feeff70"],
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1.5,
-    borderColor: '#FFFFFF',
+    borderColor: legacyColorValues["palette-legacy-f2074b6cef"],
   },
   vendorInfoCol: {
     flex: 1,
@@ -184,7 +185,7 @@ const styles = StyleSheet.create({
   },
   deliverablesList: {
     borderTopWidth: 1,
-    borderTopColor: '#F5EFEB',
+    borderTopColor: legacyColorValues["palette-legacy-7fcab012c4"],
     paddingTop: 8,
     gap: 4,
   },

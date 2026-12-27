@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../../design-system/colors.generated';
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { Sparkles, CheckCircle2, Info } from 'lucide-react-native';
@@ -53,7 +54,7 @@ export function AiPackageAddonList({
             style={[styles.addonCard, isSelected && styles.addonCardSelected]}
           >
             <View style={[styles.addonCheckbox, isSelected && styles.addonCheckboxSelected]}>
-              {isSelected ? <CheckCircle2 size={16} color="#FFFFFF" /> : null}
+              {isSelected ? <CheckCircle2 size={16} color={legacyColorValues["palette-legacy-f2074b6cef"]} /> : null}
             </View>
 
             <View style={styles.addonInfoCol}>
@@ -114,7 +115,7 @@ export function AiPackageAddonList({
       {/* AI Budget Alert / Advice if additions exceed target */}
       {addOnsTotal > 0 ? (
         <VellureCard variant="tinted" padding="small" style={styles.budgetAlertCard}>
-          <Info size={14} color="#8A5A12" />
+          <Info size={14} color={legacyColorValues["palette-legacy-9d1454bc16"]} />
           <VellureText variant="caption" style={styles.budgetAlertText}>
             💡 <VellureText variant="caption" weight="bold">AI Budget Notice:</VellureText> With {selectedAddonIds.length} upgrade{selectedAddonIds.length > 1 ? 's' : ''}, your total investment updates to {formattedTotal} ({formattedPerGuest}/guest). You can confirm or adjust these options with your coordinator.
           </VellureText>
@@ -147,17 +148,17 @@ const styles = StyleSheet.create({
   },
   addonCardSelected: {
     borderColor: colors.primary,
-    backgroundColor: '#FFFDF9',
+    backgroundColor: legacyColorValues["palette-legacy-904d42db67"],
   },
   addonCheckbox: {
     width: 22,
     height: 22,
     borderRadius: 6,
     borderWidth: 1.5,
-    borderColor: '#C2B1A5',
+    borderColor: legacyColorValues["palette-legacy-61860f0ae5"],
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
   },
   addonCheckboxSelected: {
     backgroundColor: colors.primary,
@@ -191,7 +192,7 @@ const styles = StyleSheet.create({
   },
   addonsSummaryDivider: {
     height: 1,
-    backgroundColor: '#EFE3CF',
+    backgroundColor: legacyColorValues["palette-legacy-17c4bbd304"],
     marginVertical: 4,
   },
   budgetAlertCard: {
@@ -199,11 +200,11 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     gap: 8,
     marginBottom: 8,
-    backgroundColor: '#FFF9ED',
-    borderColor: '#F3DEB8',
+    backgroundColor: legacyColorValues["palette-legacy-01a160733e"],
+    borderColor: legacyColorValues["palette-legacy-30f88ae1a4"],
   },
   budgetAlertText: {
-    color: '#8A5A12',
+    color: legacyColorValues["palette-legacy-9d1454bc16"],
     lineHeight: 15,
     flex: 1,
   },

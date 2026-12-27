@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React,
@@ -45,13 +46,13 @@ export function EnquiriesModal({ visible, inquiries, onClose }: EnquiriesModalPr
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'Quote Ready':
-        return { bg: '#DCFCE7', text: '#15803D', border: '#BBF7D0' };
+        return { bg: legacyColorValues["palette-legacy-64033be9a6"], text: legacyColorValues["palette-legacy-7d4ff8ff7b"], border: legacyColorValues["palette-legacy-92cef0afb6"] };
       case 'Under Review':
-        return { bg: '#EFF6FF', text: '#1D4ED8', border: '#BFDBFE' };
+        return { bg: legacyColorValues["palette-legacy-61eaaf6f10"], text: legacyColorValues["palette-legacy-d139a66934"], border: legacyColorValues["palette-legacy-b9669148c0"] };
       case 'Confirmed':
-        return { bg: '#FDF4FF', text: '#A21CAF', border: '#F5D0FE' };
+        return { bg: legacyColorValues["palette-legacy-378d49c086"], text: legacyColorValues["palette-legacy-5a3288f78e"], border: legacyColorValues["palette-legacy-80202c8d8e"] };
       default:
-        return { bg: '#FEF3C7', text: '#B45309', border: '#FDE68A' };
+        return { bg: legacyColorValues["palette-legacy-5106142d0d"], text: legacyColorValues["palette-legacy-13b406d84d"], border: legacyColorValues["palette-legacy-3fd4e05297"] };
     }
   };
 
@@ -74,7 +75,7 @@ export function EnquiriesModal({ visible, inquiries, onClose }: EnquiriesModalPr
               <Text style={styles.subtitle}>Track your partner quotation requests</Text>
             </View>
             <VellureButton onPress={onClose} style={styles.closeBtn}>
-              <X size={18} color="#2D2025" />
+              <X size={18} color={legacyColorValues["palette-legacy-9d46466d1d"]} />
             </VellureButton>
           </View>
 
@@ -109,7 +110,7 @@ export function EnquiriesModal({ visible, inquiries, onClose }: EnquiriesModalPr
           <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
             {filteredInquiries.length === 0 ? (
               <EmptyStateCard
-                icon={<FileText size={32} color="#D2AD6B" />}
+                icon={<FileText size={32} color={legacyColorValues["palette-legacy-84966afa5b"]} />}
                 title="No Enquiries Found"
                 description={
                   selectedStatus === 'All'
@@ -142,11 +143,11 @@ export function EnquiriesModal({ visible, inquiries, onClose }: EnquiriesModalPr
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(20, 10, 15, 0.65)',
+    backgroundColor: legacyColorValues["palette-legacy-a8f7ed0781"],
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderTopLeftRadius: 26,
     borderTopRightRadius: 26,
     padding: 20,
@@ -159,12 +160,12 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   title: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 17,
     fontWeight: '900',
   },
   subtitle: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '500',
     marginTop: 1,
@@ -181,34 +182,34 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 12,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   statusTabActive: {
-    backgroundColor: '#641E3D',
-    borderColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
+    borderColor: legacyColorValues["palette-legacy-6f46d9113a"],
   },
   statusTabText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '700',
   },
   statusTabTextActive: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontWeight: '800',
   },
   scroll: {
     paddingBottom: 28,
   },
   inquiryCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 18,
     padding: 14,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     marginBottom: 12,
-    shadowColor: '#641E3D',
+    shadowColor: legacyColorValues["palette-legacy-6f46d9113a"],
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.04,
     shadowRadius: 6,
@@ -225,14 +226,14 @@ const styles = StyleSheet.create({
     paddingRight: 8,
   },
   inquiryCategory: {
-    color: '#8A7A70',
+    color: legacyColorValues["palette-legacy-1e0d638989"],
     fontSize: 9,
     fontWeight: '800',
     textTransform: 'uppercase',
     marginBottom: 2,
   },
   inquiryTitle: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 14,
     fontWeight: '900',
   },
@@ -250,7 +251,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 10,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     padding: 8,
     borderRadius: 10,
     marginBottom: 8,
@@ -261,20 +262,20 @@ const styles = StyleSheet.create({
     gap: 3,
   },
   metaText: {
-    color: '#4A3E44',
+    color: legacyColorValues["palette-legacy-35f334d130"],
     fontSize: 10,
     fontWeight: '700',
   },
   notesBox: {
-    backgroundColor: '#FDFBF7',
+    backgroundColor: legacyColorValues["palette-legacy-76b13c0c49"],
     padding: 8,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#EFE8DC',
+    borderColor: legacyColorValues["palette-legacy-5eafddacf4"],
     marginBottom: 8,
   },
   notesText: {
-    color: '#6A5A52',
+    color: legacyColorValues["palette-legacy-b211c366dd"],
     fontSize: 10,
     fontStyle: 'italic',
   },
@@ -284,10 +285,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingTop: 8,
     borderTopWidth: 1,
-    borderTopColor: '#F7EFE2',
+    borderTopColor: legacyColorValues["palette-legacy-3fba4a49f8"],
   },
   refText: {
-    color: '#9A8E94',
+    color: legacyColorValues["palette-legacy-6beb1be003"],
     fontSize: 10,
     fontWeight: '600',
   },
@@ -297,7 +298,7 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   actionBtnText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 11,
     fontWeight: '800',
   },

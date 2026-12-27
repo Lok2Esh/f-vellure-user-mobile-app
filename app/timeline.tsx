@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../design-system/colors.generated';
 import React, { useState } from 'react';
 import { Stack } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
@@ -24,7 +25,7 @@ export default function TimelineScreen() {
       <View style={styles.timeline}>
         {schedule.map((item, index) => {
           const Icon = item.icon;
-          return <View key={item.title} style={styles.timelineRow}><View style={styles.timeColumn}><Text style={styles.time}>{item.time}</Text><View style={[styles.node, item.done && styles.nodeDone]}>{item.done ? <Check size={11} color="#FFFFFF" /> : null}</View>{index < schedule.length - 1 ? <View style={styles.line} /> : null}</View><LuxuryCard style={styles.event}><View style={styles.eventIcon}><Icon size={18} color={colors.primary} /></View><View style={styles.eventCopy}><Text style={styles.eventTitle}>{item.title}</Text><Text style={styles.eventDetail}>{item.detail}</Text></View></LuxuryCard></View>;
+          return <View key={item.title} style={styles.timelineRow}><View style={styles.timeColumn}><Text style={styles.time}>{item.time}</Text><View style={[styles.node, item.done && styles.nodeDone]}>{item.done ? <Check size={11} color={legacyColorValues["palette-legacy-f2074b6cef"]} /> : null}</View>{index < schedule.length - 1 ? <View style={styles.line} /> : null}</View><LuxuryCard style={styles.event}><View style={styles.eventIcon}><Icon size={18} color={colors.primary} /></View><View style={styles.eventCopy}><Text style={styles.eventTitle}>{item.title}</Text><Text style={styles.eventDetail}>{item.detail}</Text></View></LuxuryCard></View>;
         })}
       </View>
     </LuxuryScreen>

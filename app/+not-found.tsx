@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../design-system/colors.generated';
 import { Link, Stack } from 'expo-router';
 import { StyleSheet } from 'react-native';
 
@@ -35,6 +36,6 @@ const styles = StyleSheet.create({
   },
   linkText: {
     fontSize: 14,
-    color: '#2e78b7',
+    color: legacyColorValues["palette-legacy-127748589b"],
   },
 });

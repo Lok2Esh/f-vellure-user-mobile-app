@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import React, { useState, useEffect } from 'react';
 import {
   View,
@@ -120,7 +121,7 @@ export function PackageAvailabilityBroadcastModal({
           <View style={styles.header}>
             <View style={styles.headerTitleWrap}>
               <View style={styles.lightningBadge}>
-                <Zap size={11} color="#2A121E" fill="#2A121E" />
+                <Zap size={11} color={legacyColorValues["palette-legacy-dc73204e13"]} fill={legacyColorValues["palette-legacy-dc73204e13"]} />
                 <Text style={styles.lightningBadgeText}>1-Click Broadcast</Text>
               </View>
               <Text style={styles.title}>Check All Availability</Text>
@@ -129,7 +130,7 @@ export function PackageAvailabilityBroadcastModal({
               </Text>
             </View>
             <VellureButton onPress={onClose} style={styles.closeBtn}>
-              <X size={18} color="#2D2025" />
+              <X size={18} color={legacyColorValues["palette-legacy-9d46466d1d"]} />
             </VellureButton>
           </View>
 
@@ -137,7 +138,7 @@ export function PackageAvailabilityBroadcastModal({
             // Success State
             <View style={styles.successBox}>
               <View style={styles.successIconWrap}>
-                <CheckCircle2 size={42} color="#287857" />
+                <CheckCircle2 size={42} color={legacyColorValues["palette-legacy-1253a36c45"]} />
               </View>
               <Text style={styles.successTitle}>Availability Broadcast Sent!</Text>
               <Text style={styles.successMessage}>
@@ -146,11 +147,11 @@ export function PackageAvailabilityBroadcastModal({
 
               <View style={styles.successSummaryCard}>
                 <View style={styles.summaryItem}>
-                  <Clock size={14} color="#8A6A23" />
+                  <Clock size={14} color={legacyColorValues["palette-legacy-33217be296"]} />
                   <Text style={styles.summaryText}>Average partner response SLA: 2 to 4 hours</Text>
                 </View>
                 <View style={styles.summaryItem}>
-                  <ShieldCheck size={14} color="#287857" />
+                  <ShieldCheck size={14} color={legacyColorValues["palette-legacy-1253a36c45"]} />
                   <Text style={styles.summaryText}>Zero advance payment required to check dates</Text>
                 </View>
               </View>
@@ -173,15 +174,15 @@ export function PackageAvailabilityBroadcastModal({
                 </View>
                 <View style={styles.previewMeta}>
                   <View style={styles.previewMetaItem}>
-                    <MapPin size={11} color="#D2AD6B" />
+                    <MapPin size={11} color={legacyColorValues["palette-legacy-84966afa5b"]} />
                     <Text style={styles.previewMetaText}>{packageItem.city}</Text>
                   </View>
                   <View style={styles.previewMetaItem}>
-                    <Users size={11} color="#D2AD6B" />
+                    <Users size={11} color={legacyColorValues["palette-legacy-84966afa5b"]} />
                     <Text style={styles.previewMetaText}>{packageItem.guestCount} Guests</Text>
                   </View>
                   <View style={styles.previewMetaItem}>
-                    <Sparkles size={11} color="#D2AD6B" />
+                    <Sparkles size={11} color={legacyColorValues["palette-legacy-84966afa5b"]} />
                     <Text style={styles.previewMetaText}>{packageItem.vendors.length} Specialists</Text>
                   </View>
                 </View>
@@ -209,7 +210,7 @@ export function PackageAvailabilityBroadcastModal({
               {/* Form inputs using Reusable VellureInputField */}
               <VellureInputField
                 label="Celebration Date *"
-                icon={<Calendar size={14} color="#641E3D" />}
+                icon={<Calendar size={14} color={legacyColorValues["palette-legacy-6f46d9113a"]} />}
                 value={eventDate}
                 onChangeText={setEventDate}
                 placeholder="e.g. 15 Nov 2025"
@@ -264,10 +265,10 @@ export function PackageAvailabilityBroadcastModal({
                 activeOpacity={0.88}
               >
                 {isSubmitting ? (
-                  <ActivityIndicator color="#FFFFFF" />
+                  <ActivityIndicator color={legacyColorValues["palette-legacy-f2074b6cef"]} />
                 ) : (
                   <>
-                    <Zap size={16} color="#FFFFFF" fill="#FFFFFF" />
+                    <Zap size={16} color={legacyColorValues["palette-legacy-f2074b6cef"]} fill={legacyColorValues["palette-legacy-f2074b6cef"]} />
                     <Text style={styles.submitBtnText}>
                       Broadcast to All {packageItem.vendors.length} Specialists
                     </Text>
@@ -289,11 +290,11 @@ export function PackageAvailabilityBroadcastModal({
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.6)',
+    backgroundColor: legacyColorValues["palette-legacy-f71fbab138"],
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,
     padding: 20,
@@ -310,7 +311,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#F4D58D',
+    backgroundColor: legacyColorValues["palette-legacy-9feaed5ab7"],
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 6,
@@ -318,29 +319,29 @@ const styles = StyleSheet.create({
     marginBottom: 5,
   },
   lightningBadgeText: {
-    color: '#2A121E',
+    color: legacyColorValues["palette-legacy-dc73204e13"],
     fontSize: 9.5,
     fontWeight: '900',
     textTransform: 'uppercase',
   },
-  title: { color: '#2A121E', fontSize: 18, fontWeight: '900' },
-  subtitle: { color: '#786B70', fontSize: 11, marginTop: 2, lineHeight: 15 },
+  title: { color: legacyColorValues["palette-legacy-dc73204e13"], fontSize: 18, fontWeight: '900' },
+  subtitle: { color: legacyColorValues["palette-legacy-4d86977c9f"], fontSize: 11, marginTop: 2, lineHeight: 15 },
   closeBtn: {
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     alignItems: 'center',
     justifyContent: 'center',
   },
   formScroll: { paddingBottom: 20 },
   packagePreviewCard: {
-    backgroundColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
     borderRadius: 18,
     padding: 14,
     marginBottom: 16,
     borderWidth: 1,
-    borderColor: '#D2AD6B',
+    borderColor: legacyColorValues["palette-legacy-84966afa5b"],
   },
   packagePreviewTop: {
     flexDirection: 'row',
@@ -348,58 +349,58 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginBottom: 6,
   },
-  previewName: { color: '#FFFFFF', fontSize: 14, fontWeight: '900', flex: 1 },
-  previewPrice: { color: '#F4D58D', fontSize: 16, fontWeight: '900' },
+  previewName: { color: legacyColorValues["palette-legacy-f2074b6cef"], fontSize: 14, fontWeight: '900', flex: 1 },
+  previewPrice: { color: legacyColorValues["palette-legacy-9feaed5ab7"], fontSize: 16, fontWeight: '900' },
   previewMeta: { flexDirection: 'row', gap: 10, marginBottom: 10 },
   previewMetaItem: { flexDirection: 'row', alignItems: 'center', gap: 3 },
-  previewMetaText: { color: '#E0D4DC', fontSize: 10.5, fontWeight: '600' },
+  previewMetaText: { color: legacyColorValues["palette-legacy-44d614938a"], fontSize: 10.5, fontWeight: '600' },
   vendorsStrip: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
   vendorThumbWrap: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: 'rgba(255, 255, 255, 0.12)',
+    backgroundColor: legacyColorValues["palette-legacy-b749cc2591"],
     paddingHorizontal: 6,
     paddingVertical: 3,
     borderRadius: 6,
   },
   vendorThumb: { width: 16, height: 16, borderRadius: 8 },
-  vendorThumbName: { color: '#FFFFFF', fontSize: 10, fontWeight: '700', maxWidth: 100 },
+  vendorThumbName: { color: legacyColorValues["palette-legacy-f2074b6cef"], fontSize: 10, fontWeight: '700', maxWidth: 100 },
   inputGroup: { marginBottom: 12 },
   inputLabel: {
-    color: '#8A7A70',
+    color: legacyColorValues["palette-legacy-1e0d638989"],
     fontSize: 10,
     fontWeight: '800',
     textTransform: 'uppercase',
     marginBottom: 5,
   },
   singleInput: {
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     paddingHorizontal: 12,
     paddingVertical: 10,
-    color: '#2A121E',
+    color: legacyColorValues["palette-legacy-dc73204e13"],
     fontSize: 13,
     fontWeight: '600',
   },
   inputWithIcon: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     paddingHorizontal: 12,
     paddingVertical: 10,
     gap: 8,
   },
-  inputField: { flex: 1, color: '#2A121E', fontSize: 13, fontWeight: '600', padding: 0 },
+  inputField: { flex: 1, color: legacyColorValues["palette-legacy-dc73204e13"], fontSize: 13, fontWeight: '600', padding: 0 },
   rowInputs: { flexDirection: 'row', gap: 10 },
   textArea: { height: 68, textAlignVertical: 'top' },
   submitBtn: {
-    backgroundColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
     borderRadius: 14,
     paddingVertical: 13,
     flexDirection: 'row',
@@ -407,21 +408,21 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 6,
     marginTop: 6,
-    shadowColor: '#641E3D',
+    shadowColor: legacyColorValues["palette-legacy-6f46d9113a"],
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.22,
     shadowRadius: 8,
     elevation: 4,
   },
   submitBtnText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 13,
     fontWeight: '900',
     textTransform: 'uppercase',
     letterSpacing: 0.3,
   },
   guaranteeText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 10.5,
     textAlign: 'center',
     marginTop: 10,
@@ -432,14 +433,14 @@ const styles = StyleSheet.create({
     width: 68,
     height: 68,
     borderRadius: 34,
-    backgroundColor: '#ECF8F1',
+    backgroundColor: legacyColorValues["palette-legacy-7691388814"],
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 14,
   },
-  successTitle: { color: '#2A121E', fontSize: 18, fontWeight: '900', marginBottom: 6 },
+  successTitle: { color: legacyColorValues["palette-legacy-dc73204e13"], fontSize: 18, fontWeight: '900', marginBottom: 6 },
   successMessage: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 12,
     textAlign: 'center',
     lineHeight: 18,
@@ -447,24 +448,24 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
   },
   successSummaryCard: {
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 14,
     padding: 14,
     width: '100%',
     gap: 8,
     marginBottom: 20,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   summaryItem: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  summaryText: { color: '#2A121E', fontSize: 11, fontWeight: '600' },
+  summaryText: { color: legacyColorValues["palette-legacy-dc73204e13"], fontSize: 11, fontWeight: '600' },
   doneBtn: {
-    backgroundColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
     borderRadius: 12,
     paddingVertical: 12,
     paddingHorizontal: 24,
     alignItems: 'center',
     width: '100%',
   },
-  doneBtnText: { color: '#FFFFFF', fontSize: 13, fontWeight: '900' },
+  doneBtnText: { color: legacyColorValues["palette-legacy-f2074b6cef"], fontSize: 13, fontWeight: '900' },
 });

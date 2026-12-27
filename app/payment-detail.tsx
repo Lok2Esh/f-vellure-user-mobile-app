@@ -1,3 +1,4 @@
 import React from 'react';
-import { DetailExperience } from '../components/ui/DetailExperience';
-export default function PaymentDetailScreen() { return <DetailExperience kind="payment" />; }
+import { Redirect } from 'expo-router';
+
+export default function LegacyDetailRedirect() { return <Redirect href='/bookings' />; }

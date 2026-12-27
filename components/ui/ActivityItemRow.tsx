@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import React from 'react';
 import { View, Text, StyleSheet, StyleProp, ViewStyle } from 'react-native';
 
@@ -14,7 +15,7 @@ export function ActivityItemRow({
   title,
   subtitle,
   timeAgo,
-  dotColor = '#D2AD6B',
+  dotColor = legacyColorValues["palette-legacy-84966afa5b"],
   showDivider = true,
   containerStyle,
 }: ActivityItemRowProps) {
@@ -49,18 +50,18 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   titleText: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 12,
     fontWeight: '800',
   },
   metaText: {
-    color: '#8A7A70',
+    color: legacyColorValues["palette-legacy-1e0d638989"],
     fontSize: 10,
     marginTop: 1,
   },
   divider: {
     height: 1,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     marginVertical: 10,
     marginLeft: 18,
   },

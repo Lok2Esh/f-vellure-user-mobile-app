@@ -8,6 +8,7 @@ function compile(relative, dependencies = {}) {
   const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
   const mod = { exports: {} };
   new Function('require', 'module', 'exports', code)(id => {
+    if (id === '../design-system/colors.generated') return compile('design-system/colors.generated.ts');
     if (!(id in dependencies)) throw new Error('Unexpected import: ' + id);
     return dependencies[id];
   }, mod, mod.exports);

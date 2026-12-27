@@ -1,303 +1,97 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-import Svg, { Path, G, Text as SvgText } from 'react-native-svg';
-import { IndianRupee, PieChart as PieIcon, CheckCircle2, TrendingUp, Sparkles } from 'lucide-react-native';
+import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
+import { colors, designColors, typography } from '../../constants/theme';
 
 export interface BudgetCategoryItem {
-  id: string;
-  name: string;
-  amount: number;
-  color: string;
-  percentage?: number;
-  lowEstimate?: number;
-  highEstimate?: number;
-  basis?: string;
+  id: string; name: string; amount: number; color: string; service?: string;
+  percentage?: number; lowEstimate?: number; highEstimate?: number; basis?: string;
 }
-
 export interface BudgetAllocationMatrixProps {
-  totalBudget: number;
-  guestCount: number;
-  categories: BudgetCategoryItem[];
-  reasoning?: string;
-  aiGenerated?: boolean;
-  provider?: 'ollama' | 'local-planner';
-  model?: string;
+  totalBudget: number; guestCount: number; categories: BudgetCategoryItem[]; reasoning?: string;
+  aiGenerated?: boolean; provider?: 'ollama' | 'local-planner'; model?: string;
 }
-
-export function BudgetAllocationMatrix({
-  totalBudget,
-  guestCount,
-  categories,
-  reasoning,
-  aiGenerated,
-  provider,
-  model,
-}: BudgetAllocationMatrixProps) {
-  const perGuest = Math.round(totalBudget / (guestCount || 1));
-  const size = 180;
-  const radius = size / 2;
-  const cx = radius;
-  const cy = radius;
-  let currentAngle = -90;
-
-  const validCategories = (categories || []).filter((c) => c.amount > 0);
-
-  const createArc = (startAngle: number, endAngle: number) => {
-    const startX = (cx + radius * Math.cos((startAngle * Math.PI) / 180)).toFixed(2);
-    const startY = (cy + radius * Math.sin((startAngle * Math.PI) / 180)).toFixed(2);
-    const endX = (cx + radius * Math.cos((endAngle * Math.PI) / 180)).toFixed(2);
-    const endY = (cy + radius * Math.sin((endAngle * Math.PI) / 180)).toFixed(2);
-    const largeArcFlag = endAngle - startAngle > 180 ? 1 : 0;
-
-    if (endAngle - startAngle >= 359.9) {
-      return `M ${cx} ${cy - radius} A ${radius} ${radius} 0 1 1 ${cx} ${cy + radius} A ${radius} ${radius} 0 1 1 ${cx} ${cy - radius} Z`;
-    }
-
-    return `M ${cx} ${cy} L ${startX} ${startY} A ${radius} ${radius} 0 ${largeArcFlag} 1 ${endX} ${endY} Z`;
-  };
-
-  return (
-    <View style={styles.card}>
-      {/* Header */}
-      <View style={styles.topRow}>
-        <View style={styles.badge}>
-          <PieIcon size={12} color="#641E3D" />
-          <Text style={styles.badgeText}>Smart Allocation Matrix</Text>
-        </View>
-
-        <View style={styles.perGuestPill}>
-          <Text style={styles.perGuestText}>₹{perGuest.toLocaleString('en-IN')} / Guest</Text>
-        </View>
-      </View>
-
-      <View style={[styles.enginePill, aiGenerated ? styles.engineAi : styles.engineLocal]}>
-        <CheckCircle2 size={11} color={aiGenerated ? '#166534' : '#8A5A12'} />
-        <Text style={[styles.engineText, aiGenerated ? styles.engineAiText : styles.engineLocalText]}>
-          {aiGenerated
-            ? `Free local AI · ${model || 'Ollama'}`
-            : provider === 'local-planner'
-              ? 'Offline smart planner · always available'
-              : 'Smart planner'}
-        </Text>
-      </View>
-
-      <Text style={styles.totalBudgetHeading}>
-        ₹{totalBudget.toLocaleString('en-IN')} Total Allocation
-      </Text>
-      <Text style={styles.subHeading}>
-        Dynamic category distribution optimized for your celebration scale.
-      </Text>
-
-      {/* Chart & Summary Row */}
-      <View style={styles.chartRow}>
-        <View style={styles.chartContainer}>
-          <Svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
-            {validCategories.map((cat, idx) => {
-              const pct = (cat.amount / totalBudget) * 100;
-              const angle = (pct / 100) * 360;
-              const endAngle = currentAngle + angle;
-              const path = createArc(currentAngle, endAngle);
-              currentAngle = endAngle;
-
-              return (
-                <G key={idx}>
-                  <Path d={path} fill={cat.color || '#641E3D'} stroke="#FFFFFF" strokeWidth="1" />
-                </G>
-              );
-            })}
-          </Svg>
-        </View>
-
-        {/* Categories Breakdown List */}
-        <View style={styles.categoriesList}>
-          {validCategories.map((cat) => {
-            const pct = Math.round((cat.amount / totalBudget) * 100);
-            return (
-              <View key={cat.id} style={styles.categoryRow}>
-                <View style={[styles.colorDot, { backgroundColor: cat.color || '#641E3D' }]} />
-                <View style={styles.catInfo}>
-                  <Text style={styles.catName} numberOfLines={1}>
-                    {cat.name}
-                  </Text>
-                  <Text style={styles.catAmount}>
-                    ₹{Math.round(cat.amount).toLocaleString('en-IN')} ({pct}%)
-                  </Text>
-                  {cat.lowEstimate && cat.highEstimate ? (
-                    <Text style={styles.catRange}>
-                      Market ₹{Math.round(cat.lowEstimate).toLocaleString('en-IN')}–₹{Math.round(cat.highEstimate).toLocaleString('en-IN')}
-                    </Text>
-                  ) : null}
-                </View>
-              </View>
-            );
-          })}
-        </View>
-      </View>
-
-      {/* Reasoning Note */}
-      {reasoning ? (
-        <View style={styles.reasoningBox}>
-          <Sparkles size={12} color="#8A6A23" />
-          <Text style={styles.reasoningText}>
-            {reasoning}
-          </Text>
-        </View>
-      ) : null}
+const rupees = new Intl.NumberFormat('en-IN', { style:'currency', currency:'INR', maximumFractionDigits:2, minimumFractionDigits:0 });
+const palette = [designColors['chart-venue'], designColors['chart-catering'], designColors['chart-decor'], colors.blush, colors.goldLight, colors.surfaceMuted];
+const TAU = 2 * Math.PI;
+const CX = 160, CY = 119, RADIUS = 99;
+const point = (angle: number, radius: number) => [CX + Math.cos(angle) * radius, CY + Math.sin(angle) * radius] as const;
+function wedge(start: number, end: number): string {
+  const [x,y] = point(start,RADIUS);
+  if (end-start >= TAU-1e-8) {
+    const [mx,my] = point(start+Math.PI,RADIUS);
+    return "M"+x+","+y+" A99,99 0 1 1 "+mx+","+my+" A99,99 0 1 1 "+x+","+y+" Z";
+  }
+  const [ex,ey]=point(end,RADIUS);
+  return "M160,119 L"+x+","+y+" A99,99 0 "+(end-start>Math.PI?1:0)+" 1 "+ex+","+ey+" Z";
+}
+export function BudgetAllocationMatrix({totalBudget, guestCount, categories, reasoning}: BudgetAllocationMatrixProps) {
+  const { fontScale } = useWindowDimensions();
+  const clean=categories.filter(x=>Number.isFinite(x.amount)&&x.amount>0);
+  const sum=clean.reduce((acc,x)=>acc+x.amount,0);
+  if (!clean.length || !Number.isFinite(sum)) return null;
+  const exact=clean.map((x,i)=>({i,percent:Math.floor(x.amount/sum*100), remainder:x.amount/sum*100%1}));
+  const extra=100-exact.reduce((n,x)=>n+x.percent,0);
+  [...exact].sort((a,b)=>b.remainder-a.remainder||a.i-b.i).slice(0,extra).forEach(x=>{x.percent+=1});
+  let start=-Math.PI/2;
+  const data=clean.map((x,i)=>{
+    const span=x.amount/sum*TAU, end=start+span;
+    const path=wedge(start,end);
+    const [px,py]=point(start+span/2,RADIUS-1);
+    start=end;
+    return {...x,path,x:px,y:py,pct:exact[i].percent ? exact[i].percent+'%' : '<1%',left:px<CX,fill:/venue|hall|palace/i.test(x.name) ? palette[0] : /cater|food|cake/i.test(x.name) ? palette[1] : /decor|floral/i.test(x.name) ? palette[2] : /photo|video/i.test(x.name) ? palette[3] : palette[4+(i%2)]};
+  });
+  // Keep every percentage visible; use side callouts so narrow slices need no minimum width.
+  const callouts = [true,false].flatMap(left => {
+    const rows = data.filter(row=>row.left===left).sort((a,b)=>a.y-b.y);
+    const lower=16, upper=222, spacing=Math.min(18,(upper-lower)/Math.max(rows.length-1,1));
+    let previous=lower-spacing;
+    return rows.map((row,i)=>{
+      const y=Math.min(upper-spacing*(rows.length-i-1),Math.max(previous+spacing,row.y));
+      previous=y;
+      return {...row,labelY:y};
+    });
+  });
+  const difference = Math.round((totalBudget-sum)*100)/100;
+  return <View style={styles.panel}>
+    <Text style={styles.kicker}>PLANNING ESTIMATE</Text>
+    <Text accessibilityRole="header" style={styles.title}>Budget at a glance</Text>
+    <Text style={styles.note}>See where your money could go. Percentages are shares of the estimated total, not vendor quotes.</Text>
+    <View accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.wheel} testID="budget-radial-wheel">
+      <Svg width="100%" height="100%" viewBox="0 0 320 238">
+        {data.map((row,i)=><Path key={row.id+'-w-'+i} d={row.path} fill={row.fill} stroke={colors.cream} strokeWidth={1.5}/>)}
+        {fontScale < 1.5 && callouts.map((row,i)=><React.Fragment key={row.id+'-l-'+i}>
+          <Path d={'M'+row.x+','+row.y+' L'+(row.left?52:268)+','+row.labelY+' H'+(row.left?43:277)} stroke={colors.textSecondary} strokeWidth={0.8} fill={designColors.clear}/>
+          <Circle cx={row.x} cy={row.y} r={2} fill={colors.textSecondary}/>
+          <SvgText x={row.left?39:281} y={row.labelY+4} fill={colors.textPrimary} fontFamily={typography.medium} fontSize={12} textAnchor={row.left?'end':'start'}>{row.pct}</SvgText>
+        </React.Fragment>)}
+        <Circle cx={CX} cy={CY} r={17} fill={colors.cream}/>
+        <Path d="M160 129v-21m0 9q-10 0-10-9 9 0 10 9m0 6q9 0 10-9-9 1-10 9" stroke={colors.primary} strokeWidth={1.3} fill={designColors.clear}/>
+      </Svg>
     </View>
-  );
+    {data.map((row,i)=><View key={row.id+'-r-'+i} style={styles.line}>
+      <View style={[styles.dot,{backgroundColor:row.fill}]}/>
+      <Text style={styles.name}>{row.name}</Text>
+      <Text style={styles.share}>{row.pct}</Text>
+      <Text style={styles.amount}>{rupees.format(row.amount)}</Text>
+    </View>)}
+    <View style={styles.summary}><Text style={styles.amount}>{rupees.format(sum)} estimated total</Text>
+      {difference !== 0 ? <Text style={styles.note}>{rupees.format(Math.abs(difference))}{difference>0?' under budget':' over budget'}</Text> : null}
+      {guestCount>0 ? <Text style={styles.note}>{rupees.format(sum/guestCount)} per guest</Text> : null}
+    </View>
+    {reasoning?<Text style={styles.note}>{reasoning}</Text>:null}
+  </View>;
 }
-
-const styles = StyleSheet.create({
-  card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 24,
-    padding: 18,
-    borderWidth: 1,
-    borderColor: '#EFE3CF',
-    marginHorizontal: 20,
-    marginBottom: 16,
-    shadowColor: '#641E3D',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.05,
-    shadowRadius: 10,
-    elevation: 3,
-  },
-  topRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: 8,
-  },
-  badge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#FAF5EC',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 8,
-    gap: 4,
-    borderWidth: 1,
-    borderColor: '#EFE3CF',
-  },
-  badgeText: {
-    color: '#641E3D',
-    fontSize: 9,
-    fontWeight: '900',
-    textTransform: 'uppercase',
-    letterSpacing: 0.4,
-  },
-  perGuestPill: {
-    backgroundColor: '#EFF6FF',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 6,
-  },
-  perGuestText: {
-    color: '#1D4ED8',
-    fontSize: 10,
-    fontWeight: '800',
-  },
-  totalBudgetHeading: {
-    color: '#2D2025',
-    fontSize: 18,
-    fontWeight: '900',
-    marginBottom: 2,
-  },
-  enginePill: {
-    alignSelf: 'flex-start',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    borderRadius: 999,
-    borderWidth: 1,
-    paddingHorizontal: 9,
-    paddingVertical: 5,
-    marginBottom: 10,
-  },
-  engineAi: {
-    backgroundColor: '#F0FDF4',
-    borderColor: '#BBF7D0',
-  },
-  engineLocal: {
-    backgroundColor: '#FFFBEB',
-    borderColor: '#FDE68A',
-  },
-  engineText: {
-    fontSize: 10,
-    fontWeight: '800',
-  },
-  engineAiText: { color: '#166534' },
-  engineLocalText: { color: '#8A5A12' },
-  subHeading: {
-    color: '#786B70',
-    fontSize: 11,
-    lineHeight: 16,
-    marginBottom: 14,
-  },
-  chartRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 14,
-    marginBottom: 12,
-  },
-  chartContainer: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  categoriesList: {
-    flex: 1,
-    gap: 8,
-  },
-  categoryRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  colorDot: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-  },
-  catInfo: {
-    flex: 1,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  catName: {
-    color: '#2D2025',
-    fontSize: 11,
-    fontWeight: '700',
-    flex: 1,
-    marginRight: 4,
-  },
-  catAmount: {
-    color: '#641E3D',
-    fontSize: 11,
-    fontWeight: '900',
-  },
-  catRange: {
-    color: '#9A8E94',
-    fontSize: 8,
-    lineHeight: 11,
-    marginTop: 2,
-  },
-  reasoningBox: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#FAF5EC',
-    borderRadius: 12,
-    padding: 10,
-    gap: 6,
-    borderWidth: 1,
-    borderColor: '#EFE3CF',
-  },
-  reasoningText: {
-    color: '#4A3E44',
-    fontSize: 10,
-    fontWeight: '600',
-    flex: 1,
-    lineHeight: 14,
-  },
+const styles=StyleSheet.create({
+ panel:{marginHorizontal:20,marginBottom:16,gap:7,borderRadius:15,borderColor:colors.borderLight,borderWidth:1,backgroundColor:colors.surfaceCard,padding:15},
+ kicker:{fontFamily:typography.medium,fontSize:10,letterSpacing:1.05,color:colors.primary},
+ title:{fontFamily:typography.serif,fontSize:24,lineHeight:30,color:colors.primary},
+ note:{fontFamily:typography.sans,fontSize:12,lineHeight:17,color:colors.textSecondary},
+ wheel:{width:'100%',maxWidth:330,aspectRatio:320/238,alignSelf:'center'},
+ line:{flexDirection:'row',gap:8,alignItems:'center',minHeight:37,paddingVertical:5,borderBottomWidth:1,borderColor:colors.borderLight},
+ dot:{width:11,height:11,borderRadius:6},name:{flex:1,minWidth:0,fontFamily:typography.medium,fontSize:14,color:colors.textPrimary},
+ share:{fontFamily:typography.medium,fontSize:13,color:colors.textSecondary,fontVariant:['tabular-nums']},
+ amount:{fontFamily:typography.medium,fontSize:14,color:colors.primary,fontVariant:['tabular-nums']},
+ summary:{gap:3,padding:10,marginTop:4,borderRadius:9,backgroundColor:colors.blushLight},
 });
+

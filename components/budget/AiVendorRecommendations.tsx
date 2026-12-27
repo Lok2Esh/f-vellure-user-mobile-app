@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React from 'react';
@@ -51,7 +52,7 @@ export function AiVendorRecommendations({
       <View style={styles.headerRow}>
         <View style={styles.headerLeft}>
           <View style={styles.badge}>
-            <Store size={12} color="#641E3D" />
+            <Store size={12} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
             <Text style={styles.badgeText}>AI Matched Partners in {hostCity}</Text>
           </View>
           <Text style={styles.heading}>Local Listings That Fit</Text>
@@ -95,23 +96,23 @@ export function AiVendorRecommendations({
                 <Image source={{ uri: topVendor.imageUrl }} style={styles.vendorImage} />
               ) : (
                 <View style={styles.vendorImagePlaceholder}>
-                  <Store size={20} color="#D2AD6B" />
+                  <Store size={20} color={legacyColorValues["palette-legacy-84966afa5b"]} />
                 </View>
               )}
 
               <View style={styles.vendorInfo}>
                 <View style={styles.vendorNameRow}>
                   <Text style={styles.vendorName}>{topVendor.name}</Text>
-                  {topVendor.isVerified ? <BadgeCheck size={14} color="#D2AD6B" /> : null}
+                  {topVendor.isVerified ? <BadgeCheck size={14} color={legacyColorValues["palette-legacy-84966afa5b"]} /> : null}
                 </View>
 
                 <View style={styles.vendorMetaRow}>
                   <View style={styles.metaItem}>
-                    <MapPin size={11} color="#8A7A70" />
+                    <MapPin size={11} color={legacyColorValues["palette-legacy-1e0d638989"]} />
                     <Text style={styles.metaText}>{topVendor.city}</Text>
                   </View>
                   <View style={styles.metaItem}>
-                    <Star size={11} color="#D2AD6B" fill="#D2AD6B" />
+                    <Star size={11} color={legacyColorValues["palette-legacy-84966afa5b"]} fill={legacyColorValues["palette-legacy-84966afa5b"]} />
                     <Text style={styles.metaText}>
                       {topVendor.rating ? `${topVendor.rating.toFixed(1)}${topVendor.ratingCount ? ` (${topVendor.ratingCount})` : ''}` : 'No rating recorded'}
                     </Text>
@@ -141,7 +142,7 @@ export function AiVendorRecommendations({
                 accessibilityRole="button"
                 accessibilityLabel={`Consult with ${topVendor.name}`}
               >
-                <Send size={12} color="#FFFFFF" />
+                <Send size={12} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
                 <Text style={styles.inquireBtnText}>Request Consultation</Text>
               </VellureButton>
             </View>
@@ -169,47 +170,47 @@ const styles = StyleSheet.create({
   badge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 8,
     gap: 4,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     alignSelf: 'flex-start',
     marginBottom: 4,
   },
   badgeText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 9,
     fontWeight: '900',
     textTransform: 'uppercase',
     letterSpacing: 0.3,
   },
   heading: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 16,
     fontWeight: '900',
   },
   viewAllText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 11,
     fontWeight: '800',
   },
   disclaimerText: {
-    color: '#8A7A70',
+    color: legacyColorValues["palette-legacy-1e0d638989"],
     fontSize: 10,
     fontStyle: 'italic',
     marginBottom: 12,
   },
   vendorCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 20,
     padding: 14,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     marginBottom: 12,
-    shadowColor: '#641E3D',
+    shadowColor: legacyColorValues["palette-legacy-6f46d9113a"],
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.04,
     shadowRadius: 8,
@@ -222,22 +223,22 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     paddingBottom: 8,
     borderBottomWidth: 1,
-    borderBottomColor: '#FAF5EC',
+    borderBottomColor: legacyColorValues["palette-legacy-d2b004cafc"],
   },
   catBadge: {
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 6,
   },
   catBadgeText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 10,
     fontWeight: '800',
     textTransform: 'uppercase',
   },
   priceEstimate: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 12,
     fontWeight: '800',
   },
@@ -251,17 +252,17 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 12,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
   },
   vendorImagePlaceholder: {
     width: 48,
     height: 48,
     borderRadius: 12,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   vendorInfo: {
     flex: 1,
@@ -273,7 +274,7 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   vendorName: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 14,
     fontWeight: '900',
   },
@@ -287,7 +288,7 @@ const styles = StyleSheet.create({
     gap: 3,
   },
   metaText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '600',
   },
@@ -299,12 +300,12 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     paddingVertical: 9,
     borderRadius: 10,
   },
   profileBtnText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 11,
     fontWeight: '800',
   },
@@ -313,13 +314,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
     paddingVertical: 9,
     borderRadius: 10,
     gap: 5,
   },
   inquireBtnText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 11,
     fontWeight: '800',
   },

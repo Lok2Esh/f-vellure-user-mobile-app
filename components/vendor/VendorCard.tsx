@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React,
@@ -10,7 +11,7 @@ import {
   Text,
   Image,
   ScrollView,
-  Dimensions,
+  useWindowDimensions,
   StyleSheet,
   NativeSyntheticEvent,
   NativeScrollEvent,
@@ -20,6 +21,7 @@ import {
   Heart,
   Scale,
   ChevronRight,
+  ChevronLeft,
   Send,
   Users,
   Eye,
@@ -29,6 +31,7 @@ import {
 } from 'lucide-react-native';
 import { router } from 'expo-router';
 import { getServiceMetadata } from '../../constants/services';
+import { colors, typography, designColors } from '../../constants/theme';
 import { PriceDisplay, VendorPriceType } from '../ui/PriceDisplay';
 import { VerifiedBadge } from '../ui/VerifiedBadge';
 import { RatingDisplay } from '../ui/RatingDisplay';
@@ -38,9 +41,7 @@ import {
   subscribeCustomPackage,
 } from '../../services/customPackageStore';
 
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const CARD_HORIZONTAL_MARGIN = 20;
-const SLIDER_WIDTH = SCREEN_WIDTH - CARD_HORIZONTAL_MARGIN * 2;
 const SLIDER_HEIGHT = 180;
 const MAX_SLIDER_IMAGES = 5;
 
@@ -53,8 +54,13 @@ export interface PortfolioItem {
 export interface VendorCardProps {
   id: string;
   businessName: string;
+  sourceName?: string;
+  onOpen?: () => void;
+  allowCustomPackage?: boolean;
+  requestLabel?: string;
   category: string;
   city: string;
+  description?: string;
   locality?: string;
   serviceRadiusKm?: number;
   cityTier?: string | number;
@@ -79,8 +85,13 @@ export interface VendorCardProps {
 export function VendorCard({
   id,
   businessName,
+  sourceName,
+  onOpen,
+  allowCustomPackage = true,
+  requestLabel = 'Quote',
   category,
   city,
+  description,
   locality,
   serviceRadiusKm,
   cityTier,
@@ -88,8 +99,8 @@ export function VendorCard({
   priceType = 'STARTING_PRICE',
   rating,
   reviewsCount,
-  status = 'VERIFIED',
-  verified = true,
+  status,
+  verified,
   capacityMin,
   capacityMax,
   portfolio = [],
@@ -102,6 +113,9 @@ export function VendorCard({
   onEnquire,
 }: VendorCardProps) {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const { width: viewport } = useWindowDimensions();
+  const [frameWidth, setFrameWidth] = useState(0);
+  const imageWidth = frameWidth || Math.max(1, viewport - 2 * CARD_HORIZONTAL_MARGIN);
   const [inCustomPackage, setInCustomPackage] = useState(isVendorInCustomPackage(id));
   const [showAddToPackageModal, setShowAddToPackageModal] = useState(false);
   const scrollRef = useRef<ScrollView>(null);
@@ -124,14 +138,19 @@ export function VendorCard({
   const handleScroll = useCallback(
     (event: NativeSyntheticEvent<NativeScrollEvent>) => {
       const offsetX = event.nativeEvent.contentOffset.x;
-      const index = Math.round(offsetX / SLIDER_WIDTH);
+      const index = Math.round(offsetX / imageWidth);
       setActiveImageIndex(Math.max(0, Math.min(index, displayImages.length - 1)));
     },
-    [displayImages.length]
+    [displayImages.length, imageWidth]
   );
 
+  const movePhoto = (next: number) => {
+    const index = Math.max(0, Math.min(displayImages.length - 1, next));
+    scrollRef.current?.scrollTo({ x: index * imageWidth, animated: false });
+    setActiveImageIndex(index);
+  };
   const handleCardPress = () => {
-    router.push(`/vendor/${id}`);
+    if (onOpen) onOpen(); else router.push(`/vendor/${id}`);
   };
 
   const handleTogglePackage = () => {
@@ -149,7 +168,7 @@ export function VendorCard({
   return (
     <View style={[styles.card, variant === 'compact' && styles.cardCompact]}>
       {/* ──── MEDIA HEADER ──── */}
-      <View style={styles.mediaContainer}>
+      <View style={styles.mediaContainer} onLayout={({nativeEvent}) => setFrameWidth(nativeEvent.layout.width)}>
         {displayImages.length > 0 ? (
           <ScrollView
             ref={scrollRef}
@@ -161,7 +180,7 @@ export function VendorCard({
             style={styles.slider}
           >
             {displayImages.map((uri, idx) => (
-              <Image key={idx} source={{ uri }} style={styles.slideImage} resizeMode="cover" />
+              <Image key={idx} source={{ uri }} style={[styles.slideImage, {width: imageWidth}]} resizeMode="cover" accessibilityLabel={businessName + " portfolio photo " + (idx + 1)} />
             ))}
           </ScrollView>
         ) : (
@@ -176,7 +195,7 @@ export function VendorCard({
         {/* Top Badges & Actions */}
         <View style={styles.mediaTopBar}>
           <View style={styles.categoryBadge}>
-            <CategoryIcon size={11} color="#641E3D" />
+            <CategoryIcon size={11} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
             <Text style={styles.categoryBadgeText}>{serviceMeta.label}</Text>
           </View>
 
@@ -188,8 +207,9 @@ export function VendorCard({
                 activeOpacity={0.8}
                 accessibilityRole="button"
                 accessibilityLabel="Compare this vendor"
+                accessibilityState={{ selected: isComparing }}
               >
-                <Scale size={14} color={isComparing ? '#641E3D' : '#FFFFFF'} />
+                <Scale size={14} color={isComparing ? legacyColorValues["palette-legacy-6f46d9113a"] : legacyColorValues["palette-legacy-f2074b6cef"]} />
               </VellureButton>
             )}
 
@@ -199,50 +219,40 @@ export function VendorCard({
                 onPress={() => onToggleSave(id)}
                 activeOpacity={0.8}
                 accessibilityRole="button"
-                accessibilityLabel="Save vendor to favorites"
+                accessibilityLabel={isSaved ? 'Remove vendor from favorites' : 'Save vendor to favorites'}
               >
                 <Heart
                   size={14}
-                  color={isSaved ? '#E11D48' : '#FFFFFF'}
-                  fill={isSaved ? '#E11D48' : 'transparent'}
+                  color={isSaved ? legacyColorValues["palette-legacy-cb2995bdee"] : legacyColorValues["palette-legacy-f2074b6cef"]}
+                  fill={isSaved ? legacyColorValues["palette-legacy-cb2995bdee"] : designColors.clear}
                 />
               </VellureButton>
             )}
           </View>
         </View>
 
-        {/* Pagination Dots */}
-        {displayImages.length > 1 && (
-          <View style={styles.dotsContainer}>
-            {displayImages.map((_, i) => (
-              <View
-                key={i}
-                style={[styles.dot, activeImageIndex === i && styles.dotActive]}
-              />
-            ))}
+        {displayImages.length > 1 && <>
+          <View pointerEvents="box-none" style={styles.galleryControls}>
+            <VellureButton accessibilityLabel="Previous photo" disabled={activeImageIndex === 0} style={styles.galleryArrow} onPress={() => movePhoto(activeImageIndex - 1)}><ChevronLeft color={colors.primary} size={17} /></VellureButton>
+            <VellureButton accessibilityLabel="Next photo" disabled={activeImageIndex >= displayImages.length - 1} style={styles.galleryArrow} onPress={() => movePhoto(activeImageIndex + 1)}><ChevronRight color={colors.primary} size={17} /></VellureButton>
           </View>
-        )}
+          <Text style={styles.galleryPosition}>{activeImageIndex + 1} / {displayImages.length}</Text>
+        </>}
       </View>
 
       {/* ──── CONTENT BODY ──── */}
-      <VellureButton
-        style={styles.body}
-        onPress={handleCardPress}
-        activeOpacity={0.92}
-        accessibilityRole="button"
-        accessibilityLabel={`View details for ${businessName}`}
-      >
+      <View style={styles.body}>
         <View style={styles.titleRow}>
           <Text style={styles.businessName} numberOfLines={1}>
             {businessName}
           </Text>
-          <VerifiedBadge status={status} isVerified={verified} />
+          {(verified === true || status === 'VERIFIED' || status === 'PENDING' || status === 'UNDER_REVIEW') && <VerifiedBadge status={status} isVerified={verified} />}
         </View>
 
         {/* Location & Rating Line */}
         <View style={styles.metaRow}>
           <View style={styles.locationWrap}>
-            <MapPin size={11} color="#8A7A70" />
+            <MapPin size={11} color={legacyColorValues["palette-legacy-1e0d638989"]} />
             <Text style={styles.locationText} numberOfLines={1}>
               {locality ? `${locality}, ${city}` : city}
               {serviceRadiusKm ? ` • Serves ${serviceRadiusKm} km` : ''}
@@ -255,10 +265,13 @@ export function VendorCard({
         {/* Capability / Capacity */}
         {capacityLabel && (
           <View style={styles.capacityRow}>
-            <Users size={11} color="#641E3D" />
+            <Users size={11} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
             <Text style={styles.capacityText}>{capacityLabel}</Text>
           </View>
         )}
+
+        {sourceName ? <Text style={styles.locationText}>By {sourceName}</Text> : null}
+        {description ? <Text numberOfLines={2} style={styles.description}>{description}</Text> : null}
 
         {/* Price & Actions Row */}
         <View style={styles.footerRow}>
@@ -271,7 +284,7 @@ export function VendorCard({
           </View>
 
           <View style={styles.actionsRow}>
-            <VellureButton
+            {allowCustomPackage && <VellureButton
               style={[styles.packageBtn, inCustomPackage && styles.packageBtnActive]}
               onPress={handleTogglePackage}
               activeOpacity={0.84}
@@ -279,14 +292,14 @@ export function VendorCard({
               accessibilityLabel={inCustomPackage ? `In custom package` : `Add ${businessName} to custom package`}
             >
               {inCustomPackage ? (
-                <CheckCircle2 size={11} color="#287857" strokeWidth={2.4} />
+                <CheckCircle2 size={11} color={legacyColorValues["palette-legacy-1253a36c45"]} strokeWidth={2.4} />
               ) : (
-                <Package size={11} color="#641E3D" />
+                <Package size={11} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
               )}
               <Text style={[styles.packageBtnText, inCustomPackage && styles.packageBtnTextActive]}>
                 {inCustomPackage ? 'In Package' : '+ Package'}
               </Text>
-            </VellureButton>
+            </VellureButton>}
 
             <VellureButton
               style={styles.detailsBtn}
@@ -296,7 +309,7 @@ export function VendorCard({
               accessibilityLabel={`View details for ${businessName}`}
             >
               <Text style={styles.detailsBtnText}>Details</Text>
-              <ChevronRight size={11} color="#641E3D" />
+              <ChevronRight size={11} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
             </VellureButton>
 
             {onEnquire && (
@@ -305,15 +318,15 @@ export function VendorCard({
                 onPress={() => onEnquire(id)}
                 activeOpacity={0.88}
                 accessibilityRole="button"
-                accessibilityLabel={`Request quote from ${businessName}`}
+                accessibilityLabel={requestLabel === 'Quote' ? `Request quote from ${businessName}` : `Request ${businessName}`}
               >
-                <Send size={11} color="#FFFFFF" />
-                <Text style={styles.enquireBtnText}>Quote</Text>
+                <Send size={11} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
+                <Text style={styles.enquireBtnText}>{requestLabel}</Text>
               </VellureButton>
             )}
           </View>
         </View>
-      </VellureButton>
+      </View>
 
       {/* 📦 Select Celebration Suite / Package Modal */}
       <AddToPackageModal
@@ -339,15 +352,19 @@ export function VendorCard({
 export default VendorCard;
 
 const styles = StyleSheet.create({
+  galleryControls:{position:'absolute',top:'42%',left:8,right:8,flexDirection:'row',justifyContent:'space-between'},
+  galleryArrow:{width:44,height:44,borderRadius:22,backgroundColor:colors.surfaceCard,alignItems:'center',justifyContent:'center'},
+  galleryPosition:{position:'absolute',bottom:8,right:8,backgroundColor:colors.primary,color:colors.textInverse,paddingVertical:4,paddingHorizontal:8,borderRadius:12,fontFamily:typography.medium,fontSize:12},
+  description:{color:colors.textSecondary,fontFamily:typography.sans,fontSize:13,lineHeight:18},
   card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 22,
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
+    borderRadius: 14,
     marginHorizontal: CARD_HORIZONTAL_MARGIN,
     marginBottom: 16,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     overflow: 'hidden',
-    shadowColor: '#641E3D',
+    shadowColor: legacyColorValues["palette-legacy-6f46d9113a"],
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.05,
     shadowRadius: 10,
@@ -361,16 +378,15 @@ const styles = StyleSheet.create({
     height: SLIDER_HEIGHT,
     width: '100%',
     position: 'relative',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
   },
   slider: {
     width: '100%',
     height: '100%',
   },
   slideImage: {
-    width: SLIDER_WIDTH,
     height: SLIDER_HEIGHT,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
   },
   placeholderImage: {
     width: '100%',
@@ -398,16 +414,16 @@ const styles = StyleSheet.create({
   categoryBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.95)',
+    backgroundColor: legacyColorValues["palette-legacy-cdc355790f"],
     paddingHorizontal: 8,
     paddingVertical: 3.5,
     borderRadius: 8,
     gap: 4,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   categoryBadgeText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 9,
     fontWeight: '900',
     textTransform: 'uppercase',
@@ -421,19 +437,19 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: 'rgba(20, 10, 15, 0.5)',
+    backgroundColor: legacyColorValues["palette-legacy-444a3dcbcc"],
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.25)',
+    borderColor: legacyColorValues["palette-legacy-aacf6e2b68"],
   },
   iconButtonActive: {
-    backgroundColor: '#FAF1E3',
-    borderColor: '#D2AD6B',
+    backgroundColor: legacyColorValues["palette-legacy-de3794af84"],
+    borderColor: legacyColorValues["palette-legacy-84966afa5b"],
   },
   iconButtonSaved: {
-    backgroundColor: '#FFFFFF',
-    borderColor: '#FECDD3',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
+    borderColor: legacyColorValues["palette-legacy-80dcfeb3e3"],
   },
   dotsContainer: {
     position: 'absolute',
@@ -448,11 +464,11 @@ const styles = StyleSheet.create({
     width: 5,
     height: 5,
     borderRadius: 2.5,
-    backgroundColor: 'rgba(255, 255, 255, 0.5)',
+    backgroundColor: legacyColorValues["palette-legacy-c5c7a76d72"],
   },
   dotActive: {
     width: 14,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
   },
   body: {
     padding: 14,
@@ -465,9 +481,9 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   businessName: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 16,
-    fontWeight: '900',
+    fontFamily: typography.serif,
     flex: 1,
   },
   metaRow: {
@@ -484,7 +500,7 @@ const styles = StyleSheet.create({
     marginRight: 6,
   },
   locationText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '600',
     flex: 1,
@@ -493,7 +509,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 6,
@@ -501,7 +517,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   capacityText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 10,
     fontWeight: '700',
   },
@@ -511,7 +527,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingTop: 10,
     borderTopWidth: 1,
-    borderTopColor: '#FAF5EC',
+    borderTopColor: legacyColorValues["palette-legacy-d2b004cafc"],
     gap: 8,
   },
   priceContainer: {
@@ -525,54 +541,57 @@ const styles = StyleSheet.create({
   packageBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     paddingHorizontal: 8,
     paddingVertical: 6,
     borderRadius: 8,
     gap: 3,
     borderWidth: 1,
-    borderColor: '#D2AD6B',
+    borderColor: legacyColorValues["palette-legacy-84966afa5b"],
   },
   packageBtnActive: {
-    backgroundColor: '#ECF8F1',
-    borderColor: '#BFE6CF',
+    backgroundColor: legacyColorValues["palette-legacy-7691388814"],
+    borderColor: legacyColorValues["palette-legacy-06605b0743"],
   },
   packageBtnText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 9.5,
     fontWeight: '800',
   },
   packageBtnTextActive: {
-    color: '#287857',
+    color: legacyColorValues["palette-legacy-1253a36c45"],
   },
   detailsBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     paddingHorizontal: 9,
     paddingVertical: 6,
     borderRadius: 8,
     gap: 2,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   detailsBtnText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 10,
     fontWeight: '800',
   },
   enquireBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 8,
     gap: 4,
   },
   enquireBtnText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 10,
     fontWeight: '800',
   },
 });
+
+
+

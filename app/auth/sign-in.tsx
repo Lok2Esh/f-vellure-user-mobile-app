@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import React, { useState } from 'react';
 import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
@@ -30,7 +31,7 @@ const styles = StyleSheet.create({
   forgot: { color: colors.primary, fontSize: 10.5, fontWeight: '600', textAlign: 'right', marginTop: -4, marginBottom: 6 },
   socialRow: { flexDirection: 'row', gap: 10 },
   social: { flex: 1, height: 48, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surfaceCard, borderWidth: 1, borderColor: colors.borderLight },
-  google: { color: '#B44739', fontSize: 18, fontWeight: '800' },
+  google: { color: legacyColorValues["palette-legacy-7b79ebb76e"], fontSize: 18, fontWeight: '800' },
   footer: { color: colors.textSecondary, fontSize: 11 },
   link: { color: colors.primary, fontFamily: typography.serif, textDecorationLine: 'underline' },
 });

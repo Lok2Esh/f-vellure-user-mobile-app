@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React from 'react';
@@ -68,7 +69,7 @@ export function VendorServiceCard({
           <Text className="text-[#9A8F65] text-[10px] font-bold uppercase tracking-widest">{category}</Text>
           <Text className="text-[#1A1A1A] text-[15px] font-bold mb-0.5">{vendorName || 'Not Selected'}</Text>
           <View className="flex-row items-center mt-0.5">
-            <MapPin size={10} color="#888" />
+            <MapPin size={10} color={legacyColorValues["palette-legacy-6391357d4c"]} />
             <Text className="text-[#888] text-[11px] ml-1">Patiala, Punjab</Text>
           </View>
         </View>
@@ -93,7 +94,7 @@ export function VendorServiceCard({
           <Icon size={22} color={metadata.color} strokeWidth={1.5} />
         </View>
         <View className="flex-row items-center bg-[#FDF9F0] rounded-full px-2 py-0.5 mt-0.5 shadow-sm shadow-[#D2AD6B]/10">
-          <BadgeCheck size={9} strokeWidth={2.5} color="#9A8F65" />
+          <BadgeCheck size={9} strokeWidth={2.5} color={legacyColorValues["palette-legacy-35ab5a08c3"]} />
           <Text className="text-[#9A8F65] text-[8px] ml-0.5 font-bold uppercase tracking-wide">Verify</Text>
         </View>
       </View>

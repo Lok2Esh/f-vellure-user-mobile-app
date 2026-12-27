@@ -7,7 +7,11 @@ const ts = require('typescript');
 const source = fs.readFileSync(path.join(__dirname, '..', 'services', 'invitationGenerator.ts'), 'utf8');
 const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
 const mod = { exports: {} };
-new Function('require', 'module', 'exports', code)(require, mod, mod.exports);
+const colorsPath = path.join(__dirname, '..', 'design-system', 'colors.generated.ts');
+const colorsSource = ts.transpileModule(fs.readFileSync(colorsPath, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
+const colorsModule = { exports: {} };
+new Function('module', 'exports', colorsSource)(colorsModule, colorsModule.exports);
+new Function('require', 'module', 'exports', code)(id => id === '../design-system/colors.generated' ? colorsModule.exports : require(id), mod, mod.exports);
 const { generateInvitation } = mod.exports;
 
 const events = ['Wedding', 'Engagement', 'Mehendi', 'Sangeet', 'Reception', 'Birthday', 'Anniversary', 'Housewarming', 'Corporate Gala'];

@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import React from 'react';
 import { Stack, router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
@@ -20,7 +21,7 @@ export default function WelcomeScreen() {
         <Text style={styles.kicker}>WELCOME TO VELLURE</Text>
         <Text style={styles.title}>Beautiful events,{`\n`}thoughtfully planned.</Text>
         <Text style={styles.subtitle}>Discover trusted partners and bring every celebration detail together in one graceful place.</Text>
-        <PrimaryPill label="Sign In" icon={<ArrowRight size={18} color="#FFFFFF" />} onPress={() => router.push('/auth/sign-in')} style={styles.primary} />
+        <PrimaryPill label="Sign In" icon={<ArrowRight size={18} color={legacyColorValues["palette-legacy-f2074b6cef"]} />} onPress={() => router.push('/auth/sign-in')} style={styles.primary} />
         <VellureButton style={styles.secondary} onPress={() => router.push('/auth/create-account')}>
           <Sparkles size={16} color={colors.primary} />
           <Text style={styles.secondaryText}>Create an account</Text>
@@ -35,7 +36,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.cream },
   art: { height: '48%', overflow: 'hidden' },
   floral: { position: 'absolute', right: -10, top: 30, width: 120, height: 180, opacity: 0.55 },
-  logoBadge: { position: 'absolute', left: 26, top: 62, width: 74, height: 74, borderRadius: 25, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,253,252,0.9)' },
+  logoBadge: { position: 'absolute', left: 26, top: 62, width: 74, height: 74, borderRadius: 25, alignItems: 'center', justifyContent: 'center', backgroundColor: legacyColorValues["palette-legacy-21d8a5bf02"] },
   copy: { flex: 1, marginTop: -25, paddingHorizontal: 24, paddingTop: 29, borderTopLeftRadius: 30, borderTopRightRadius: 30, backgroundColor: colors.cream },
   kicker: { color: colors.goldDark, fontSize: 8.5, fontWeight: '800', letterSpacing: 1.4 },
   title: { color: colors.primary, fontFamily: typography.serif, fontSize: 31, lineHeight: 37, marginTop: 7 },

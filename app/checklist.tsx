@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../design-system/colors.generated';
 import React, { useMemo, useState } from 'react';
 import { Stack, router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
@@ -68,7 +69,7 @@ export default function ChecklistScreen() {
             onPress={() => router.push('/task-detail')}
           >
             <View style={[styles.checkCircle, task.done && styles.checkCircleDone]}>
-              {task.done ? <Check size={14} color="#FFFFFF" strokeWidth={2.7} /> : <Circle size={8} color="transparent" />}
+              {task.done ? <Check size={14} color={legacyColorValues["palette-legacy-f2074b6cef"]} strokeWidth={2.7} /> : <Circle size={8} color="transparent" />}
             </View>
             <View style={styles.taskCopy}>
               <Text style={[styles.taskTitle, task.done && styles.taskDone]}>{task.title}</Text>
@@ -83,7 +84,7 @@ export default function ChecklistScreen() {
         {visibleTasks.length === 0 ? <Text style={styles.empty}>No tasks in this view yet.</Text> : null}
       </LuxuryCard>
 
-      <PrimaryPill label="Add New Task" icon={<Plus size={18} color="#FFFFFF" />} style={styles.addButton} />
+      <PrimaryPill label="Add New Task" icon={<Plus size={18} color={legacyColorValues["palette-legacy-f2074b6cef"]} />} style={styles.addButton} />
     </LuxuryScreen>
   );
 }

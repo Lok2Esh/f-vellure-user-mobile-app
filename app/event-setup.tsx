@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../design-system/colors.generated';
 import React, { useState } from 'react';
 import { Stack, router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
@@ -21,7 +22,7 @@ export default function EventSetupScreen() {
         {['Details', 'Preferences', 'Review'].map((label, index) => (
           <View key={label} style={styles.stepItem}>
             <View style={[styles.stepCircle, index <= step && styles.stepCircleActive]}>
-              {index < step ? <Check size={12} color="#FFFFFF" /> : <Text style={[styles.stepNumber, index <= step && styles.stepNumberActive]}>{index + 1}</Text>}
+              {index < step ? <Check size={12} color={legacyColorValues["palette-legacy-f2074b6cef"]} /> : <Text style={[styles.stepNumber, index <= step && styles.stepNumberActive]}>{index + 1}</Text>}
             </View>
             <Text style={[styles.stepLabel, index === step && styles.stepLabelActive]}>{label}</Text>
             {index < 2 ? <View style={[styles.stepLine, index < step && styles.stepLineActive]} /> : null}
@@ -90,12 +91,12 @@ function Field({ icon: Icon, label, value }: { icon: any; label: string; value: 
 }
 
 function ThemeCard({ label, index, active, onPress }: { label: string; index: number; active: boolean; onPress: () => void }) {
-  const fills = ['#D9BEB9', '#E8DAD4', '#D7C6B1', '#C9ADB4'];
+  const fills = [legacyColorValues["palette-legacy-41e94c86ee"], legacyColorValues["palette-legacy-1e25ec51e6"], legacyColorValues["palette-legacy-247bee382d"], legacyColorValues["palette-legacy-289f52ab7f"]];
   return (
     <VellureButton style={[styles.themeCard, active && styles.themeCardActive]} onPress={onPress}>
       <View style={[styles.themeArt, { backgroundColor: fills[index] }]}><View style={styles.themeArch} /><Sparkles size={18} color={colors.primary} /></View>
       <Text style={styles.themeLabel}>{label}</Text>
-      {active ? <View style={styles.themeCheck}><Check size={11} color="#FFFFFF" /></View> : null}
+      {active ? <View style={styles.themeCheck}><Check size={11} color={legacyColorValues["palette-legacy-f2074b6cef"]} /></View> : null}
     </VellureButton>
   );
 }
@@ -131,7 +132,7 @@ const styles = StyleSheet.create({
   themeCard: { width: '48.6%', overflow: 'hidden', borderRadius: 17, backgroundColor: colors.surfaceCard, borderWidth: 1, borderColor: colors.borderLight },
   themeCardActive: { borderColor: colors.goldDark, borderWidth: 1.5 },
   themeArt: { height: 83, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
-  themeArch: { position: 'absolute', width: 68, height: 75, bottom: -20, borderTopLeftRadius: 35, borderTopRightRadius: 35, backgroundColor: 'rgba(255,253,252,0.45)' },
+  themeArch: { position: 'absolute', width: 68, height: 75, bottom: -20, borderTopLeftRadius: 35, borderTopRightRadius: 35, backgroundColor: legacyColorValues["palette-legacy-e339398ed3"] },
   themeLabel: { color: colors.primary, fontFamily: typography.serif, fontSize: 12.5, padding: 10 },
   themeCheck: { position: 'absolute', right: 8, top: 8, width: 20, height: 20, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primary },
   reviewCard: { padding: 18, alignItems: 'center' },

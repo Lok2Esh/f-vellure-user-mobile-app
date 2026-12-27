@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../design-system/colors.generated';
 import React, { useState } from 'react';
 import { Stack, router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
@@ -7,10 +8,10 @@ import { LuxuryCard, LuxuryScreen, ScreenHeader } from '../components/ui/LuxuryL
 import { VellureButton } from '../components/ui/VellureControls';
 
 const activity = [
-  { title: 'New decor proposal received', copy: 'Priya Events & Decor shared an updated proposal.', time: '12 min ago', icon: MessageCircle, tone: '#EBD8DD', route: '/chat' as const },
-  { title: 'Venue tour confirmed', copy: 'The Leela Palace · Saturday at 11:30 AM.', time: '1 hr ago', icon: CheckCircle2, tone: '#E1EEE8', route: '/bookings' as const },
-  { title: 'Budget insight', copy: 'Your decor allocation is 8% above similar celebrations.', time: 'Yesterday', icon: WalletCards, tone: '#F5E6CA', route: '/(tabs)/budget' as const },
-  { title: 'Checklist reminder', copy: 'Send save-the-dates by Monday.', time: 'Yesterday', icon: CalendarCheck, tone: '#E8DDDA', route: '/checklist' as const },
+  { title: 'New decor proposal received', copy: 'Priya Events & Decor shared an updated proposal.', time: '12 min ago', icon: MessageCircle, tone: legacyColorValues["palette-legacy-e5ed69f752"], route: '/chat' as const },
+  { title: 'Venue tour confirmed', copy: 'The Leela Palace · Saturday at 11:30 AM.', time: '1 hr ago', icon: CheckCircle2, tone: legacyColorValues["palette-legacy-ec136f2e9c"], route: '/bookings' as const },
+  { title: 'Budget insight', copy: 'Your decor allocation is 8% above similar celebrations.', time: 'Yesterday', icon: WalletCards, tone: legacyColorValues["palette-legacy-48bce3e2de"], route: '/(tabs)/budget' as const },
+  { title: 'Checklist reminder', copy: 'Send save-the-dates by Monday.', time: 'Yesterday', icon: CalendarCheck, tone: legacyColorValues["palette-legacy-415988ba71"], route: '/checklist' as const },
 ];
 
 export default function NotificationsScreen() {

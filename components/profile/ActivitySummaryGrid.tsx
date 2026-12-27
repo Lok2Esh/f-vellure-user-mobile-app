@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React from 'react';
@@ -34,7 +35,7 @@ export function ActivitySummaryGrid({
       id: 'plans',
       label: 'Active Plans',
       count: activePlansCount,
-      icon: <FolderKanban size={17} color="#641E3D" />,
+      icon: <FolderKanban size={17} color={legacyColorValues["palette-legacy-6f46d9113a"]} />,
       onPress: onPlansPress,
       accessibilityLabel: `View ${activePlansCount} active event plans`,
     },
@@ -42,7 +43,7 @@ export function ActivitySummaryGrid({
       id: 'enquiries',
       label: 'Enquiries',
       count: enquiriesCount,
-      icon: <Send size={17} color="#641E3D" />,
+      icon: <Send size={17} color={legacyColorValues["palette-legacy-6f46d9113a"]} />,
       onPress: onEnquiriesPress,
       accessibilityLabel: `View ${enquiriesCount} sent enquiries`,
     },
@@ -50,7 +51,7 @@ export function ActivitySummaryGrid({
       id: 'saved',
       label: 'Saved Vendors',
       count: savedVendorsCount,
-      icon: <Heart size={17} color="#641E3D" />,
+      icon: <Heart size={17} color={legacyColorValues["palette-legacy-6f46d9113a"]} />,
       onPress: onSavedVendorsPress,
       accessibilityLabel: `View ${savedVendorsCount} saved vendors`,
     },
@@ -58,7 +59,7 @@ export function ActivitySummaryGrid({
       id: 'quotes',
       label: 'Quotes Ready',
       count: quotesReceivedCount,
-      icon: <FileCheck size={17} color="#2F7D62" />,
+      icon: <FileCheck size={17} color={legacyColorValues["palette-legacy-250529f8a9"]} />,
       onPress: onQuotesPress,
       accessibilityLabel: `View ${quotesReceivedCount} ready quotations`,
     },
@@ -77,7 +78,7 @@ export function ActivitySummaryGrid({
         >
           <View style={styles.topRow}>
             <View style={styles.iconWrap}>{item.icon}</View>
-            <ChevronRight size={13} color="#A08F7E" />
+            <ChevronRight size={13} color={legacyColorValues["palette-legacy-3226779c38"]} />
           </View>
           <Text style={styles.countText}>{item.count}</Text>
           <Text style={styles.labelText}>{item.label}</Text>
@@ -96,14 +97,14 @@ const styles = StyleSheet.create({
   },
   card: {
     width: '48.5%',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 20,
     padding: 14,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     minHeight: 96,
     justifyContent: 'space-between',
-    shadowColor: '#641E3D',
+    shadowColor: legacyColorValues["palette-legacy-6f46d9113a"],
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.04,
     shadowRadius: 8,
@@ -118,18 +119,18 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     alignItems: 'center',
     justifyContent: 'center',
   },
   countText: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 20,
     fontWeight: '900',
     marginTop: 4,
   },
   labelText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '700',
   },

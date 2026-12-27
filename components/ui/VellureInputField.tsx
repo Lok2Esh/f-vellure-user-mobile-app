@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton,
   VellureTextInput } from "@/components/ui/VellureControls";
@@ -83,8 +84,8 @@ export function VellureInputField({
               multiline && styles.nativeInputMultiline,
               inputStyle,
             ]}
-            placeholderTextColor="#A08F7E"
-            selectionColor="#D2AD6B"
+            placeholderTextColor={legacyColorValues["palette-legacy-3226779c38"]}
+            selectionColor={legacyColorValues["palette-legacy-84966afa5b"]}
             multiline={multiline}
             numberOfLines={numberOfLines}
             {...props}
@@ -144,15 +145,15 @@ export function VellureSearchInput({
       ]}
     >
       <View style={[styles.searchIcon, isFocused && styles.searchIconFocused]}>
-        <Search size={16} color={isFocused ? '#FFFFFF' : '#641E3D'} strokeWidth={2.4} />
+        <Search size={16} color={isFocused ? legacyColorValues["palette-legacy-f2074b6cef"] : legacyColorValues["palette-legacy-6f46d9113a"]} strokeWidth={2.4} />
       </View>
       <VellureTextInput
         style={styles.searchInput}
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
-        placeholderTextColor="#A08F7E"
-        selectionColor="#D2AD6B"
+        placeholderTextColor={legacyColorValues["palette-legacy-3226779c38"]}
+        selectionColor={legacyColorValues["palette-legacy-84966afa5b"]}
         accessibilityLabel={props.accessibilityLabel || placeholder}
         returnKeyType={props.returnKeyType || 'search'}
         onFocus={(event) => {
@@ -173,7 +174,7 @@ export function VellureSearchInput({
           accessibilityLabel="Clear search"
           hitSlop={{ top: 8, right: 8, bottom: 8, left: 8 }}
         >
-          <X size={15} color="#641E3D" strokeWidth={2.5} />
+          <X size={15} color={legacyColorValues["palette-legacy-6f46d9113a"]} strokeWidth={2.5} />
         </VellureButton>
       ) : null}
     </View>
@@ -198,7 +199,7 @@ const styles = StyleSheet.create({
     marginRight: 5,
   },
   labelText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 10,
     fontWeight: '800',
     textTransform: 'uppercase',
@@ -207,21 +208,21 @@ const styles = StyleSheet.create({
   inputBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 14,
     paddingHorizontal: 12,
     minHeight: 44,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   inputBoxFilled: {
-    backgroundColor: '#FAF5EC',
-    borderColor: '#EFE3CF',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   inputBoxCard: {
-    backgroundColor: '#FFFFFF',
-    borderColor: '#EFE3CF',
-    shadowColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
+    shadowColor: legacyColorValues["palette-legacy-6f46d9113a"],
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.04,
     shadowRadius: 6,
@@ -229,7 +230,7 @@ const styles = StyleSheet.create({
   },
   inputBoxMinimal: {
     backgroundColor: 'transparent',
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     borderRadius: 10,
   },
   inputBoxMultiline: {
@@ -238,8 +239,8 @@ const styles = StyleSheet.create({
     minHeight: 64,
   },
   inputBoxError: {
-    borderColor: '#F87171',
-    backgroundColor: '#FFF5F5',
+    borderColor: legacyColorValues["palette-legacy-1a75dc9e39"],
+    backgroundColor: legacyColorValues["palette-legacy-58116effcb"],
   },
   leftIconWrapper: {
     marginRight: 8,
@@ -249,7 +250,7 @@ const styles = StyleSheet.create({
   },
   nativeInput: {
     flex: 1,
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 13,
     fontWeight: '600',
     padding: 0,
@@ -263,22 +264,22 @@ const styles = StyleSheet.create({
   },
   readOnlyText: {
     flex: 1,
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 13,
     fontWeight: '600',
   },
   placeholderText: {
-    color: '#A08F7E',
+    color: legacyColorValues["palette-legacy-3226779c38"],
   },
   errorText: {
-    color: '#DC2626',
+    color: legacyColorValues["palette-legacy-3871da3420"],
     fontSize: 10,
     fontWeight: '700',
     marginTop: 3,
     marginLeft: 4,
   },
   helperText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 10,
     marginTop: 2,
     marginLeft: 4,
@@ -288,13 +289,13 @@ const styles = StyleSheet.create({
     minWidth: 0,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 16,
     paddingHorizontal: 7,
     minHeight: 50,
     borderWidth: 1,
-    borderColor: '#E8DCC8',
-    shadowColor: '#641E3D',
+    borderColor: legacyColorValues["palette-legacy-39ad944c8e"],
+    shadowColor: legacyColorValues["palette-legacy-6f46d9113a"],
     shadowOffset: { width: 0, height: 5 },
     shadowOpacity: 0.07,
     shadowRadius: 12,
@@ -309,7 +310,7 @@ const styles = StyleSheet.create({
     borderRadius: 18,
   },
   searchContainerFocused: {
-    borderColor: '#D2AD6B',
+    borderColor: legacyColorValues["palette-legacy-84966afa5b"],
     borderWidth: 1.5,
     shadowOpacity: 0.13,
   },
@@ -319,16 +320,16 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
   },
   searchIconFocused: {
-    backgroundColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
   },
   searchInput: {
     flex: 1,
     minWidth: 0,
     height: '100%',
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 13,
     fontWeight: '600',
     padding: 0,
@@ -345,6 +346,6 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
   },
 });

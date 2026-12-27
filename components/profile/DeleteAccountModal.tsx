@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React,
@@ -49,10 +50,10 @@ export function DeleteAccountModal({
         <View style={styles.card}>
           <View style={styles.header}>
             <View style={styles.iconWrap}>
-              <AlertTriangle size={20} color="#B63A4A" />
+              <AlertTriangle size={20} color={legacyColorValues["palette-legacy-79116b8f08"]} />
             </View>
             <VellureButton onPress={onClose} style={styles.closeBtn}>
-              <X size={18} color="#2D2025" />
+              <X size={18} color={legacyColorValues["palette-legacy-9d46466d1d"]} />
             </VellureButton>
           </View>
 
@@ -85,10 +86,10 @@ export function DeleteAccountModal({
               activeOpacity={0.88}
             >
               {isDeleting ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
+                <ActivityIndicator size="small" color={legacyColorValues["palette-legacy-f2074b6cef"]} />
               ) : (
                 <>
-                  <Trash2 size={14} color="#FFFFFF" />
+                  <Trash2 size={14} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
                   <Text style={styles.deleteBtnText}>Delete Permanently</Text>
                 </>
               )}
@@ -103,7 +104,7 @@ export function DeleteAccountModal({
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(20, 10, 15, 0.7)',
+    backgroundColor: legacyColorValues["palette-legacy-f5e5439a6a"],
     justifyContent: 'center',
     alignItems: 'center',
     padding: 24,
@@ -111,11 +112,11 @@ const styles = StyleSheet.create({
   card: {
     width: '100%',
     maxWidth: 400,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 24,
     padding: 20,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   header: {
     flexDirection: 'row',
@@ -127,7 +128,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#FEE2E2',
+    backgroundColor: legacyColorValues["palette-legacy-4b54505300"],
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -135,34 +136,34 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   title: {
-    color: '#B63A4A',
+    color: legacyColorValues["palette-legacy-79116b8f08"],
     fontSize: 18,
     fontWeight: '900',
     marginBottom: 6,
   },
   sub: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 12,
     lineHeight: 18,
     marginBottom: 16,
   },
   inputLabel: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 10,
     fontWeight: '800',
     textTransform: 'uppercase',
     marginBottom: 4,
   },
   input: {
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 12,
     paddingHorizontal: 12,
     height: 44,
     fontSize: 13,
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontWeight: '700',
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     marginBottom: 18,
     outlineStyle: 'none',
     outlineWidth: 0,
@@ -173,13 +174,13 @@ const styles = StyleSheet.create({
   },
   cancelBtn: {
     flex: 1,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     paddingVertical: 12,
     borderRadius: 14,
     alignItems: 'center',
   },
   cancelBtnText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 12,
     fontWeight: '700',
   },
@@ -188,7 +189,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#B63A4A',
+    backgroundColor: legacyColorValues["palette-legacy-79116b8f08"],
     paddingVertical: 12,
     borderRadius: 14,
     gap: 6,
@@ -197,7 +198,7 @@ const styles = StyleSheet.create({
     opacity: 0.4,
   },
   deleteBtnText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 12,
     fontWeight: '800',
   },

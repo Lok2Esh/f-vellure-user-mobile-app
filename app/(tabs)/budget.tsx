@@ -1,9 +1,9 @@
-import {
-  VellureButton } from "@/components/ui/VellureControls";
+import { legacyColorValues } from '../../design-system/colors.generated';
+import { VellureButton } from '@/components/ui/VellureControls';
 import React,
   { useState,
   useEffect,
-  useCallback, useRef } from 'react';
+  useRef } from 'react';
 import {
   View,
   Text,
@@ -13,16 +13,8 @@ import {
   Alert,
 } from 'react-native';
 import {
-  Sparkles,
-  Sliders,
-  Send,
   FolderKanban,
-  Store,
-  ChevronRight,
   BookmarkCheck,
-  RotateCcw,
-  CheckCircle2,
-  Package,
 } from 'lucide-react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 
@@ -31,32 +23,35 @@ import {
   fetchBudgetDashboardData,
   generateBudgetMatch,
   PlannerRequestError,
-  fetchCitiesData,
-  fetchUserPreferences,
+  type PlannerBrief,
+
+
   createNewPlan,
-  EventPlan,
+
 } from '../../services/api';
 import {
   parseNaturalLanguagePrompt,
   ParsedEventPlan,
 } from '../../services/aiParser';
-import { plannerServiceKeys } from '../../constants/plannerServices';
-import { colors } from '../../constants/theme';
+import { PLANNER_SERVICES, plannerServiceKeys } from '../../constants/plannerServices';
+import { colors, typography } from '../../constants/theme';
+import { FloralCanvas } from '../../components/ui/FloralCanvas';
 
 // Reusable Components
 import { ConversationalAiInput, AiSubmitPayload } from '../../components/ui/ConversationalAiInput';
 import { AiInterpretationCard } from '../../components/budget/AiInterpretationCard';
+import { VenueChoices } from '../../components/budget/VenueChoices';
 import { BudgetAllocationMatrix, BudgetCategoryItem } from '../../components/budget/BudgetAllocationMatrix';
-import { AiVendorRecommendations } from '../../components/budget/AiVendorRecommendations';
+
 import { AiPlannerPackagesSection } from '../../components/budget/AiPlannerPackagesSection';
 import { QuickValidationSheet, QuickValidationValues } from '../../components/budget/QuickValidationSheet';
-import { CityPickerModal, CityEntry } from '../../components/ui/CityPickerModal';
-import { CalendarModal } from '../../components/ui/CalendarModal';
-import { EventInquiryModal } from '../../components/inquiry/EventInquiryModal';
-import { getSelectedLocation, setSelectedLocation, subscribeSelectedLocation } from '../../services/locationStore';
 
-const DEFAULT_PROMPT =
-  'Outdoor engagement in Patiala for 150 guests with catering, decor, photography, and live music. Budget ₹4 lakh.';
+
+
+
+
+const DEFAULT_PROMPT = '';
+const OCCASION_LABELS: Record<string, string> = { wedding:'Wedding', birthday:'Birthday', havan:'Havan', 'ramayan-path':'Ramayan Path', anniversary:'Anniversary', 'baby-shower':'Baby Shower', corporate:'Corporate Event' };
 
 export default function BudgetScreen() {
   const params = useLocalSearchParams<{
@@ -79,66 +74,93 @@ export default function BudgetScreen() {
 
   // Results State
   const [categories, setCategories] = useState<BudgetCategoryItem[]>([]);
-  const [matchedVendors, setMatchedVendors] = useState<Record<string, any[]>>({});
+
   const [isLoading, setIsLoading] = useState(true);
   const [isGenerating, setIsGenerating] = useState(false);
   const [aiGenerated, setAiGenerated] = useState(false);
   const [aiProvider, setAiProvider] = useState<'ollama' | 'local-planner'>('local-planner');
   const [aiModel, setAiModel] = useState('vellure-rules-v1');
   const [reasoning, setReasoning] = useState('');
-  const [plannerEvidence, setPlannerEvidence] = useState<any>(null);
+  const [plannerEvidence, setPlannerEvidence] = useState<Awaited<ReturnType<typeof generateBudgetMatch>> | null>(null);
   const [plannerError, setPlannerError] = useState('');
   const requestVersion = useRef(0);
-  const [citiesData, setCitiesData] = useState<CityEntry[]>([]);
+  const brief = useRef<PlannerBrief | undefined>(undefined);
+  const [question, setQuestion] = useState('');
+  const [questionField, setQuestionField] = useState('');
+  const [lastMessage, setLastMessage] = useState('');
+  const [composerVersion, setComposerVersion] = useState(0);
+
 
   // Modals state
   const [showValidationSheet, setShowValidationSheet] = useState(false);
-  const [showInquiryModal, setShowInquiryModal] = useState(false);
-  const [inquiryTarget, setInquiryTarget] = useState<any>(null);
-  const [savedPlanSuccess, setSavedPlanSuccess] = useState<EventPlan | null>(null);
+
+
+
 
   // Run AI Optimization
-  const runAiOptimization = async (plan: ParsedEventPlan) => {
+  const runAiOptimization = async (plan: ParsedEventPlan, useMessage: boolean, venueStatus?: PlannerBrief['venue'], venueAnswer?: NonNullable<PlannerBrief['venue']>) => {
     const version = ++requestVersion.current;
     setIsGenerating(true);
     setPlannerError('');
+    setQuestion('');
+    setQuestionField('');
     setCategories([]);
-    setMatchedVendors({});
+
     setPlannerEvidence(null);
     setReasoning('');
-    if (!plan.confirmedDetails && plan.missingInfo.some(info => /guest count|budget limit/.test(info))) {
-      setPlannerError('Confirm your budget and guest count to generate a useful plan.');
-      setShowValidationSheet(true);
-      setIsGenerating(false);
-      return;
-    }
     try {
       const result = await generateBudgetMatch({
         totalBudget: plan.totalBudget, guestCount: plan.guestCount, city: plan.city,
         vibe: plan.theme, eventType: plan.eventType, description: plan.rawPrompt, date: plan.eventDate || '',
         services: plan.selectedServiceKeys, confirmedDetails: plan.confirmedDetails,
+        previousBrief: brief.current, useMessage, venueStatus, venueAnswer,
       });
       if (version !== requestVersion.current) return;
       if (!Array.isArray(result.categories) || !result.categories.length) throw new Error('The planner returned no allocations. Please clarify the services you need.');
+      brief.current = result.brief;
       setCategories(result.categories);
-      setMatchedVendors(result.matchedVendors || {});
+
       setAiGenerated(Boolean(result.aiGenerated));
       setAiProvider(result.provider || 'local-planner');
       setAiModel(result.model || 'vellure-constraints-v2');
       setReasoning(result.reasoning || '');
-      setPlannerEvidence({ ...result, assumptions: [...new Set([...(plan.assumptions || []), ...(result.assumptions || [])])] });
-      setParsedPlan({ ...plan,
-        requiredServices: result.categories.filter((c: any) => c.service !== 'buffer').map((c: any) => c.name),
-        selectedServiceKeys: result.interpretation?.services,
-        assumptions: [...new Set([...(plan.assumptions || []), ...(result.assumptions || [])])] as string[], missingInfo: result.clarificationQuestions || [],
+      setPlannerEvidence(result);
+      setParsedPlan({
+        ...plan,
+        eventType: OCCASION_LABELS[result.brief?.categoryId ?? ''] || plan.eventType,
+        city: result.brief?.city || plan.city,
+        guestCount: result.brief?.guests ?? plan.guestCount,
+        totalBudget: result.brief?.budgetPaise != null ? result.brief.budgetPaise / 100 : plan.totalBudget,
+        eventDate: result.brief?.date ?? plan.eventDate,
+        requiredServices: result.categories.filter((c: BudgetCategoryItem) => c.service !== 'buffer').map((c: BudgetCategoryItem) => c.name),
+        selectedServiceKeys: result.brief?.services,
+        assumptions: result.assumptions || [],
+        missingInfo: [],
       });
     } catch (err) {
       if (version !== requestVersion.current) return;
-      const message = err instanceof PlannerRequestError && err.questions.length
-        ? err.questions.join('\n')
-        : err instanceof Error ? err.message : 'Planner unavailable. Please try again.';
-      setPlannerError(message);
-      Alert.alert('Plan needs attention', message);
+      if (err instanceof PlannerRequestError && err.questions.length) {
+        brief.current = err.brief ?? brief.current;
+        if (err.brief) {
+          const next = err.brief;
+          setParsedPlan(current => ({
+            ...current,
+            eventType: OCCASION_LABELS[next.categoryId ?? ''] || current.eventType,
+            city: next.city || current.city,
+            guestCount: next.guests ?? 0,
+            totalBudget: (next.budgetPaise ?? 0) / 100,
+            eventDate: next.date || '',
+            requiredServices: next.services?.map(key => PLANNER_SERVICES.find(service=>service.key===key)?.name ?? key) || [],
+          }));
+        }
+        const nextField = err.missing[0] ?? '';
+        setQuestionField(nextField);
+        setQuestion(nextField === 'venue' && questionField === 'venue'
+          ? 'I couldn\'t tell whether you need a venue. Pick the option that fits below.'
+          : err.questions[0]);
+      } else {
+        setPlannerError(err instanceof Error ? err.message : 'The planner is unavailable. Try again.');
+      }
     } finally {
       if (version === requestVersion.current) setIsGenerating(false);
     }
@@ -163,6 +185,17 @@ export default function BudgetScreen() {
           promptToUse = parts.join(' ');
         }
 
+        requestVersion.current++;
+        brief.current = undefined;
+        setLastMessage('');
+        setQuestion('');
+    setQuestionField('');
+        setPlannerError('');
+        setCategories([]);
+    
+        setPlannerEvidence(null);
+        setIsGenerating(false);
+        setComposerVersion(v => v + 1);
         setCurrentPrompt(promptToUse);
         const parsed = parseNaturalLanguagePrompt(promptToUse, defaultCity);
 
@@ -175,15 +208,8 @@ export default function BudgetScreen() {
 
         setParsedPlan(parsed);
         setIsLoading(false);
-        void runAiOptimization(parsed);
 
-        // Optional backend data must never block the free local planner UI.
-        void Promise.all([
-          fetchCitiesData().catch(() => ({ cities: [] })),
-          fetchUserPreferences().catch(() => null),
-        ]).then(([citiesResp]) => {
-          setCitiesData(citiesResp?.cities || []);
-        });
+
       } catch (e) {
         console.error('Error loading AI planner:', e);
         setIsLoading(false);
@@ -193,9 +219,26 @@ export default function BudgetScreen() {
     loadInitial();
   }, [params.prompt, params.eventType, params.budget, params.guestCount, params.city]);
 
+  const startOver = () => {
+    requestVersion.current++;
+    brief.current = undefined;
+    setQuestion('');
+    setQuestionField('');
+    setPlannerError('');
+    setCurrentPrompt('');
+    setLastMessage('');
+    setCategories([]);
+    setPlannerEvidence(null);
+    setReasoning('');
+    setParsedPlan(parseNaturalLanguagePrompt('', 'Patiala'));
+    setComposerVersion(v => v + 1);
+  };
+
   // Handle Conversational Submit
   const handlePromptSubmit = (payload: AiSubmitPayload) => {
-    setCurrentPrompt(payload.prompt);
+    setLastMessage(payload.prompt);
+    setCurrentPrompt('');
+    setComposerVersion(v => v + 1);
     const parsed = parseNaturalLanguagePrompt(payload.prompt, payload.city || parsedPlan.city);
 
     if (payload.eventType) parsed.eventType = payload.eventType;
@@ -209,7 +252,14 @@ export default function BudgetScreen() {
     }
 
     setParsedPlan(parsed);
-    runAiOptimization(parsed);
+    void runAiOptimization(parsed, true);
+  };
+
+  const handleVenueChoice = (value: NonNullable<PlannerBrief['venue']>, label: string) => {
+    setLastMessage(label);
+    setCurrentPrompt('');
+    setComposerVersion(v => v + 1);
+    void runAiOptimization({ ...parsedPlan, confirmedDetails: false }, true, undefined, value);
   };
 
   // Handle Quick Validation Updates
@@ -230,11 +280,13 @@ export default function BudgetScreen() {
       missingInfo: [],
     };
     setParsedPlan(newPlan);
-    runAiOptimization(newPlan);
+    brief.current = undefined;
+    setLastMessage('');
+    void runAiOptimization(newPlan, false, updated.venueStatus);
   };
 
   // Save as Active Blueprint into My Plans
-  const handleSaveAsBlueprint = async () => {
+  const handleSavePlan = async () => {
     if (isGenerating || !categories.length || plannerError) { Alert.alert('Plan not ready', 'Generate a valid plan before saving.'); return; }
     try {
       const created = await createNewPlan({
@@ -249,13 +301,13 @@ export default function BudgetScreen() {
         requiredServices: parsedPlan.requiredServices,
       });
 
-      setSavedPlanSuccess(created);
+
       Alert.alert(
-        'Blueprint Saved to My Plans',
+        'Plan saved',
         `"${created.name}" has been created as your active event blueprint. You can track services, shortlisted vendors, and quotations directly from your planning workspace.`,
         [
           {
-            text: 'Keep Editing AI Budget',
+            text: 'Keep planning',
             style: 'cancel',
           },
           {
@@ -266,83 +318,63 @@ export default function BudgetScreen() {
       );
     } catch (e) {
       console.error('Failed to save plan:', e);
-      Alert.alert('Error', 'Unable to save blueprint. Please try again.');
+      Alert.alert('Error', 'Unable to save your plan. Please try again.');
     }
-  };
-
-  const handleInquireVendor = (vendor: any) => {
-    setInquiryTarget({
-      id: vendor.id,
-      name: vendor.name,
-      category: vendor.category,
-      isPackage: false,
-    });
-    setShowInquiryModal(true);
-  };
-
-  const handleInquireBundle = (bundle: any) => {
-    setInquiryTarget({
-      id: bundle.id,
-      name: bundle.title,
-      category: bundle.eventType,
-      isPackage: true,
-    });
-    setShowInquiryModal(true);
   };
 
   if (isLoading) {
     return (
       <View style={styles.centerScreen}>
-        <ActivityIndicator size="large" color="#641E3D" />
-        <Text style={styles.loadingText}>Analyzing Natural Language Request & Local Rates...</Text>
+        <ActivityIndicator size="large" color={legacyColorValues["palette-legacy-6f46d9113a"]} />
+        <Text style={styles.loadingText}>Loading planner…</Text>
       </View>
     );
   }
 
   return (
-    <View style={styles.screen}>
+    <FloralCanvas style={styles.screen}>
       <ScrollView
+        keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
       >
         {/* ──── 1. HEADER & PRODUCT HERO ──── */}
         <View style={styles.header}>
-          <View style={styles.headerBadge}>
-            <Sparkles size={12} color="#D2AD6B" />
-            <Text style={styles.headerBadgeText}>AI Indian Event Planner</Text>
-          </View>
-          <Text style={styles.headerTitle}>Plan with AI</Text>
-          <Text style={styles.headerSubtitle}>
-            Transform your vision into service budgets, source-backed local listings, and clear next steps.
-          </Text>
+          <Text style={styles.brand}>Vellure</Text>
+          <Text accessibilityRole="header" style={styles.headerTitle}>Plan with AI</Text>
+          <Text style={styles.headerSubtitle}>Start with your occasion. The planner will ask for any details it still needs.</Text>
+          {lastMessage || categories.length ? <VellureButton variant="text" onPress={startOver} disabled={isGenerating} style={{alignSelf:'flex-start'}}><Text style={styles.conversationLabel}>Start a new plan</Text></VellureButton> : null}
         </View>
 
         {/* ──── 2. CONVERSATIONAL AI PROMPT BOX ──── */}
+        {lastMessage ? <View style={styles.conversation}>
+          <Text style={styles.conversationLabel}>You</Text>
+          <Text style={styles.conversationCopy}>{lastMessage}</Text>
+        </View> : null}
+        {question ? <View style={styles.conversation} accessibilityLiveRegion="polite">
+          <Text style={styles.conversationLabel}>Vellure planner</Text>
+          <Text style={styles.conversationCopy}>{question}</Text>
+          {questionField === 'venue' ? <VenueChoices disabled={isGenerating} onSelect={handleVenueChoice} /> : null}
+        </View> : null}
         <View style={styles.promptWrap}>
           <ConversationalAiInput
-            initialText={currentPrompt}
+            key={composerVersion} initialText={currentPrompt} isReply={Boolean(question)}
             currentCity={parsedPlan.city}
+            onCustomize={() => setShowValidationSheet(true)}
+            busy={isGenerating}
             onSubmit={handlePromptSubmit}
           />
         </View>
 
         {/* ──── 3. AI STRUCTURED INTERPRETATION CARD ──── */}
-        <AiInterpretationCard
+        {(categories.length > 0 && !question && !plannerError) && <AiInterpretationCard
           plan={parsedPlan}
           onEditPress={() => setShowValidationSheet(true)}
-          onServiceToggle={(srv) => {
-            const updated = parsedPlan.requiredServices.includes(srv)
-              ? parsedPlan.requiredServices.filter((s) => s !== srv)
-              : [...parsedPlan.requiredServices, srv];
-            const nextPlan = { ...parsedPlan, requiredServices: updated, selectedServiceKeys: plannerServiceKeys(updated) };
-            setParsedPlan(nextPlan);
-            void runAiOptimization(nextPlan);
-          }}
-        />
+        />}
 
         {/* ──── 4. SMART BUDGET ALLOCATION MATRIX ──── */}
-        {isGenerating ? <View style={{ marginHorizontal: 20, marginBottom: 16, gap: 8 }}><ActivityIndicator color="#641E3D" /><Text style={{ color: '#641E3D' }}>Planning your services and checking local estimates…</Text></View> : null}
-        {plannerError ? <Text style={{ marginHorizontal: 20, marginBottom: 16, color: '#9E3A5A' }}>{plannerError}</Text> : null}
+        {isGenerating ? <View style={{ marginHorizontal: 20, marginBottom: 16, gap: 8 }}><ActivityIndicator color={legacyColorValues["palette-legacy-6f46d9113a"]} /><Text style={{ color: legacyColorValues["palette-legacy-6f46d9113a"] }}>Planning your services and checking local estimates…</Text></View> : null}
+        {plannerError ? <Text style={{ marginHorizontal: 20, marginBottom: 16, color: legacyColorValues["palette-legacy-f4d6ea0955"] }}>{plannerError}</Text> : null}
         {categories.length > 0 ? <BudgetAllocationMatrix
           totalBudget={parsedPlan.totalBudget}
           guestCount={parsedPlan.guestCount}
@@ -352,86 +384,30 @@ export default function BudgetScreen() {
           provider={aiProvider}
           model={aiModel}
         /> : null}
-        {categories.length > 0 || plannerEvidence ? (
-          <AiPlannerPackagesSection
-            plan={parsedPlan}
-            categories={categories}
-            matchedVendors={matchedVendors}
-            evidence={plannerEvidence}
-          />
-        ) : null}
+        {plannerEvidence ? <AiPlannerPackagesSection evidence={plannerEvidence} /> : null}
 
         {/* ──── 5. AI MATCHED LOCAL VENDORS ──── */}
-        <AiVendorRecommendations
-          matchedVendors={matchedVendors}
-          hostCity={parsedPlan.city}
-          onInquireVendor={handleInquireVendor}
-        />
 
-        {/* ──── 6. CURATED STARTER PACKAGES ──── */}
-
-        {/* ──── 7. ACTION HUB: SAVE & EXPLORE ──── */}
-        <View style={styles.actionHub}>
+        {categories.length > 0 ? <View style={styles.actionHub}>
           <View style={styles.hubHeader}>
-            <BookmarkCheck size={14} color="#641E3D" />
-            <Text style={styles.hubTitle}>Save or Execute This Blueprint</Text>
+            <BookmarkCheck size={14} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
+            <Text style={styles.hubTitle}>Your next steps</Text>
           </View>
 
           <VellureButton
-            style={styles.saveBlueprintBtn}
-            onPress={handleSaveAsBlueprint}
+            variant="solid" style={styles.savePlanButton}
+            onPress={handleSavePlan}
             disabled={isGenerating || !categories.length || Boolean(plannerError)}
             activeOpacity={0.88}
             accessibilityRole="button"
-            accessibilityLabel="Save as active celebration blueprint"
+            accessibilityLabel="Save to My Event"
           >
-            <FolderKanban size={16} color="#FFFFFF" />
-            <Text style={styles.saveBlueprintBtnText}>Save as Active Event Blueprint</Text>
+            <FolderKanban size={16} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
+            <Text style={styles.savePlanLabel}>Save to My Event</Text>
           </VellureButton>
 
-          <VellureButton style={styles.packageBuilderBtn} onPress={() => router.push('/package-builder')}>
-            <Package size={15} color={colors.primary} />
-            <Text style={styles.packageBuilderText}>Create a Visual Custom Package</Text>
-            <ChevronRight size={15} color={colors.primary} />
-          </VellureButton>
+        </View> : null}
 
-          <View style={styles.secondaryActionsRow}>
-            <VellureButton
-              style={styles.secBtn}
-              onPress={() => {
-                setInquiryTarget({
-                  id: 'ai_blueprint_all',
-                  name: `${parsedPlan.theme} ${parsedPlan.eventType}`,
-                  category: 'Curated Multi-Vendor Inquiry',
-                  isPackage: true,
-                });
-                setShowInquiryModal(true);
-              }}
-              activeOpacity={0.8}
-              accessibilityRole="button"
-              accessibilityLabel="Request consultations for this plan"
-            >
-              <Send size={13} color="#641E3D" />
-              <Text style={styles.secBtnText}>Consult Specialist Team</Text>
-            </VellureButton>
-
-            <VellureButton
-              style={styles.secBtn}
-              onPress={() =>
-                router.push({
-                  pathname: '/(tabs)/vendors',
-                  params: { city: parsedPlan.city },
-                })
-              }
-              activeOpacity={0.8}
-              accessibilityRole="button"
-              accessibilityLabel="Explore all vendors in city"
-            >
-              <Store size={13} color="#641E3D" />
-              <Text style={styles.secBtnText}>Explore Directory</Text>
-            </VellureButton>
-          </View>
-        </View>
       </ScrollView>
 
       {/* Quick Validation / Parameter Fine-Tuning Sheet */}
@@ -439,109 +415,65 @@ export default function BudgetScreen() {
         visible={showValidationSheet}
         initialValues={{
           eventType: parsedPlan.eventType,
-          city: parsedPlan.city,
-          guestCount: parsedPlan.guestCount,
-          totalBudget: parsedPlan.totalBudget,
-          theme: parsedPlan.theme,
+          city: brief.current?.city ?? params.city ?? (parsedPlan.confirmedDetails ? parsedPlan.city : ''),
+          guestCount: brief.current?.guests ?? (parsedPlan.confirmedDetails ? parsedPlan.guestCount : 0),
+          totalBudget: brief.current?.budgetPaise != null ? brief.current.budgetPaise / 100 : parsedPlan.confirmedDetails ? parsedPlan.totalBudget : 0,
+          venueStatus: brief.current?.venue,
+          theme: currentPrompt.trim() || parsedPlan.confirmedDetails ? parsedPlan.theme : "",
           date: parsedPlan.eventDate || '',
-          requiredServices: parsedPlan.requiredServices,
+          requiredServices: brief.current || parsedPlan.confirmedDetails ? parsedPlan.requiredServices : [],
         }}
-        cities={citiesData}
+
         onClose={() => setShowValidationSheet(false)}
         onApply={handleApplyValidation}
       />
 
-      {/* Multi-Vendor / Single Vendor Consultation Modal */}
-      {showInquiryModal && (
-        <EventInquiryModal
-          visible={showInquiryModal}
-          onClose={() => setShowInquiryModal(false)}
-          targetId={inquiryTarget?.id || 'ai_curated'}
-          targetName={inquiryTarget?.name || `${parsedPlan.theme} ${parsedPlan.eventType}`}
-          targetCategory={inquiryTarget?.category || parsedPlan.eventType}
-          isPackage={inquiryTarget?.isPackage ?? true}
-          initialCity={parsedPlan.city}
-          initialBudget={parsedPlan.totalBudget}
-          initialGuestCount={parsedPlan.guestCount}
-          initialEventType={parsedPlan.eventType}
-        />
-      )}
-    </View>
+    </FloralCanvas>
   );
 }
 
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: '#FDFBF7',
+    backgroundColor: colors.cream,
   },
   centerScreen: {
     flex: 1,
-    backgroundColor: '#FDFBF7',
+    backgroundColor: colors.cream,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 20,
   },
   loadingText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 13,
     fontWeight: '700',
     marginTop: 14,
     textAlign: 'center',
   },
   scrollContent: {
-    paddingBottom: 140, // Ensures all buttons are visible above floating tab bar
+    width: '100%', maxWidth: 760, alignSelf: 'center', paddingBottom: 52
   },
-  header: {
-    paddingTop: 52,
-    paddingHorizontal: 20,
-    backgroundColor: '#FDFBF7',
-    marginBottom: 8,
-  },
-  headerBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#FAF5EC',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 8,
-    gap: 4,
-    borderWidth: 1,
-    borderColor: '#EFE3CF',
-    alignSelf: 'flex-start',
-    marginBottom: 6,
-  },
-  headerBadgeText: {
-    color: '#8A6A23',
-    fontSize: 9,
-    fontWeight: '900',
-    textTransform: 'uppercase',
-    letterSpacing: 0.4,
-  },
-  headerTitle: {
-    color: '#641E3D',
-    fontSize: 24,
-    fontWeight: '900',
-    marginBottom: 4,
-  },
-  headerSubtitle: {
-    color: '#786B70',
-    fontSize: 12,
-    lineHeight: 18,
-  },
+  header: { paddingTop: 22, paddingHorizontal: 20, marginBottom: 4, gap: 4 },
+  brand: { color: colors.primary, fontFamily: typography.serif, fontSize: 25, marginBottom: 15 },
+  headerTitle: { color: colors.primary, fontSize: 32, lineHeight: 39, fontFamily: typography.serif },
+  headerSubtitle: { color: colors.textSecondary, fontSize: 15, lineHeight: 22, fontFamily: typography.sans },
+  conversation: { marginHorizontal: 20, marginTop: 12, padding: 13, gap: 5, borderRadius: 12, borderColor: colors.borderLight, borderWidth: 1, backgroundColor: colors.surfaceCard },
+  conversationLabel: { fontFamily: typography.medium, fontSize: 13, color: colors.primary },
+  conversationCopy: { fontFamily: typography.sans, fontSize: 16, lineHeight: 22, color: colors.textPrimary },
   promptWrap: {
     paddingHorizontal: 20,
     marginTop: 12,
     marginBottom: 16,
   },
   actionHub: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 24,
     padding: 18,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     marginHorizontal: 20,
-    shadowColor: '#641E3D',
+    shadowColor: legacyColorValues["palette-legacy-6f46d9113a"],
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.05,
     shadowRadius: 10,
@@ -554,64 +486,25 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   hubTitle: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 12,
     fontWeight: '900',
     textTransform: 'uppercase',
     letterSpacing: 0.4,
   },
-  saveBlueprintBtn: {
+  savePlanButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
     paddingVertical: 14,
     borderRadius: 14,
     gap: 8,
     marginBottom: 10,
   },
-  saveBlueprintBtnText: {
-    color: '#FFFFFF',
+  savePlanLabel: {
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 13,
     fontWeight: '900',
-  },
-  packageBuilderBtn: {
-    minHeight: 46,
-    marginBottom: 10,
-    paddingHorizontal: 13,
-    borderRadius: 14,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    backgroundColor: '#F7EEEA',
-    borderWidth: 1,
-    borderColor: '#E7D2CE',
-  },
-  packageBuilderText: {
-    flex: 1,
-    color: colors.primary,
-    fontSize: 11,
-    fontWeight: '800',
-  },
-  secondaryActionsRow: {
-    flexDirection: 'row',
-    gap: 8,
-  },
-  secBtn: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#FAF5EC',
-    paddingVertical: 11,
-    borderRadius: 12,
-    gap: 6,
-    borderWidth: 1,
-    borderColor: '#EFE3CF',
-  },
-  secBtnText: {
-    color: '#641E3D',
-    fontSize: 11,
-    fontWeight: '800',
   },
 });

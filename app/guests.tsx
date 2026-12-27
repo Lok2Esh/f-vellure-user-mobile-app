@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../design-system/colors.generated';
 import React, { useMemo, useState } from 'react';
 import { Stack, router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
@@ -65,7 +66,7 @@ export default function GuestsScreen() {
       </LuxuryCard>
 
       <View style={styles.actions}>
-        <PrimaryPill label="Add Guest" icon={<Plus size={17} color="#FFFFFF" />} style={styles.actionButton} />
+        <PrimaryPill label="Add Guest" icon={<Plus size={17} color={legacyColorValues["palette-legacy-f2074b6cef"]} />} style={styles.actionButton} />
         <VellureButton style={styles.inviteButton}>
           <Send size={16} color={colors.primary} />
           <Text style={styles.inviteText}>Send Invites</Text>
@@ -87,7 +88,7 @@ function Stat({ icon: Icon, value, label, tone }: { icon: any; value: string; la
 }
 
 const statusStyles = StyleSheet.create({
-  Confirmed: { backgroundColor: '#E2F0E8' }, Awaiting: { backgroundColor: '#F8E8C8' }, Declined: { backgroundColor: '#F8DFE2' },
+  Confirmed: { backgroundColor: legacyColorValues["palette-legacy-b121622359"] }, Awaiting: { backgroundColor: legacyColorValues["palette-legacy-646df6fb09"] }, Declined: { backgroundColor: legacyColorValues["palette-legacy-40606cd57f"] },
 });
 const statusTextStyles = StyleSheet.create({
   Confirmed: { color: colors.success }, Awaiting: { color: colors.warning }, Declined: { color: colors.error },

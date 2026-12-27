@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React from 'react';
@@ -66,7 +67,7 @@ export function AccountSecurityModal({
               <Text style={styles.subtitle}>Privacy, credentials, and data controls</Text>
             </View>
             <VellureButton onPress={onClose} style={styles.closeBtn}>
-              <X size={18} color="#2D2025" />
+              <X size={18} color={legacyColorValues["palette-legacy-9d46466d1d"]} />
             </VellureButton>
           </View>
 
@@ -76,7 +77,7 @@ export function AccountSecurityModal({
 
             <View style={styles.itemCard}>
               <View style={styles.itemLeft}>
-                <Smartphone size={16} color="#641E3D" />
+                <Smartphone size={16} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                 <View>
                   <Text style={styles.itemTitle}>Linked Mobile</Text>
                   <Text style={styles.itemValue}>{maskedPhone}</Text>
@@ -89,7 +90,7 @@ export function AccountSecurityModal({
 
             <View style={styles.itemCard}>
               <View style={styles.itemLeft}>
-                <Mail size={16} color="#641E3D" />
+                <Mail size={16} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                 <View>
                   <Text style={styles.itemTitle}>Registered Email</Text>
                   <Text style={styles.itemValue}>{maskedEmail}</Text>
@@ -105,24 +106,24 @@ export function AccountSecurityModal({
 
             <VellureButton style={styles.actionRow} onPress={handleChangePassword} activeOpacity={0.7}>
               <View style={styles.actionLeft}>
-                <KeyRound size={16} color="#641E3D" />
+                <KeyRound size={16} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                 <View>
                   <Text style={styles.actionTitle}>Change Account Password</Text>
                   <Text style={styles.actionSub}>Request reset link to registered email</Text>
                 </View>
               </View>
-              <ChevronRight size={16} color="#A08F7E" />
+              <ChevronRight size={16} color={legacyColorValues["palette-legacy-3226779c38"]} />
             </VellureButton>
 
             <VellureButton style={styles.actionRow} onPress={handleDownloadData} activeOpacity={0.7}>
               <View style={styles.actionLeft}>
-                <Download size={16} color="#641E3D" />
+                <Download size={16} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                 <View>
                   <Text style={styles.actionTitle}>Download My Event Data</Text>
                   <Text style={styles.actionSub}>Export inquiries, budgets, and saved wishlists</Text>
                 </View>
               </View>
-              <ChevronRight size={16} color="#A08F7E" />
+              <ChevronRight size={16} color={legacyColorValues["palette-legacy-3226779c38"]} />
             </VellureButton>
 
             <VellureButton
@@ -131,13 +132,13 @@ export function AccountSecurityModal({
               activeOpacity={0.7}
             >
               <View style={styles.actionLeft}>
-                <Lock size={16} color="#641E3D" />
+                <Lock size={16} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                 <View>
                   <Text style={styles.actionTitle}>Data Privacy & Anonymity</Text>
                   <Text style={styles.actionSub}>Review data retention preferences</Text>
                 </View>
               </View>
-              <ChevronRight size={16} color="#A08F7E" />
+              <ChevronRight size={16} color={legacyColorValues["palette-legacy-3226779c38"]} />
             </VellureButton>
           </ScrollView>
         </View>
@@ -149,11 +150,11 @@ export function AccountSecurityModal({
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(20, 10, 15, 0.65)',
+    backgroundColor: legacyColorValues["palette-legacy-a8f7ed0781"],
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderTopLeftRadius: 26,
     borderTopRightRadius: 26,
     padding: 20,
@@ -166,15 +167,15 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     paddingBottom: 10,
     borderBottomWidth: 1,
-    borderBottomColor: '#F7EFE2',
+    borderBottomColor: legacyColorValues["palette-legacy-3fba4a49f8"],
   },
   title: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 17,
     fontWeight: '900',
   },
   subtitle: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '500',
     marginTop: 1,
@@ -186,7 +187,7 @@ const styles = StyleSheet.create({
     paddingBottom: 28,
   },
   sectionHeading: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 11,
     fontWeight: '800',
     textTransform: 'uppercase',
@@ -198,12 +199,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 14,
     padding: 12,
     marginBottom: 8,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   itemLeft: {
     flexDirection: 'row',
@@ -211,25 +212,25 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   itemTitle: {
-    color: '#8A7A70',
+    color: legacyColorValues["palette-legacy-1e0d638989"],
     fontSize: 10,
     fontWeight: '800',
     textTransform: 'uppercase',
   },
   itemValue: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 13,
     fontWeight: '800',
     marginTop: 1,
   },
   verifiedTag: {
-    backgroundColor: '#DCFCE7',
+    backgroundColor: legacyColorValues["palette-legacy-64033be9a6"],
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 8,
   },
   verifiedTagText: {
-    color: '#15803D',
+    color: legacyColorValues["palette-legacy-7d4ff8ff7b"],
     fontSize: 10,
     fontWeight: '800',
   },
@@ -239,7 +240,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#F7EFE2',
+    borderBottomColor: legacyColorValues["palette-legacy-3fba4a49f8"],
   },
   actionLeft: {
     flexDirection: 'row',
@@ -249,12 +250,12 @@ const styles = StyleSheet.create({
     paddingRight: 10,
   },
   actionTitle: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 13,
     fontWeight: '800',
   },
   actionSub: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     marginTop: 2,
   },

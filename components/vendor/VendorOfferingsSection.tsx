@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React from 'react';
@@ -49,14 +50,14 @@ export function VendorOfferingsSection({ mode, services = [], packages = [], onE
   if (items.length === 0) {
     return (
       <View style={styles.emptyCard}>
-        <View style={styles.iconCircle}><Icon size={27} color="#D2AD6B" /></View>
+        <View style={styles.iconCircle}><Icon size={27} color={legacyColorValues["palette-legacy-84966afa5b"]} /></View>
         <Text style={styles.emptyTitle}>No published {mode} yet</Text>
         <Text style={styles.emptyCopy}>
           Ask the partner for current inclusions, customization options, exclusions, and confirmed pricing.
         </Text>
         <VellureButton onPress={onEnquire} style={styles.enquireButton}>
           <Text style={styles.enquireText}>Request {mode === 'services' ? 'service details' : 'package options'}</Text>
-          <ChevronRight size={15} color="#FFFFFF" />
+          <ChevronRight size={15} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
         </VellureButton>
       </View>
     );
@@ -92,20 +93,20 @@ export function VendorOfferingsSection({ mode, services = [], packages = [], onE
 
 const styles = StyleSheet.create({
   list: { gap: 12 },
-  emptyCard: { alignItems: 'center', borderRadius: 20, borderWidth: 1, borderColor: '#E9DFD9', backgroundColor: '#FFFFFF', padding: 24 },
-  iconCircle: { width: 54, height: 54, borderRadius: 27, backgroundColor: '#FAF1E3', alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
-  emptyTitle: { color: '#2D2025', fontSize: 15, fontWeight: '900' },
-  emptyCopy: { color: '#786B70', fontSize: 11, lineHeight: 17, textAlign: 'center', marginTop: 6, marginBottom: 15 },
-  enquireButton: { height: 43, borderRadius: 14, backgroundColor: '#641E3D', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, paddingHorizontal: 16 },
-  enquireText: { color: '#FFFFFF', fontSize: 11, fontWeight: '900' },
-  card: { borderRadius: 18, borderWidth: 1, borderColor: '#E9DFD9', backgroundColor: '#FFFFFF', padding: 15 },
+  emptyCard: { alignItems: 'center', borderRadius: 20, borderWidth: 1, borderColor: legacyColorValues["palette-legacy-607faa6d05"], backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"], padding: 24 },
+  iconCircle: { width: 54, height: 54, borderRadius: 27, backgroundColor: legacyColorValues["palette-legacy-de3794af84"], alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
+  emptyTitle: { color: legacyColorValues["palette-legacy-9d46466d1d"], fontSize: 15, fontWeight: '900' },
+  emptyCopy: { color: legacyColorValues["palette-legacy-4d86977c9f"], fontSize: 11, lineHeight: 17, textAlign: 'center', marginTop: 6, marginBottom: 15 },
+  enquireButton: { height: 43, borderRadius: 14, backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"], flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, paddingHorizontal: 16 },
+  enquireText: { color: legacyColorValues["palette-legacy-f2074b6cef"], fontSize: 11, fontWeight: '900' },
+  card: { borderRadius: 18, borderWidth: 1, borderColor: legacyColorValues["palette-legacy-607faa6d05"], backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"], padding: 15 },
   titleRow: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 },
-  name: { flex: 1, color: '#2D2025', fontSize: 14, fontWeight: '900' },
-  customPill: { color: '#2F7D62', fontSize: 9, fontWeight: '900', backgroundColor: '#EAF7F1', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 10 },
-  description: { color: '#786B70', fontSize: 11, lineHeight: 17, marginTop: 7 },
-  meta: { color: '#786B70', fontSize: 10, lineHeight: 16, marginTop: 6 },
+  name: { flex: 1, color: legacyColorValues["palette-legacy-9d46466d1d"], fontSize: 14, fontWeight: '900' },
+  customPill: { color: legacyColorValues["palette-legacy-250529f8a9"], fontSize: 9, fontWeight: '900', backgroundColor: legacyColorValues["palette-legacy-5db58cb9a1"], paddingHorizontal: 8, paddingVertical: 4, borderRadius: 10 },
+  description: { color: legacyColorValues["palette-legacy-4d86977c9f"], fontSize: 11, lineHeight: 17, marginTop: 7 },
+  meta: { color: legacyColorValues["palette-legacy-4d86977c9f"], fontSize: 10, lineHeight: 16, marginTop: 6 },
   footer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 13 },
-  price: { color: '#641E3D', fontSize: 13, fontWeight: '900' },
-  smallButton: { height: 34, borderRadius: 11, backgroundColor: '#F3E9E3', paddingHorizontal: 13, alignItems: 'center', justifyContent: 'center' },
-  smallButtonText: { color: '#641E3D', fontSize: 10, fontWeight: '900' },
+  price: { color: legacyColorValues["palette-legacy-6f46d9113a"], fontSize: 13, fontWeight: '900' },
+  smallButton: { height: 34, borderRadius: 11, backgroundColor: legacyColorValues["palette-legacy-0a71816b6b"], paddingHorizontal: 13, alignItems: 'center', justifyContent: 'center' },
+  smallButtonText: { color: legacyColorValues["palette-legacy-6f46d9113a"], fontSize: 10, fontWeight: '900' },
 });

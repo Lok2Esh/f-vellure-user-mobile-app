@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../../design-system/colors.generated';
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { ShieldCheck, BookmarkCheck, ArrowRight } from 'lucide-react-native';
@@ -43,7 +44,7 @@ export function AiPackageActionsBar({
           accessibilityRole="button"
           accessibilityLabel="Save package to my plans"
         >
-          <BookmarkCheck size={16} color={isSaved ? '#3E7B52' : colors.primary} />
+          <BookmarkCheck size={16} color={isSaved ? legacyColorValues["palette-legacy-194feeff70"] : colors.primary} />
           <VellureText
             variant="bodySmall"
             weight="heavy"
@@ -63,7 +64,7 @@ export function AiPackageActionsBar({
           <VellureText variant="title" color="inverse" weight="heavy">
             Inquire Suite ({formattedTotal})
           </VellureText>
-          <ArrowRight size={16} color="#FFFFFF" />
+          <ArrowRight size={16} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
         </VellureButton>
       </View>
     </>
@@ -92,16 +93,16 @@ const styles = StyleSheet.create({
     paddingBottom: 24,
     backgroundColor: colors.surfaceCard,
     borderTopWidth: 1,
-    borderTopColor: '#EFE3CF',
+    borderTopColor: legacyColorValues["palette-legacy-17c4bbd304"],
     gap: 10,
   },
   saveBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     borderRadius: 14,
     paddingVertical: 12,
     paddingHorizontal: 16,

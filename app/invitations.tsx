@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../design-system/colors.generated';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Modal, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { Stack } from 'expo-router';
@@ -530,7 +531,7 @@ export default function InvitationsScreen() {
                 ]}
                 onPress={() => updateRequest({ layoutPreference: layout.id })}
               >
-                <Layers size={11} color={draft.layout === layout.id ? '#FFF' : colors.primary} />
+                <Layers size={11} color={draft.layout === layout.id ? legacyColorValues["palette-legacy-e08de71387"] : colors.primary} />
                 <Text
                   style={[
                     styles.choiceChipText,
@@ -758,7 +759,7 @@ export default function InvitationsScreen() {
             ].map((checkItem, idx) => (
               <View key={idx} style={styles.checkItemRow}>
                 <View style={styles.checkCircle}>
-                  <Check size={11} color="#FFF" />
+                  <Check size={11} color={legacyColorValues["palette-legacy-e08de71387"]} />
                 </View>
                 <Text style={styles.checkItemText}>{checkItem}</Text>
               </View>
@@ -771,7 +772,7 @@ export default function InvitationsScreen() {
       <View style={styles.actions}>
         <PrimaryPill
           label="Share Luxury Invitation"
-          icon={<Send size={16} color="#FFFFFF" />}
+          icon={<Send size={16} color={legacyColorValues["palette-legacy-f2074b6cef"]} />}
           style={styles.shareMain}
           onPress={() => void shareInvitation()}
         />
@@ -841,7 +842,7 @@ export default function InvitationsScreen() {
         <View style={styles.modalOverlay}>
           <View style={styles.successCard}>
             <View style={styles.successIcon}>
-              <Check size={28} color="#FFFFFF" />
+              <Check size={28} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
             </View>
             <Text style={styles.successTitle}>Invitation Ready to Travel</Text>
             <Text style={styles.successCopy}>
@@ -958,7 +959,7 @@ const styles = StyleSheet.create({
     borderRadius: 100,
     right: -60,
     top: -80,
-    backgroundColor: 'rgba(201, 153, 88, 0.14)',
+    backgroundColor: legacyColorValues["palette-legacy-101558d9bf"],
   },
   aiHeaderRow: {
     flexDirection: 'row',
@@ -971,9 +972,9 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: legacyColorValues["palette-legacy-c34f5a2a4d"],
     borderWidth: 1,
-    borderColor: 'rgba(244, 226, 199, 0.25)',
+    borderColor: legacyColorValues["palette-legacy-93a65d7476"],
   },
   aiHeading: {
     flex: 1,
@@ -993,7 +994,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 5,
     paddingVertical: 2,
     borderRadius: 6,
-    backgroundColor: 'rgba(201, 153, 88, 0.25)',
+    backgroundColor: legacyColorValues["palette-legacy-9ec50e83a7"],
   },
   agentCountText: {
     color: colors.goldLight,
@@ -1009,14 +1010,14 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   backendStatusOnline: {
-    backgroundColor: 'rgba(52, 168, 83, 0.2)',
+    backgroundColor: legacyColorValues["palette-legacy-2b827e07f3"],
     borderWidth: 1,
-    borderColor: 'rgba(52, 168, 83, 0.4)',
+    borderColor: legacyColorValues["palette-legacy-3d7457b798"],
   },
   backendStatusLocal: {
-    backgroundColor: 'rgba(201, 153, 88, 0.18)',
+    backgroundColor: legacyColorValues["palette-legacy-12791658ad"],
     borderWidth: 1,
-    borderColor: 'rgba(201, 153, 88, 0.35)',
+    borderColor: legacyColorValues["palette-legacy-2750bdf10b"],
   },
   backendStatusDot: {
     width: 5,
@@ -1024,13 +1025,13 @@ const styles = StyleSheet.create({
     borderRadius: 2.5,
   },
   backendStatusText: {
-    color: '#FFF8F3',
+    color: legacyColorValues["palette-legacy-b6213dfce4"],
     fontSize: 6.5,
     fontWeight: '800',
     letterSpacing: 0.5,
   },
   aiTitle: {
-    color: '#FFF8F3',
+    color: legacyColorValues["palette-legacy-b6213dfce4"],
     fontFamily: typography.serif,
     fontSize: 18,
     marginTop: 3,
@@ -1042,7 +1043,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#E2F0E8',
+    backgroundColor: legacyColorValues["palette-legacy-b121622359"],
   },
   scoreText: {
     color: colors.success,
@@ -1050,7 +1051,7 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   aiCopy: {
-    color: '#DCCBD1',
+    color: legacyColorValues["palette-legacy-5ea19c1c8a"],
     fontSize: 10,
     lineHeight: 14.5,
     marginTop: 10,
@@ -1068,10 +1069,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 4.5,
     borderRadius: 10,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: legacyColorValues["palette-legacy-c34f5a2a4d"],
   },
   agentText: {
-    color: '#E8D9DE',
+    color: legacyColorValues["palette-legacy-9e8783146e"],
     fontSize: 8,
     fontWeight: '500',
   },
@@ -1100,7 +1101,7 @@ const styles = StyleSheet.create({
   },
   regenerateBusy: {
     opacity: 0.85,
-    backgroundColor: '#E6D3B3',
+    backgroundColor: legacyColorValues["palette-legacy-55d6d2256e"],
   },
   regenerateText: {
     flex: 1,
@@ -1115,7 +1116,7 @@ const styles = StyleSheet.create({
   },
   canvasLoadingOverlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(44, 24, 16, 0.48)',
+    backgroundColor: legacyColorValues["palette-legacy-0309dcffb0"],
     borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
@@ -1128,10 +1129,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 10,
     borderRadius: 20,
-    backgroundColor: 'rgba(26, 14, 10, 0.94)',
+    backgroundColor: legacyColorValues["palette-legacy-de4a5da18c"],
     borderWidth: 1,
     borderColor: colors.goldLight,
-    shadowColor: '#000',
+    shadowColor: legacyColorValues["palette-legacy-81ef715e34"],
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 8,
@@ -1288,9 +1289,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     marginTop: 8,
     borderRadius: 10,
-    backgroundColor: '#F0F9F4',
+    backgroundColor: legacyColorValues["palette-legacy-2e6511c301"],
     borderWidth: 1,
-    borderColor: '#D2EFE0',
+    borderColor: legacyColorValues["palette-legacy-e1ab628ebf"],
   },
   overlapStatusText: {
     color: colors.success,
@@ -1571,7 +1572,7 @@ const styles = StyleSheet.create({
     padding: 20,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(39, 20, 29, 0.55)',
+    backgroundColor: legacyColorValues["palette-legacy-7100154b64"],
   },
   agentModalCard: {
     width: '100%',

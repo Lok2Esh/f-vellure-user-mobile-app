@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import React, { useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import {
@@ -65,7 +66,7 @@ export function PlanCard({
           accessibilityRole="button"
           accessibilityLabel="More plan actions"
         >
-          <MoreVertical size={16} color="#8A7A70" />
+          <MoreVertical size={16} color={legacyColorValues["palette-legacy-1e0d638989"]} />
         </VellureButton>
       </View>
 
@@ -79,7 +80,7 @@ export function PlanCard({
               onDuplicatePlan();
             }}
           >
-            <Copy size={13} color="#641E3D" />
+            <Copy size={13} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
             <Text style={styles.menuItemText}>Duplicate Plan Structure</Text>
           </VellureButton>
 
@@ -91,7 +92,7 @@ export function PlanCard({
                 onArchivePlan();
               }}
             >
-              <Archive size={13} color="#641E3D" />
+              <Archive size={13} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
               <Text style={styles.menuItemText}>Archive Plan</Text>
             </VellureButton>
           )}
@@ -100,8 +101,8 @@ export function PlanCard({
             style={[styles.menuItem, { borderBottomWidth: 0 }]}
             onPress={handleConfirmDelete}
           >
-            <Trash2 size={13} color="#B63A4A" />
-            <Text style={[styles.menuItemText, { color: '#B63A4A' }]}>Delete Plan</Text>
+            <Trash2 size={13} color={legacyColorValues["palette-legacy-79116b8f08"]} />
+            <Text style={[styles.menuItemText, { color: legacyColorValues["palette-legacy-79116b8f08"] }]}>Delete Plan</Text>
           </VellureButton>
         </View>
       )}
@@ -110,15 +111,15 @@ export function PlanCard({
       <Text style={styles.titleText}>{plan.name}</Text>
       <View style={styles.metaRow}>
         <View style={styles.metaItem}>
-          <Calendar size={11} color="#8A7A70" />
+          <Calendar size={11} color={legacyColorValues["palette-legacy-1e0d638989"]} />
           <Text style={styles.metaText}>{plan.eventDate || 'Date flexible'}</Text>
         </View>
         <View style={styles.metaItem}>
-          <Users size={11} color="#8A7A70" />
+          <Users size={11} color={legacyColorValues["palette-legacy-1e0d638989"]} />
           <Text style={styles.metaText}>{plan.guestCount} Guests</Text>
         </View>
         <View style={styles.metaItem}>
-          <IndianRupee size={11} color="#8A7A70" />
+          <IndianRupee size={11} color={legacyColorValues["palette-legacy-1e0d638989"]} />
           <Text style={styles.metaText}>{budgetFormatted}</Text>
         </View>
       </View>
@@ -148,7 +149,7 @@ export function PlanCard({
           accessibilityRole="button"
           accessibilityLabel="Find partners for this plan"
         >
-          <Store size={12} color="#641E3D" />
+          <Store size={12} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
           <Text style={styles.findVendorsBtnText}>Find Partners</Text>
         </VellureButton>
 
@@ -159,9 +160,9 @@ export function PlanCard({
           accessibilityRole="button"
           accessibilityLabel="Open workspace"
         >
-          <FolderKanban size={13} color="#641E3D" />
+          <FolderKanban size={13} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
           <Text style={styles.openBtnText}>Open Workspace</Text>
-          <ArrowRight size={12} color="#641E3D" />
+          <ArrowRight size={12} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
         </VellureButton>
       </View>
 
@@ -183,14 +184,14 @@ export function PlanCard({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 20,
     padding: 16,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     marginBottom: 12,
     marginHorizontal: 20,
-    shadowColor: '#641E3D',
+    shadowColor: legacyColorValues["palette-legacy-6f46d9113a"],
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.04,
     shadowRadius: 8,
@@ -220,7 +221,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
   },
   typeText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '600',
   },
@@ -231,11 +232,11 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 40,
     right: 16,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
-    shadowColor: '#641E3D',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
+    shadowColor: legacyColorValues["palette-legacy-6f46d9113a"],
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.12,
     shadowRadius: 10,
@@ -251,15 +252,15 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 10,
     borderBottomWidth: 1,
-    borderBottomColor: '#F7EFE2',
+    borderBottomColor: legacyColorValues["palette-legacy-3fba4a49f8"],
   },
   menuItemText: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 11,
     fontWeight: '700',
   },
   titleText: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 15,
     fontWeight: '900',
     marginBottom: 4,
@@ -276,7 +277,7 @@ const styles = StyleSheet.create({
     gap: 3,
   },
   metaText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '600',
   },
@@ -287,25 +288,25 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   progressText: {
-    color: '#2F7D62',
+    color: legacyColorValues["palette-legacy-250529f8a9"],
     fontSize: 10,
     fontWeight: '800',
   },
   countsText: {
-    color: '#8A7A70',
+    color: legacyColorValues["palette-legacy-1e0d638989"],
     fontSize: 10,
     fontWeight: '600',
   },
   progressTrack: {
     height: 4,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 2,
     overflow: 'hidden',
     marginBottom: 12,
   },
   progressFill: {
     height: '100%',
-    backgroundColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
     borderRadius: 2,
   },
   cardActionsRow: {
@@ -317,14 +318,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     paddingVertical: 10,
     paddingHorizontal: 10,
     borderRadius: 12,
     gap: 5,
   },
   findVendorsBtnText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 11,
     fontWeight: '800',
   },
@@ -333,14 +334,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FAF1E3',
+    backgroundColor: legacyColorValues["palette-legacy-de3794af84"],
     paddingVertical: 10,
     paddingHorizontal: 10,
     borderRadius: 12,
     gap: 5,
   },
   openBtnText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 11,
     fontWeight: '900',
   },

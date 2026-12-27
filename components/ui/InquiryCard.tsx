@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React from 'react';
@@ -21,13 +22,13 @@ export interface InquiryCardProps {
 export function formatInquiryStatus(status: string) {
   switch (status) {
     case 'Quote Ready':
-      return { bg: '#DCFCE7', text: '#15803D', border: '#BBF7D0', label: 'Quote Ready' };
+      return { bg: legacyColorValues["palette-legacy-64033be9a6"], text: legacyColorValues["palette-legacy-7d4ff8ff7b"], border: legacyColorValues["palette-legacy-92cef0afb6"], label: 'Quote Ready' };
     case 'Under Review':
-      return { bg: '#EFF6FF', text: '#1D4ED8', border: '#BFDBFE', label: 'Under Review' };
+      return { bg: legacyColorValues["palette-legacy-61eaaf6f10"], text: legacyColorValues["palette-legacy-d139a66934"], border: legacyColorValues["palette-legacy-b9669148c0"], label: 'Under Review' };
     case 'Confirmed':
-      return { bg: '#FDF4FF', text: '#A21CAF', border: '#F5D0FE', label: 'Confirmed Plan' };
+      return { bg: legacyColorValues["palette-legacy-378d49c086"], text: legacyColorValues["palette-legacy-5a3288f78e"], border: legacyColorValues["palette-legacy-80202c8d8e"], label: 'Confirmed Plan' };
     default:
-      return { bg: '#FEF3C7', text: '#B45309', border: '#FDE68A', label: 'Inquiry Sent' };
+      return { bg: legacyColorValues["palette-legacy-5106142d0d"], text: legacyColorValues["palette-legacy-13b406d84d"], border: legacyColorValues["palette-legacy-3fd4e05297"], label: 'Inquiry Sent' };
   }
 }
 
@@ -64,22 +65,22 @@ export function InquiryCard({
       {/* Metrics Row */}
       <View style={styles.grid}>
         <View style={styles.gridItem}>
-          <Calendar size={11} color="#8A7A70" />
+          <Calendar size={11} color={legacyColorValues["palette-legacy-1e0d638989"]} />
           <Text style={styles.gridText}>{inquiry.eventDate || 'Flexible Date'}</Text>
         </View>
 
         <View style={styles.gridItem}>
-          <Users size={11} color="#8A7A70" />
+          <Users size={11} color={legacyColorValues["palette-legacy-1e0d638989"]} />
           <Text style={styles.gridText}>{inquiry.guestCount} Guests</Text>
         </View>
 
         <View style={styles.gridItem}>
-          <MapPin size={11} color="#8A7A70" />
+          <MapPin size={11} color={legacyColorValues["palette-legacy-1e0d638989"]} />
           <Text style={styles.gridText}>{inquiry.city}</Text>
         </View>
 
         <View style={styles.gridItem}>
-          <IndianRupee size={11} color="#8A7A70" />
+          <IndianRupee size={11} color={legacyColorValues["palette-legacy-1e0d638989"]} />
           <Text style={styles.gridText}>₹{inquiry.estimatedBudget.toLocaleString('en-IN')}</Text>
         </View>
       </View>
@@ -111,7 +112,7 @@ export function InquiryCard({
             <Text style={styles.ctaBtnText}>
               {ctaText || (inquiry.isPackage ? 'View Package' : 'View Partner')}
             </Text>
-            <ChevronRight size={13} color="#641E3D" />
+            <ChevronRight size={13} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
           </VellureButton>
         ) : null}
       </View>
@@ -121,13 +122,13 @@ export function InquiryCard({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 20,
     padding: 16,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     marginBottom: 12,
-    shadowColor: '#641E3D',
+    shadowColor: legacyColorValues["palette-legacy-6f46d9113a"],
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.04,
     shadowRadius: 8,
@@ -144,7 +145,7 @@ const styles = StyleSheet.create({
     paddingRight: 10,
   },
   categoryText: {
-    color: '#8A7A70',
+    color: legacyColorValues["palette-legacy-1e0d638989"],
     fontSize: 10,
     fontWeight: '700',
     textTransform: 'uppercase',
@@ -152,7 +153,7 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   titleText: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 15,
     fontWeight: '900',
   },
@@ -171,7 +172,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 12,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 12,
     padding: 10,
     marginBottom: 10,
@@ -182,18 +183,18 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   gridText: {
-    color: '#4A3E44',
+    color: legacyColorValues["palette-legacy-35f334d130"],
     fontSize: 11,
     fontWeight: '600',
   },
   notesBox: {
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 10,
     padding: 10,
     marginBottom: 10,
   },
   notesText: {
-    color: '#4A3E44',
+    color: legacyColorValues["palette-legacy-35f334d130"],
     fontSize: 11,
     fontStyle: 'italic',
   },
@@ -203,7 +204,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingTop: 8,
     borderTopWidth: 1,
-    borderTopColor: '#FAF5EC',
+    borderTopColor: legacyColorValues["palette-legacy-d2b004cafc"],
   },
   refInfo: {
     flexDirection: 'row',
@@ -211,25 +212,25 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   refCode: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 10,
     fontWeight: '800',
   },
   refDate: {
-    color: '#8A7A70',
+    color: legacyColorValues["palette-legacy-1e0d638989"],
     fontSize: 10,
   },
   ctaBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FAF1E3',
+    backgroundColor: legacyColorValues["palette-legacy-de3794af84"],
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 8,
     gap: 4,
   },
   ctaBtnText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 11,
     fontWeight: '800',
   },

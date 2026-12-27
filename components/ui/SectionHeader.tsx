@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React from 'react';
@@ -61,17 +62,17 @@ const styles = StyleSheet.create({
     paddingRight: 10,
   },
   badgeWrap: {
-    backgroundColor: '#FAF1E3',
+    backgroundColor: legacyColorValues["palette-legacy-de3794af84"],
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 8,
     alignSelf: 'flex-start',
     marginBottom: 4,
     borderWidth: 1,
-    borderColor: '#ECD8B5',
+    borderColor: legacyColorValues["palette-legacy-4646798648"],
   },
   badgeText: {
-    color: '#8A6A23',
+    color: legacyColorValues["palette-legacy-33217be296"],
     fontSize: 9,
     fontWeight: '800',
     textTransform: 'uppercase',

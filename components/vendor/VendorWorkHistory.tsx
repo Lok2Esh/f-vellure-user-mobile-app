@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import React, { useState } from 'react';
 import { StyleSheet, Text, View, ScrollView } from 'react-native';
 import { router } from 'expo-router';
@@ -191,7 +192,7 @@ export function VendorWorkHistory({
       {/* Intro Header Banner */}
       <View style={styles.introCard}>
         <View style={styles.introIcon}>
-          <Sparkles size={16} color="#F4D58D" />
+          <Sparkles size={16} color={legacyColorValues["palette-legacy-9feaed5ab7"]} />
         </View>
         <View style={styles.introCopy}>
           <Text style={styles.eyebrow}>Verified Work History</Text>
@@ -252,7 +253,7 @@ export function VendorWorkHistory({
                 />
               ) : (
                 <View style={styles.imagePlaceholder}>
-                  <Camera size={26} color="#D2AD6B" />
+                  <Camera size={26} color={legacyColorValues["palette-legacy-84966afa5b"]} />
                   <Text style={styles.placeholderText}>Photos coming soon</Text>
                 </View>
               )}
@@ -266,7 +267,7 @@ export function VendorWorkHistory({
                     <Text style={styles.title}>{itemTitle}</Text>
                   </View>
                   <View style={styles.verifiedPill}>
-                    <Sparkles size={10} color="#287857" />
+                    <Sparkles size={10} color={legacyColorValues["palette-legacy-1253a36c45"]} />
                     <Text style={styles.verifiedText}>Portfolio</Text>
                   </View>
                 </View>
@@ -274,7 +275,7 @@ export function VendorWorkHistory({
                 {/* 4 Details Cells */}
                 <View style={styles.detailsGrid}>
                   <View style={styles.detailCell}>
-                    <MapPin size={13} color="#8C6F3E" />
+                    <MapPin size={13} color={legacyColorValues["palette-legacy-2c5ea3a326"]} />
                     <View style={styles.detailCopy}>
                       <Text style={styles.detailLabel}>Venue & City</Text>
                       <Text style={styles.detailValue} numberOfLines={2}>
@@ -284,7 +285,7 @@ export function VendorWorkHistory({
                   </View>
 
                   <View style={styles.detailCell}>
-                    <CalendarDays size={13} color="#8C6F3E" />
+                    <CalendarDays size={13} color={legacyColorValues["palette-legacy-2c5ea3a326"]} />
                     <View style={styles.detailCopy}>
                       <Text style={styles.detailLabel}>Event Date</Text>
                       <Text style={styles.detailValue}>{displayDate(item)}</Text>
@@ -292,7 +293,7 @@ export function VendorWorkHistory({
                   </View>
 
                   <View style={styles.detailCell}>
-                    <Users size={13} color="#8C6F3E" />
+                    <Users size={13} color={legacyColorValues["palette-legacy-2c5ea3a326"]} />
                     <View style={styles.detailCopy}>
                       <Text style={styles.detailLabel}>Guest Scale</Text>
                       <Text style={styles.detailValue}>
@@ -302,7 +303,7 @@ export function VendorWorkHistory({
                   </View>
 
                   <View style={styles.detailCell}>
-                    <IndianRupee size={13} color="#8C6F3E" />
+                    <IndianRupee size={13} color={legacyColorValues["palette-legacy-2c5ea3a326"]} />
                     <View style={styles.detailCopy}>
                       <Text style={styles.detailLabel}>Event Budget</Text>
                       {budget ? (
@@ -318,7 +319,7 @@ export function VendorWorkHistory({
                 {collaborators.length > 0 ? (
                   <View style={styles.collabSection}>
                     <View style={styles.collabHeader}>
-                      <HeartHandshake size={12} color="#641E3D" />
+                      <HeartHandshake size={12} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                       <Text style={styles.collabSectionTitle}>Event Collabs & Crew</Text>
                       <View style={styles.collabCountBadge}>
                         <Text style={styles.collabCountBadgeText}>
@@ -350,13 +351,13 @@ export function VendorWorkHistory({
                             }}
                             activeOpacity={0.8}
                           >
-                            <IconComponent size={11} color={meta.color || '#641E3D'} />
+                            <IconComponent size={11} color={meta.color || legacyColorValues["palette-legacy-6f46d9113a"]} />
                             <Text style={styles.collabChipName} numberOfLines={1}>
                               {c.name}
                             </Text>
                             {isReg ? (
                               <View style={styles.chipVellureDot}>
-                                <Sparkles size={8} color="#287857" />
+                                <Sparkles size={8} color={legacyColorValues["palette-legacy-1253a36c45"]} />
                               </View>
                             ) : null}
                           </VellureButton>
@@ -390,7 +391,7 @@ export function VendorWorkHistory({
                       }
                       activeOpacity={0.84}
                     >
-                      <Images size={12} color="#641E3D" />
+                      <Images size={12} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                       <Text style={styles.galleryQuickText}>{cardImages.length} Photos</Text>
                     </VellureButton>
                   ) : null}
@@ -401,7 +402,7 @@ export function VendorWorkHistory({
                     activeOpacity={0.84}
                   >
                     <Text style={styles.viewFullDetailsText}>Full Case Study</Text>
-                    <ArrowRight size={12} color="#FFFFFF" />
+                    <ArrowRight size={12} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
                   </VellureButton>
                 </View>
               </View>
@@ -410,7 +411,7 @@ export function VendorWorkHistory({
         })
       ) : (
         <View style={styles.emptyCard}>
-          <Camera size={30} color="#D2AD6B" />
+          <Camera size={30} color={legacyColorValues["palette-legacy-84966afa5b"]} />
           <Text style={styles.emptyTitle}>Previous works coming soon</Text>
           <Text style={styles.emptyCopy}>
             This vendor has not published an event case study yet. Request photos and references during
@@ -428,12 +429,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: 10,
-    backgroundColor: '#2A121E',
+    backgroundColor: legacyColorValues["palette-legacy-dc73204e13"],
     borderRadius: 18,
     padding: 14,
     marginBottom: 14,
     borderWidth: 1,
-    borderColor: '#5B3042',
+    borderColor: legacyColorValues["palette-legacy-551eaec432"],
   },
   introIcon: {
     width: 34,
@@ -441,34 +442,34 @@ const styles = StyleSheet.create({
     borderRadius: 11,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#4A2333',
+    backgroundColor: legacyColorValues["palette-legacy-b7845cc769"],
   },
   introCopy: { flex: 1, minWidth: 0 },
   eyebrow: {
-    color: '#F4D58D',
+    color: legacyColorValues["palette-legacy-9feaed5ab7"],
     fontSize: 9,
     fontWeight: '900',
     letterSpacing: 0.7,
     textTransform: 'uppercase',
   },
-  heading: { color: '#FFFFFF', fontSize: 14, fontWeight: '900', marginTop: 2 },
-  subheading: { color: '#CBBBC1', fontSize: 10, lineHeight: 14, marginTop: 3 },
+  heading: { color: legacyColorValues["palette-legacy-f2074b6cef"], fontSize: 14, fontWeight: '900', marginTop: 2 },
+  subheading: { color: legacyColorValues["palette-legacy-63e56ee958"], fontSize: 10, lineHeight: 14, marginTop: 3 },
   countPill: {
     minWidth: 42,
     alignItems: 'center',
-    backgroundColor: '#F4D58D',
+    backgroundColor: legacyColorValues["palette-legacy-9feaed5ab7"],
     borderRadius: 10,
     paddingHorizontal: 8,
     paddingVertical: 5,
   },
-  countValue: { color: '#2A121E', fontSize: 14, fontWeight: '900' },
-  countLabel: { color: '#641E3D', fontSize: 6.5, fontWeight: '900', textTransform: 'uppercase' },
+  countValue: { color: legacyColorValues["palette-legacy-dc73204e13"], fontSize: 14, fontWeight: '900' },
+  countLabel: { color: legacyColorValues["palette-legacy-6f46d9113a"], fontSize: 6.5, fontWeight: '900', textTransform: 'uppercase' },
   workCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 20,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: '#E8DCC8',
+    borderColor: legacyColorValues["palette-legacy-39ad944c8e"],
     marginBottom: 16,
   },
   imagePlaceholder: {
@@ -476,9 +477,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
   },
-  placeholderText: { color: '#786B70', fontSize: 11, fontWeight: '700' },
+  placeholderText: { color: legacyColorValues["palette-legacy-4d86977c9f"], fontSize: 11, fontWeight: '700' },
   body: { padding: 14 },
   titleRow: {
     flexDirection: 'row',
@@ -489,13 +490,13 @@ const styles = StyleSheet.create({
   },
   titleCopy: { flex: 1, minWidth: 0 },
   eventType: {
-    color: '#8C6F3E',
+    color: legacyColorValues["palette-legacy-2c5ea3a326"],
     fontSize: 9,
     fontWeight: '900',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
-  title: { color: '#2D2025', fontSize: 15, fontWeight: '900', marginTop: 2 },
+  title: { color: legacyColorValues["palette-legacy-9d46466d1d"], fontSize: 15, fontWeight: '900', marginTop: 2 },
   verifiedPill: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -503,19 +504,19 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     paddingHorizontal: 7,
     paddingVertical: 4,
-    backgroundColor: '#ECF8F1',
+    backgroundColor: legacyColorValues["palette-legacy-7691388814"],
     borderWidth: 1,
-    borderColor: '#BFE6CF',
+    borderColor: legacyColorValues["palette-legacy-06605b0743"],
   },
-  verifiedText: { color: '#287857', fontSize: 8, fontWeight: '900', textTransform: 'uppercase' },
+  verifiedText: { color: legacyColorValues["palette-legacy-1253a36c45"], fontSize: 8, fontWeight: '900', textTransform: 'uppercase' },
   detailsGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     borderRadius: 14,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: '#EFE3CF',
-    backgroundColor: '#FFFDF9',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
+    backgroundColor: legacyColorValues["palette-legacy-904d42db67"],
   },
   detailCell: {
     width: '50%',
@@ -525,18 +526,18 @@ const styles = StyleSheet.create({
     gap: 7,
     padding: 8,
     borderWidth: 0.5,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   detailCopy: { flex: 1, minWidth: 0 },
   detailLabel: {
-    color: '#8A7A70',
+    color: legacyColorValues["palette-legacy-1e0d638989"],
     fontSize: 7.5,
     fontWeight: '900',
     textTransform: 'uppercase',
     letterSpacing: 0.35,
   },
   detailValue: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 9.5,
     fontWeight: '800',
     lineHeight: 13,
@@ -544,11 +545,11 @@ const styles = StyleSheet.create({
   },
   collabSection: {
     marginTop: 10,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 12,
     padding: 9,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   collabHeader: {
     flexDirection: 'row',
@@ -557,7 +558,7 @@ const styles = StyleSheet.create({
     marginBottom: 7,
   },
   collabSectionTitle: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 8.5,
     fontWeight: '900',
     textTransform: 'uppercase',
@@ -565,13 +566,13 @@ const styles = StyleSheet.create({
   },
   collabCountBadge: {
     marginLeft: 'auto',
-    backgroundColor: '#F0E3CE',
+    backgroundColor: legacyColorValues["palette-legacy-917285e34d"],
     borderRadius: 6,
     paddingHorizontal: 5,
     paddingVertical: 2,
   },
   collabCountBadgeText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 7.5,
     fontWeight: '800',
   },
@@ -583,19 +584,19 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 8,
     paddingHorizontal: 8,
     paddingVertical: 5,
     borderWidth: 1,
-    borderColor: '#E6D4B8',
+    borderColor: legacyColorValues["palette-legacy-177a73f3a9"],
   },
   collabChipReg: {
-    borderColor: '#BFE6CF',
-    backgroundColor: '#F7FCF9',
+    borderColor: legacyColorValues["palette-legacy-06605b0743"],
+    backgroundColor: legacyColorValues["palette-legacy-eb70e86dcf"],
   },
   collabChipName: {
-    color: '#2A121E',
+    color: legacyColorValues["palette-legacy-dc73204e13"],
     fontSize: 10,
     fontWeight: '800',
     maxWidth: 130,
@@ -604,7 +605,7 @@ const styles = StyleSheet.create({
     marginLeft: 1,
   },
   scopeBox: {
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 12,
     padding: 10,
     marginTop: 10,
@@ -616,14 +617,14 @@ const styles = StyleSheet.create({
     marginBottom: 3,
   },
   scopeLabel: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 8,
     fontWeight: '900',
     textTransform: 'uppercase',
     letterSpacing: 0.45,
   },
   scopeText: {
-    color: '#5A4D52',
+    color: legacyColorValues["palette-legacy-99ace893a9"],
     fontSize: 10.5,
     lineHeight: 15,
   },
@@ -637,15 +638,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    backgroundColor: '#FAF2E6',
+    backgroundColor: legacyColorValues["palette-legacy-4c4406aaee"],
     borderWidth: 1,
-    borderColor: '#E6D4B8',
+    borderColor: legacyColorValues["palette-legacy-177a73f3a9"],
     borderRadius: 10,
     paddingHorizontal: 10,
     paddingVertical: 8,
   },
   galleryQuickText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 10,
     fontWeight: '800',
   },
@@ -655,12 +656,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 5,
-    backgroundColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
     borderRadius: 10,
     paddingVertical: 8,
   },
   viewFullDetailsText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 10.5,
     fontWeight: '900',
     textTransform: 'uppercase',
@@ -668,16 +669,16 @@ const styles = StyleSheet.create({
   },
   emptyCard: {
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 18,
     padding: 22,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     gap: 6,
   },
-  emptyTitle: { color: '#2D2025', fontSize: 14, fontWeight: '900' },
+  emptyTitle: { color: legacyColorValues["palette-legacy-9d46466d1d"], fontSize: 14, fontWeight: '900' },
   emptyCopy: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     lineHeight: 16,
     textAlign: 'center',

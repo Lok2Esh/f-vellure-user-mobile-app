@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React from 'react';
@@ -43,17 +44,17 @@ export function CalendarModal({
               onDateSelect(day.dateString, formattedDate);
             }}
             theme={{
-              backgroundColor: '#FDFBF7',
-              calendarBackground: '#FDFBF7',
-              textSectionTitleColor: '#8C7B73',
-              selectedDayBackgroundColor: colors?.wine || '#78123C',
-              selectedDayTextColor: '#FFFFFF',
-              todayTextColor: colors?.gold || '#D2AD6B',
-              dayTextColor: colors?.textPrimary || '#2D2025',
-              textDisabledColor: '#D9D1C5',
-              arrowColor: colors?.primary || '#641E3D',
-              monthTextColor: colors?.primary || '#641E3D',
-              indicatorColor: colors?.primary || '#641E3D',
+              backgroundColor: legacyColorValues["palette-legacy-76b13c0c49"],
+              calendarBackground: legacyColorValues["palette-legacy-76b13c0c49"],
+              textSectionTitleColor: legacyColorValues["palette-legacy-050ef4bcd8"],
+              selectedDayBackgroundColor: colors?.wine || legacyColorValues["palette-legacy-525a5710ca"],
+              selectedDayTextColor: legacyColorValues["palette-legacy-f2074b6cef"],
+              todayTextColor: colors?.gold || legacyColorValues["palette-legacy-84966afa5b"],
+              dayTextColor: colors?.textPrimary || legacyColorValues["palette-legacy-9d46466d1d"],
+              textDisabledColor: legacyColorValues["palette-legacy-6bb3c7e318"],
+              arrowColor: colors?.primary || legacyColorValues["palette-legacy-6f46d9113a"],
+              monthTextColor: colors?.primary || legacyColorValues["palette-legacy-6f46d9113a"],
+              indicatorColor: colors?.primary || legacyColorValues["palette-legacy-6f46d9113a"],
               textDayFontWeight: '600',
               textMonthFontWeight: '800',
               textDayHeaderFontWeight: '700',
@@ -65,8 +66,8 @@ export function CalendarModal({
               [safeDate]: {
                 selected: true,
                 disableTouchEvent: true,
-                selectedColor: colors?.wine || '#78123C',
-                selectedTextColor: '#FFFFFF',
+                selectedColor: colors?.wine || legacyColorValues["palette-legacy-525a5710ca"],
+                selectedTextColor: legacyColorValues["palette-legacy-f2074b6cef"],
               },
             }}
             style={styles.calendarStyle}
@@ -90,7 +91,7 @@ export function CalendarModal({
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(20, 10, 15, 0.65)',
+    backgroundColor: legacyColorValues["palette-legacy-a8f7ed0781"],
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 20,
@@ -98,19 +99,19 @@ const styles = StyleSheet.create({
   modalCard: {
     width: '100%',
     maxWidth: 380,
-    backgroundColor: '#FDFBF7',
+    backgroundColor: legacyColorValues["palette-legacy-76b13c0c49"],
     borderRadius: 24,
     padding: 20,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
-    shadowColor: '#000000',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
+    shadowColor: legacyColorValues["palette-legacy-7b2817bf9b"],
     shadowOffset: { width: 0, height: 12 },
     shadowOpacity: 0.25,
     shadowRadius: 24,
     elevation: 10,
   },
   modalTitle: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 16,
     fontWeight: '900',
     textAlign: 'center',
@@ -120,19 +121,19 @@ const styles = StyleSheet.create({
   calendarStyle: {
     borderRadius: 16,
     paddingBottom: 8,
-    backgroundColor: '#FDFBF7',
+    backgroundColor: legacyColorValues["palette-legacy-76b13c0c49"],
   },
   cancelBtn: {
     marginTop: 10,
     paddingVertical: 12,
     borderRadius: 14,
-    backgroundColor: '#FAF1E3',
+    backgroundColor: legacyColorValues["palette-legacy-de3794af84"],
     borderWidth: 1,
-    borderColor: '#ECD8B5',
+    borderColor: legacyColorValues["palette-legacy-4646798648"],
     alignItems: 'center',
   },
   cancelBtnText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 13,
     fontWeight: '800',
   },

@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React,
@@ -79,7 +80,7 @@ export function SavedVendorsModal({
               <Text style={styles.subtitle}>{savedVendors.length} Shortlisted Partners</Text>
             </View>
             <VellureButton onPress={onClose} style={styles.closeBtn}>
-              <X size={18} color="#2D2025" />
+              <X size={18} color={legacyColorValues["palette-legacy-9d46466d1d"]} />
             </VellureButton>
           </View>
 
@@ -116,7 +117,7 @@ export function SavedVendorsModal({
           <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
             {filtered.length === 0 ? (
               <EmptyStateCard
-                icon={<Heart size={32} color="#D2AD6B" />}
+                icon={<Heart size={32} color={legacyColorValues["palette-legacy-84966afa5b"]} />}
                 title="No Saved Partners Found"
                 description={
                   savedVendors.length === 0
@@ -149,7 +150,7 @@ export function SavedVendorsModal({
                           {vendor.businessName || vendor.name}
                         </Text>
                         <View style={styles.ratingRow}>
-                          <Star size={11} color="#D4AF37" fill="#D4AF37" />
+                          <Star size={11} color={legacyColorValues["palette-legacy-ab070ae310"]} fill={legacyColorValues["palette-legacy-ab070ae310"]} />
                           <Text style={styles.ratingText}>
                             {vendor.rating ? vendor.rating.toFixed(1) : '4.8'}
                           </Text>
@@ -171,7 +172,7 @@ export function SavedVendorsModal({
                         accessibilityRole="button"
                         accessibilityLabel={`Add ${vendor.businessName || vendor.name} to celebration suite`}
                       >
-                        <Package size={14} color="#641E3D" />
+                        <Package size={14} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                       </VellureButton>
 
                       <VellureButton
@@ -186,7 +187,7 @@ export function SavedVendorsModal({
                         accessibilityRole="button"
                         accessibilityLabel="Remove from wishlist"
                       >
-                        <Trash2 size={15} color="#B63A4A" />
+                        <Trash2 size={15} color={legacyColorValues["palette-legacy-79116b8f08"]} />
                       </VellureButton>
                     </View>
                   </View>
@@ -236,11 +237,11 @@ export function SavedVendorsModal({
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(20, 10, 15, 0.65)',
+    backgroundColor: legacyColorValues["palette-legacy-a8f7ed0781"],
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderTopLeftRadius: 26,
     borderTopRightRadius: 26,
     padding: 20,
@@ -253,12 +254,12 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   title: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 17,
     fontWeight: '900',
   },
   subtitle: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '500',
     marginTop: 1,
@@ -269,18 +270,18 @@ const styles = StyleSheet.create({
   searchBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderRadius: 14,
     paddingHorizontal: 12,
     height: 44,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     marginBottom: 10,
   },
   searchInput: {
     flex: 1,
     marginLeft: 8,
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 12,
     fontWeight: '600',
     outlineStyle: 'none',
@@ -295,21 +296,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 5,
     borderRadius: 10,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   catChipActive: {
-    backgroundColor: '#641E3D',
-    borderColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
+    borderColor: legacyColorValues["palette-legacy-6f46d9113a"],
   },
   catChipText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '700',
   },
   catChipTextActive: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontWeight: '800',
   },
   scroll: {
@@ -319,11 +320,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 18,
     padding: 12,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     marginBottom: 10,
   },
   cardLeft: {
@@ -335,21 +336,21 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 14,
-    backgroundColor: '#2A121E',
+    backgroundColor: legacyColorValues["palette-legacy-dc73204e13"],
     marginRight: 12,
   },
   info: {
     flex: 1,
   },
   catText: {
-    color: '#8A7A70',
+    color: legacyColorValues["palette-legacy-1e0d638989"],
     fontSize: 9,
     fontWeight: '800',
     textTransform: 'uppercase',
     marginBottom: 1,
   },
   nameText: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 14,
     fontWeight: '900',
     marginBottom: 2,
@@ -361,17 +362,17 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   ratingText: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 11,
     fontWeight: '800',
   },
   cityText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '500',
   },
   priceText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 11,
     fontWeight: '800',
   },
@@ -385,9 +386,9 @@ const styles = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: 17,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -395,7 +396,7 @@ const styles = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: 17,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     alignItems: 'center',
     justifyContent: 'center',
   },

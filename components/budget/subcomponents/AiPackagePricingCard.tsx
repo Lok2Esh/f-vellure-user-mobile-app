@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../../design-system/colors.generated';
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { Users, Layers, Award, Sparkles } from 'lucide-react-native';
@@ -116,7 +117,7 @@ const styles = StyleSheet.create({
   specDivider: {
     width: 1,
     height: 26,
-    backgroundColor: '#EFE3CF',
+    backgroundColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   pricingCard: {
     marginBottom: 18,
@@ -138,19 +139,19 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   savingsBanner: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFDF9',
+    backgroundColor: legacyColorValues["palette-legacy-904d42db67"],
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 8,
     gap: 6,
     marginBottom: 8,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   priceFootnote: {
     fontStyle: 'italic',

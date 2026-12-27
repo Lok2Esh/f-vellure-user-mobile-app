@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import React from 'react';
 import {
   Modal,
@@ -164,7 +165,7 @@ export function AiPackageDetailModal({
 const styles = StyleSheet.create({
   modalBackdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.65)',
+    backgroundColor: legacyColorValues["palette-legacy-9639b8bea7"],
     justifyContent: 'flex-end',
   },
   modalContainer: {

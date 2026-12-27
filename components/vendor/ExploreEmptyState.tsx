@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React from 'react';
@@ -32,7 +33,7 @@ export function ExploreEmptyState({
 }: Props) {
   return (
     <View style={styles.card}>
-      <View style={styles.iconCircle}><SearchX size={28} color="#D2AD6B" /></View>
+      <View style={styles.iconCircle}><SearchX size={28} color={legacyColorValues["palette-legacy-84966afa5b"]} /></View>
       <Text style={styles.title}>No matching partners yet</Text>
       <Text style={styles.copy}>
         {query ? `No results for “${query}”. ` : ''}
@@ -43,11 +44,11 @@ export function ExploreEmptyState({
 
       <View style={styles.actionRow}>
         <VellureButton onPress={onClear} style={styles.primaryButton}>
-          <SlidersHorizontal size={14} color="#FFFFFF" />
+          <SlidersHorizontal size={14} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
           <Text style={styles.primaryText}>Clear filters</Text>
         </VellureButton>
         <VellureButton onPress={onChangeLocation} style={styles.secondaryButton}>
-          <MapPin size={14} color="#641E3D" />
+          <MapPin size={14} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
           <Text style={styles.secondaryText}>Change city</Text>
         </VellureButton>
       </View>
@@ -66,7 +67,7 @@ export function ExploreEmptyState({
       )}
 
       <VellureButton onPress={onCustomRequest} style={styles.customButton}>
-        <Sparkles size={15} color="#8A6A23" />
+        <Sparkles size={15} color={legacyColorValues["palette-legacy-33217be296"]} />
         <Text style={styles.customText}>Plan a custom request with AI</Text>
       </VellureButton>
     </View>
@@ -74,20 +75,20 @@ export function ExploreEmptyState({
 }
 
 const styles = StyleSheet.create({
-  card: { marginHorizontal: 20, marginTop: 22, borderRadius: 22, borderWidth: 1, borderColor: '#E9DFD9', backgroundColor: '#FFFFFF', padding: 22, alignItems: 'center' },
-  iconCircle: { width: 58, height: 58, borderRadius: 29, backgroundColor: '#FAF1E3', alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
-  title: { color: '#2D2025', fontSize: 17, fontWeight: '900', textAlign: 'center' },
-  copy: { color: '#786B70', fontSize: 11, lineHeight: 17, textAlign: 'center', marginTop: 7 },
+  card: { marginHorizontal: 20, marginTop: 22, borderRadius: 22, borderWidth: 1, borderColor: legacyColorValues["palette-legacy-607faa6d05"], backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"], padding: 22, alignItems: 'center' },
+  iconCircle: { width: 58, height: 58, borderRadius: 29, backgroundColor: legacyColorValues["palette-legacy-de3794af84"], alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
+  title: { color: legacyColorValues["palette-legacy-9d46466d1d"], fontSize: 17, fontWeight: '900', textAlign: 'center' },
+  copy: { color: legacyColorValues["palette-legacy-4d86977c9f"], fontSize: 11, lineHeight: 17, textAlign: 'center', marginTop: 7 },
   actionRow: { width: '100%', flexDirection: 'row', gap: 9, marginTop: 17 },
-  primaryButton: { flex: 1, height: 43, borderRadius: 14, backgroundColor: '#641E3D', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
-  primaryText: { color: '#FFFFFF', fontSize: 11, fontWeight: '900' },
-  secondaryButton: { flex: 1, height: 43, borderRadius: 14, borderWidth: 1, borderColor: '#D7C2CB', backgroundColor: '#FFF8FA', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
-  secondaryText: { color: '#641E3D', fontSize: 11, fontWeight: '900' },
-  suggestions: { width: '100%', marginTop: 18, borderTopWidth: 1, borderTopColor: '#EFE6E1', paddingTop: 15 },
-  suggestionLabel: { color: '#786B70', fontSize: 10, fontWeight: '800', textAlign: 'center', marginBottom: 9 },
+  primaryButton: { flex: 1, height: 43, borderRadius: 14, backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"], flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
+  primaryText: { color: legacyColorValues["palette-legacy-f2074b6cef"], fontSize: 11, fontWeight: '900' },
+  secondaryButton: { flex: 1, height: 43, borderRadius: 14, borderWidth: 1, borderColor: legacyColorValues["palette-legacy-ba3a8a48d2"], backgroundColor: legacyColorValues["palette-legacy-3189a31d50"], flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
+  secondaryText: { color: legacyColorValues["palette-legacy-6f46d9113a"], fontSize: 11, fontWeight: '900' },
+  suggestions: { width: '100%', marginTop: 18, borderTopWidth: 1, borderTopColor: legacyColorValues["palette-legacy-a6a720ef09"], paddingTop: 15 },
+  suggestionLabel: { color: legacyColorValues["palette-legacy-4d86977c9f"], fontSize: 10, fontWeight: '800', textAlign: 'center', marginBottom: 9 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 7 },
-  chip: { borderRadius: 14, backgroundColor: '#FAF5EC', borderWidth: 1, borderColor: '#ECDCC5', paddingHorizontal: 10, paddingVertical: 7 },
-  chipText: { color: '#641E3D', fontSize: 10, fontWeight: '800' },
+  chip: { borderRadius: 14, backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"], borderWidth: 1, borderColor: legacyColorValues["palette-legacy-06fe7281de"], paddingHorizontal: 10, paddingVertical: 7 },
+  chipText: { color: legacyColorValues["palette-legacy-6f46d9113a"], fontSize: 10, fontWeight: '800' },
   customButton: { marginTop: 16, flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 8 },
-  customText: { color: '#8A6A23', fontSize: 11, fontWeight: '900' },
+  customText: { color: legacyColorValues["palette-legacy-33217be296"], fontSize: 11, fontWeight: '900' },
 });

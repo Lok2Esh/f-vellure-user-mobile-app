@@ -1,10 +1,12 @@
+import { FloralCanvas } from '../../components/ui/FloralCanvas';
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React,
   { useState,
   useEffect,
   useMemo,
-  useCallback } from 'react';
+  useCallback, useRef } from 'react';
 import {
   View,
   Text,
@@ -49,10 +51,11 @@ import {
   getSelectedLocation,
   setSelectedLocation,
   subscribeSelectedLocation,
-  isVendorInCity,
+
   POPULAR_CITIES,
 } from '../../services/locationStore';
 import VendorCard from '../../components/vendor/VendorCard';
+import { loadLocalVendorCatalogue, localVendorCatalogueEnabled } from '../../services/vendorCatalogue';
 import { VellureSearchInput } from '../../components/ui/VellureInputField';
 import {
   ExploreFilterModal,
@@ -66,7 +69,7 @@ import { VendorCompareTray } from '../../components/vendor/VendorCompareTray';
 import { EventInquiryModal } from '../../components/inquiry/EventInquiryModal';
 import { ExploreEmptyState } from '../../components/vendor/ExploreEmptyState';
 import { CityPickerModal, CityEntry } from '../../components/ui/CityPickerModal';
-import { colors } from '../../constants/theme';
+import { colors, designColors, typography } from '../../constants/theme';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const PAGE_SIZE = 8;
@@ -120,27 +123,27 @@ export const EVENT_SERVICES_MAP: Record<string, string[]> = {
   haldi: ['decor', 'photography', 'videography', 'catering', 'music', 'mehendi'],
 };
 
-const POPULAR_SEARCH_SUGGESTIONS = [
-  'Wedding venues in Patiala',
-  'Caterers under ₹1,200 per plate',
-  'Engagement photographer',
-  'Outdoor floral decor',
-  'Live acoustic music & DJ',
-  'Pandit Ji for ceremony',
-  'Bridal makeup specialist',
-];
-
-type MarketplaceVendor = {
+const POPULAR_SEARCH_SUGGESTIONS = ['Venues', 'Catering', 'Photography', 'Decor', 'Makeup'] as const;
+const QUICK_SEARCH_CATEGORIES: Record<(typeof POPULAR_SEARCH_SUGGESTIONS)[number], string> = {
+  Venues: 'venue', Catering: 'catering', Photography: 'photography', Decor: 'decor', Makeup: 'makeup',
+};
+type MarketplaceVendor = Partial<ComparableVendor> & {
   id: string;
   businessName?: string;
+  vendorName?: string;
+  catalogueSource?: 'local';
+  eventCategoryId?: string;
+  eventFunctionIds?: string[];
   name?: string;
   category?: string;
   city?: string;
+  serviceCities?: string[];
   locality?: string;
   serviceRadiusKm?: number;
   cityTier?: number;
   basePrice?: number;
   priceType?: string;
+  priceNumeric?: number;
   rating?: number;
   reviewsCount?: number;
   reviews?: number;
@@ -154,7 +157,6 @@ type MarketplaceVendor = {
 };
 
 const DEFAULT_FILTERS: ExploreFilters = {
-  city: 'all',
   verifiedOnly: false,
   minimumRating: 0,
   sortBy: 'recommended',
@@ -168,6 +170,7 @@ export default function VendorsScreen() {
   const [searchQuery, setSearchQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
   const [filters, setFilters] = useState<ExploreFilters>(DEFAULT_FILTERS);
+  const [draftFilters, setDraftFilters] = useState<ExploreFilters>(DEFAULT_FILTERS);
   const [showFilterModal, setShowFilterModal] = useState(false);
   const [showCityPicker, setShowCityPicker] = useState(false);
   const [showComparison, setShowComparison] = useState(false);
@@ -193,6 +196,8 @@ export default function VendorsScreen() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
+  const loadSequence = useRef(0);
+
   // Debounce search query
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -201,11 +206,28 @@ export default function VendorsScreen() {
     return () => clearTimeout(timer);
   }, [searchQuery]);
 
-  const loadData = useCallback(async (targetCity?: string) => {
+  const loadData = useCallback(async (activeCity: string) => {
+    const version = ++loadSequence.current;
     setIsLoading(true);
     setLoadError(null);
-    const activeCity = targetCity || currentLocation.city;
+
     try {
+      if (localVendorCatalogueEnabled()) {
+        const [catalogue, saved, compared] = await Promise.all([
+          loadLocalVendorCatalogue(), fetchSavedVendorIds(), fetchComparedVendorIds(),
+        ]);
+        if (version !== loadSequence.current) return;
+        setAllData(catalogue.data);
+        setSavedIds(saved);
+        setCompareIds(compared);
+        setCitiesData([
+          ...POPULAR_CITIES,
+          ...catalogue.cities.filter((city) => !POPULAR_CITIES.some((item) => item.city.toLowerCase() === city.toLowerCase()))
+            .map((city) => ({ city, state: '' })),
+        ]);
+        return;
+      }
+
       const [data, saved, compared, citiesResp, dynamicServices, dynamicMap] = await Promise.all([
         fetchVendorsData(activeCity),
         fetchSavedVendorIds(),
@@ -214,6 +236,7 @@ export default function VendorsScreen() {
         fetchPublicCategories('SERVICE').catch(() => []),
         fetchEventServicesMap().catch(() => ({})),
       ]);
+      if (version !== loadSequence.current) return;
       setAllData(data as Record<string, MarketplaceVendor[]>);
       setSavedIds(saved);
       setCompareIds(compared);
@@ -233,34 +256,27 @@ export default function VendorsScreen() {
         setEventServicesMap((prev) => ({ ...prev, ...dynamicMap }));
       }
     } catch (error) {
+      if (version !== loadSequence.current) return;
+      setAllData({});
       console.error('Error fetching marketplace vendors:', error);
       setLoadError('We could not load marketplace partners. Check the backend connection and try again.');
     } finally {
-      setIsLoading(false);
+      if (version === loadSequence.current) setIsLoading(false);
     }
-  }, [currentLocation.city]);
+  }, []);
 
   useEffect(() => {
     const unsubscribe = subscribeSelectedLocation((loc) => {
       setCurrentLocation(loc);
       loadData(loc.city);
     });
-    return unsubscribe;
+    return () => { ++loadSequence.current; unsubscribe(); };
   }, [loadData]);
 
-  // Handle incoming route params (e.g. from Home category or city click)
-  useEffect(() => {
-    if (params.eventType) {
-      setSelectedEventType(params.eventType);
-    }
-    if (params.category && (CATEGORY_MAP[params.category.toLowerCase()] || allData[params.category.toLowerCase()])) {
-      setSelectedCategory(params.category.toLowerCase());
-    }
-    if (params.city) {
-      setSelectedLocation(params.city);
-    }
-  }, [params.category, params.eventType, params.city, allData]);
-
+  // Only apply a deep-link filter when its parameter changes, not on catalogue refresh.
+  useEffect(() => { setSelectedEventType(params.eventType || null); }, [params.eventType]);
+  useEffect(() => { setSelectedCategory(params.category?.toLowerCase() || 'all'); }, [params.category]);
+  useEffect(() => { if (params.city) setSelectedLocation(params.city); }, [params.city]);
   // Flatten and filter all vendors strictly by selected city
   const filteredVendors = useMemo(() => {
     let list: MarketplaceVendor[] = [];
@@ -281,7 +297,8 @@ export default function VendorsScreen() {
 
     // 1. Strict City Filter (Always enforce current selected city across all pages)
     const activeCity = currentLocation.city;
-    list = list.filter((v) => isVendorInCity(v, activeCity));
+    list = list.filter((v) => [v.city, ...(Array.isArray(v.serviceCities) ? v.serviceCities : [])]
+      .some((city) => city?.trim().toLowerCase() === activeCity.trim().toLowerCase()));
 
     // 2. Strict Event Type Filter (e.g. Reception, Wedding, Sangeet, Birthday)
     if (selectedEventType) {
@@ -289,6 +306,22 @@ export default function VendorsScreen() {
       const allowedServices = eventServicesMap[eventKey] || EVENT_SERVICES_MAP[eventKey] || [];
 
       list = list.filter((v) => {
+        if (v.catalogueSource === 'local') {
+          const eventAliases: Record<string, string[]> = {
+            wedding: ['wedding'], mehndi: ['wedding'], mehendi: ['wedding'], reception: ['wedding'],
+            engagement: ['wedding'], sangeet: ['wedding'], 'ladies sangeet': ['wedding'], birthday: ['birthday'], 'birthday party': ['birthday'],
+            anniversary: ['anniversary'], havan: ['havan'], 'ramayan path': ['ramayan-path'],
+            'religious events': ['havan', 'ramayan-path'], 'hindu events': ['havan', 'ramayan-path'],
+          };
+          const categoryMatches = (eventAliases[eventKey] ?? [eventKey]).includes(v.eventCategoryId || '');
+          const functionAliases: Record<string, string> = {
+            mehndi: 'mehndi', mehendi: 'mehndi', sangeet: 'ladies-sangeet',
+            'ladies sangeet': 'ladies-sangeet', reception: 'reception', engagement: 'engagement',
+          };
+          const selectedFunction = functionAliases[eventKey];
+          return categoryMatches && (!selectedFunction || !v.eventFunctionIds?.length ||
+            v.eventFunctionIds.includes(selectedFunction));
+        }
         const vCat = (v.category || '').toLowerCase().replace(/[^a-z0-9]+/g, '_');
 
         // Check if vendor's category is among the allowed services for this celebration
@@ -319,6 +352,7 @@ export default function VendorsScreen() {
       list = list.filter(
         (v) =>
           (v.businessName || v.name || '').toLowerCase().includes(q) ||
+          (v.vendorName || '').toLowerCase().includes(q) ||
           (v.category || '').toLowerCase().includes(q) ||
           (v.city || '').toLowerCase().includes(q) ||
           (v.locality || '').toLowerCase().includes(q) ||
@@ -336,11 +370,22 @@ export default function VendorsScreen() {
       list = list.filter((v) => (v.rating || 0) >= filters.minimumRating);
     }
 
+    // Compare the amounts published on the listing; unknown amounts cannot match a range.
+    const amount = (vendor: MarketplaceVendor) => vendor.basePrice ?? vendor.priceNumeric;
+    if (filters.minimumPrice != null || filters.maximumPrice != null) {
+      list = list.filter((vendor) => {
+        const price = amount(vendor);
+        return typeof price === 'number' && Number.isFinite(price) && price > 0 &&
+          (filters.minimumPrice == null || price >= filters.minimumPrice) &&
+          (filters.maximumPrice == null || price <= filters.maximumPrice);
+      });
+    }
+
     // 6. Price & Rating sorting
     if (filters.sortBy === 'price_asc') {
-      list.sort((a, b) => (a.basePrice || 0) - (b.basePrice || 0));
+      list.sort((a, b) => (amount(a) || Infinity) - (amount(b) || Infinity));
     } else if (filters.sortBy === 'price_desc') {
-      list.sort((a, b) => (b.basePrice || 0) - (a.basePrice || 0));
+      list.sort((a, b) => (amount(b) || -Infinity) - (amount(a) || -Infinity));
     } else if (filters.sortBy === 'rating') {
       list.sort((a, b) => (b.rating || 0) - (a.rating || 0));
     }
@@ -354,7 +399,7 @@ export default function VendorsScreen() {
 
   const activeFilterCount = useMemo(() => {
     let count = 0;
-    if (filters.city && filters.city !== 'all') count++;
+    if (filters.minimumPrice != null || filters.maximumPrice != null) count++;
     if (filters.verifiedOnly) count++;
     if (filters.minimumRating > 0) count++;
     if (filters.sortBy && filters.sortBy !== 'recommended') count++;
@@ -388,75 +433,39 @@ export default function VendorsScreen() {
     const all = Object.values(allData).flat();
     return compareIds
       .map((id) => all.find((v) => v.id === id))
-      .filter(Boolean)
-      .map((v: any, index: number) => {
-        const exp = v.experienceYears || v.yearsInBusiness || (index === 0 ? 9 : 6);
-        const events = v.eventsCompleted || (Number(exp) * 45 + 30);
-        const team = v.teamSize || (index === 0 ? 'Lead Specialist + 4 Crew' : 'Lead Director + 3 Coordinators');
-        const overtime = v.overtimeFee || '₹5,000 / additional hour';
-        const travel = v.travelFee || 'Complimentary within 35km radius';
-        const taxes = v.taxesPolicy || '18% GST Applicable';
-        const paymentSchedule = v.paymentSchedule || '25% Booking • 50% Pre-event • 25% Completion';
-        const setup = v.setupTime || '3 Hours Prior to Event';
-        const backup = v.backupPlan || '100% Redundant Gear & Standby Lead';
-        const timeline = v.deliveryTimeline || (index === 0 ? 'Teaser in 5 Days • Master in 20 Days' : 'Highlights in 7 Days • Final Album in 25 Days');
-        const customFlex = v.customizationFlexibility || 'High (Custom themes & palettes)';
-        const specs = v.specialization || ['Royal Weddings', 'Sangeet Nights', 'Cocktail Galas'];
-        const exclusions = v.exclusions || ['Outstation Lodging', 'Speciality Pyrotechnics', 'Overnight Extra Hours'];
-        const verdict = v.verdictNote || (index === 0 ? 'Best for grand celebrations requiring comprehensive crew & high-end specs.' : 'Best value option with high agility, rapid turnaround, and dedicated director.');
+      .filter((vendor): vendor is MarketplaceVendor => vendor !== undefined)
+      .map((vendor) => ({
+        ...vendor,
+        businessName: vendor.businessName || vendor.name || 'Vendor',
+        category: categoryMap[vendor.category || '']?.label || vendor.category || 'Service',
+        city: vendor.city || 'Location not provided',
+        image: vendor.portfolio?.[0]?.imageUrl || vendor.portfolio?.[0]?.image || vendor.image,
+        basePrice: vendor.basePrice ?? vendor.priceNumeric,
+        reviewsCount: vendor.reviewsCount ?? vendor.reviews,
+        verified: Boolean(vendor.status === 'VERIFIED' || vendor.verified),
+      }));
+  }, [compareIds, allData, categoryMap]);
 
-        return {
-          id: v.id,
-          businessName: v.businessName || v.name || 'Vendor',
-          category: v.category || 'Vendor',
-          city: v.city || 'Patiala',
-          state: v.state || 'Punjab',
-          image: v.image || (v.photos && v.photos[0]) || (v.gallery && v.gallery[0]) || 'https://images.unsplash.com/photo-1519741497674-611481863552?w=800',
-          basePrice: v.basePrice || v.priceNumeric,
-          priceType: v.priceType || 'STARTING_PRICE',
-          rating: v.rating || 4.8,
-          reviewsCount: v.reviewsCount || v.reviews || 36,
-          verified: Boolean(v.status === 'VERIFIED' || v.verified),
-          experienceYears: exp,
-          eventsCompleted: events,
-          teamSize: team,
-          overtimeFee: overtime,
-          travelFee: travel,
-          taxesPolicy: taxes,
-          paymentSchedule: paymentSchedule,
-          setupTime: setup,
-          backupPlan: backup,
-          deliveryTimeline: timeline,
-          customizationFlexibility: customFlex,
-          specialization: specs,
-          exclusions: exclusions,
-          verdictNote: verdict,
-          capacity: v.capacity || v.guestCapacity || '200 – 900 Guests',
-          amenities: v.amenities || v.features || v.servicesOffered || [
-            'Dedicated Lead Specialist',
-            'Custom Design Consultation',
-            'On-Site Setup & Rehearsal',
-            'Backup Power & Support Lead',
-          ],
-          cancellationPolicy: v.cancellationPolicy || '100% Refund > 30 days before; Free date rescheduling',
-          advancePayment: v.advancePayment || '25% on Booking Confirmation',
-          responseTime: v.responseTime || (index === 0 ? '< 1 Hour' : '< 2 Hours'),
-          description: v.description || v.about || 'Premium celebration specialist verified on Vellure platform.',
-        };
-      });
-  }, [compareIds, allData]);
+  const openVendor = (id: string, local: boolean, request = false) => {
+    if (local) {
+      router.push({ pathname: '/vendor/[id]', params: { id, source: 'local', ...(request ? { request: '1' } : {}) } });
+    } else {
+      router.push({ pathname: '/vendor/[id]', params: { id } });
+    }
+  };
 
-  const currentCityLabel = `${currentLocation.city}${currentLocation.state ? `, ${currentLocation.state}` : ''}`;
+  const displayedState = citiesData.find((option) => option.city.toLowerCase() === currentLocation.city.toLowerCase())?.state;
+  const currentCityLabel = [currentLocation.city, displayedState].filter(Boolean).join(', ');
 
   return (
-    <View style={styles.screen}>
+    <FloralCanvas style={styles.screen}>
       {/* ──── HEADER ──── */}
       <View style={styles.header}>
         <View style={styles.topRow}>
           <View>
-            <Text style={styles.headerTitle}>Explore Marketplace</Text>
+            <Text accessibilityRole="header" style={styles.headerTitle}>Discover vendors</Text>
             <Text style={styles.headerSubtitle}>
-              Discover verified services for every celebration.
+              Find the people and places for your celebration.
             </Text>
           </View>
 
@@ -467,11 +476,11 @@ export default function VendorsScreen() {
             accessibilityRole="button"
             accessibilityLabel="Change location city"
           >
-            <MapPin size={12} color="#D2AD6B" />
+            <MapPin size={12} color={legacyColorValues["palette-legacy-84966afa5b"]} />
             <Text style={styles.locationPillText} numberOfLines={1}>
               {currentCityLabel}
             </Text>
-            <ChevronDown size={12} color="#641E3D" />
+            <ChevronDown size={12} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
           </VellureButton>
         </View>
 
@@ -489,12 +498,12 @@ export default function VendorsScreen() {
 
           <VellureButton
             style={[styles.filterIconButton, activeFilterCount > 0 && styles.filterIconButtonActive]}
-            onPress={() => setShowFilterModal(true)}
+            onPress={() => { setDraftFilters(filters); setShowFilterModal(true); }}
             activeOpacity={0.8}
             accessibilityRole="button"
-            accessibilityLabel="Open filters modal"
+            accessibilityLabel="Open filters"
           >
-            <SlidersHorizontal size={16} color={activeFilterCount > 0 ? '#FFFFFF' : '#641E3D'} />
+            <SlidersHorizontal size={16} color={activeFilterCount > 0 ? legacyColorValues["palette-legacy-f2074b6cef"] : legacyColorValues["palette-legacy-6f46d9113a"]} />
             {activeFilterCount > 0 && (
               <View style={styles.filterCountBadge}>
                 <Text style={styles.filterCountText}>{activeFilterCount}</Text>
@@ -514,10 +523,10 @@ export default function VendorsScreen() {
               <VellureButton
                 key={i}
                 style={styles.suggestionChip}
-                onPress={() => setSearchQuery(sug)}
+                onPress={() => setSelectedCategory(QUICK_SEARCH_CATEGORIES[sug])}
                 activeOpacity={0.75}
               >
-                <Search size={10} color="#8A7A70" />
+                <Search size={10} color={legacyColorValues["palette-legacy-1e0d638989"]} />
                 <Text style={styles.suggestionChipText}>{sug}</Text>
               </VellureButton>
             ))}
@@ -528,7 +537,7 @@ export default function VendorsScreen() {
         {selectedEventType && (
           <View style={styles.activeEventBanner}>
             <View style={styles.activeEventLeft}>
-              <Sparkles size={13} color="#641E3D" />
+              <Sparkles size={13} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
               <Text style={styles.activeEventText}>
                 Filtered for <Text style={styles.activeEventBold}>{selectedEventType}</Text> services only
               </Text>
@@ -569,20 +578,19 @@ export default function VendorsScreen() {
         {/* ──── ACTIVE FILTER CHIPS ──── */}
         {activeFilterCount > 0 && (
           <View style={styles.activeFiltersRow}>
-            {filters.city !== 'all' && (
+            {(filters.minimumPrice != null || filters.maximumPrice != null) && (
               <View style={styles.activeFilterChip}>
-                <Text style={styles.activeFilterChipText}>{filters.city}</Text>
-                <VellureButton onPress={() => setFilters({ ...filters, city: 'all' })}>
-                  <X size={12} color="#641E3D" />
+                <Text style={styles.activeFilterChipText}>Price range</Text>
+                <VellureButton accessibilityLabel="Remove price range" onPress={() => setFilters((current) => ({ ...current, minimumPrice: undefined, maximumPrice: undefined }))}>
+                  <X size={12} color={colors.primary} />
                 </VellureButton>
               </View>
             )}
-
             {filters.verifiedOnly && (
               <View style={styles.activeFilterChip}>
                 <Text style={styles.activeFilterChipText}>Verified Only</Text>
-                <VellureButton onPress={() => setFilters({ ...filters, verifiedOnly: false })}>
-                  <X size={12} color="#641E3D" />
+                <VellureButton accessibilityLabel="Remove verified only filter" onPress={() => setFilters({ ...filters, verifiedOnly: false })}>
+                  <X size={12} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                 </VellureButton>
               </View>
             )}
@@ -590,8 +598,8 @@ export default function VendorsScreen() {
             {filters.minimumRating > 0 && (
               <View style={styles.activeFilterChip}>
                 <Text style={styles.activeFilterChipText}>{filters.minimumRating}+ Stars</Text>
-                <VellureButton onPress={() => setFilters({ ...filters, minimumRating: 0 })}>
-                  <X size={12} color="#641E3D" />
+                <VellureButton accessibilityLabel="Remove minimum rating filter" onPress={() => setFilters({ ...filters, minimumRating: 0 })}>
+                  <X size={12} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                 </VellureButton>
               </View>
             )}
@@ -599,8 +607,8 @@ export default function VendorsScreen() {
             {filters.sortBy !== 'recommended' && (
               <View style={styles.activeFilterChip}>
                 <Text style={styles.activeFilterChipText}>Sort: {filters.sortBy.replace('_', ' ')}</Text>
-                <VellureButton onPress={() => setFilters({ ...filters, sortBy: 'recommended' })}>
-                  <X size={12} color="#641E3D" />
+                <VellureButton accessibilityLabel="Remove sorting" onPress={() => setFilters({ ...filters, sortBy: 'recommended' })}>
+                  <X size={12} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
                 </VellureButton>
               </View>
             )}
@@ -614,7 +622,7 @@ export default function VendorsScreen() {
         {/* Result Count Line */}
         <View style={styles.resultCountBar}>
           <Text style={styles.resultCountText}>
-            {filteredVendors.length} marketplace listing{filteredVendors.length === 1 ? '' : 's'} found
+            {isLoading ? 'Loading vendors...' : loadError ? 'Vendor directory unavailable' : <>{filteredVendors.length} marketplace listing{filteredVendors.length === 1 ? '' : 's'} found</>}
           </Text>
         </View>
       </View>
@@ -622,14 +630,21 @@ export default function VendorsScreen() {
       {/* ──── MAIN RESULTS LIST ──── */}
       {isLoading ? (
         <View style={styles.centerLoading}>
-          <ActivityIndicator size="large" color="#641E3D" />
+          <ActivityIndicator size="large" color={legacyColorValues["palette-legacy-6f46d9113a"]} />
           <Text style={styles.loadingCopy}>Searching marketplace directory...</Text>
+        </View>
+      ) : loadError ? (
+        <View style={styles.centerLoading}>
+          <Text accessibilityRole="alert" style={styles.loadingCopy}>We couldn’t load vendors. Please try again.</Text>
+          <VellureButton variant="outline" style={{ marginTop: 10 }} onPress={() => void loadData(currentLocation.city)}>
+            <Text style={{ color: colors.primary }}>Try again</Text>
+          </VellureButton>
         </View>
       ) : filteredVendors.length === 0 ? (
         <ExploreEmptyState
           query={debouncedQuery}
-          categoryLabel={CATEGORY_MAP[selectedCategory]?.label}
-          city={filters.city}
+          categoryLabel={categoryMap[selectedCategory]?.label}
+          city={currentLocation.city}
           filterCount={activeFilterCount}
           suggestions={[
             { key: 'venue', label: 'Grand Venues' },
@@ -648,13 +663,17 @@ export default function VendorsScreen() {
           renderItem={({ item }) => (
             <VendorCard
               id={item.id}
-              businessName={item.businessName || item.name || 'Verified Partner'}
+              businessName={item.businessName || item.name || 'Vendor'}
+              sourceName={item.vendorName}
+              requestLabel={item.catalogueSource === 'local' ? 'Request' : undefined}
+              allowCustomPackage={item.catalogueSource !== 'local'}
+              onOpen={item.catalogueSource === 'local' ? () => openVendor(item.id, true) : undefined}
               category={item.category || 'Vendor'}
-              city={item.city || 'Patiala'}
+              city={item.city || currentLocation.city}
               locality={item.locality}
               serviceRadiusKm={item.serviceRadiusKm}
               cityTier={item.cityTier}
-              basePrice={item.basePrice}
+              basePrice={item.basePrice ?? item.priceNumeric}
               priceType={item.priceType}
               rating={item.rating}
               reviewsCount={item.reviewsCount || item.reviews}
@@ -663,13 +682,15 @@ export default function VendorsScreen() {
               capacityMin={item.capacityMin}
               capacityMax={item.capacityMax}
               portfolio={item.portfolio}
+              description={item.description}
               user={item.user}
               isSaved={savedIds.includes(item.id)}
               isComparing={compareIds.includes(item.id)}
               onToggleSave={handleToggleSave}
               onToggleCompare={handleToggleCompare}
               onEnquire={(vId) => {
-                setInquiryVendor(item);
+                if (item.catalogueSource === 'local') openVendor(item.id, true, true);
+                else setInquiryVendor(item);
               }}
             />
           )}
@@ -683,7 +704,7 @@ export default function VendorsScreen() {
           onEndReachedThreshold={0.5}
           ListFooterComponent={
             visibleCount < filteredVendors.length ? (
-              <ActivityIndicator size="small" color="#641E3D" style={{ marginVertical: 16 }} />
+              <ActivityIndicator size="small" color={legacyColorValues["palette-legacy-6f46d9113a"]} style={{ marginVertical: 16 }} />
             ) : filteredVendors.length > 0 ? (
               <View style={styles.endListBadge}>
                 <Text style={styles.endListText}>All matching partners shown</Text>
@@ -706,7 +727,7 @@ export default function VendorsScreen() {
               accessibilityLabel={`View custom package with ${customPackage.vendors.length} vendors`}
             >
               <View style={styles.floatingPackageIcon}>
-                <Package size={16} color="#F4D58D" />
+                <Package size={16} color={legacyColorValues["palette-legacy-9feaed5ab7"]} />
               </View>
               <View style={styles.floatingPackageCopy}>
                 <Text style={styles.floatingPackageTitle}>Custom Package Active</Text>
@@ -723,7 +744,7 @@ export default function VendorsScreen() {
                 activeOpacity={0.8}
                 accessibilityLabel="Dismiss custom package floating bar"
               >
-                <X size={14} color="#F4D58D" />
+                <X size={14} color={legacyColorValues["palette-legacy-9feaed5ab7"]} />
               </VellureButton>
             </VellureButton>
           </View>
@@ -731,7 +752,7 @@ export default function VendorsScreen() {
 
         {/* Floating Compare Tray */}
         <VendorCompareTray
-          count={compareIds.length}
+          count={comparableVendorsList.length}
           onCompare={() => setShowComparison(true)}
           onClear={() => {
             setCompareIds([]);
@@ -744,20 +765,20 @@ export default function VendorsScreen() {
         visible={showComparison}
         onClose={() => setShowComparison(false)}
         vendors={comparableVendorsList}
+        allowCustomPackage={!localVendorCatalogueEnabled()}
         onRemove={(id) => handleToggleCompare(id)}
         onViewVendor={(id) => {
           setShowComparison(false);
-          router.push(`/vendor/${id}`);
+          openVendor(id, Boolean(Object.values(allData).flat().find((item) => item.id === id)?.catalogueSource));
         }}
       />
 
       <ExploreFilterModal
         visible={showFilterModal}
-        filters={filters}
-        cities={citiesData.map((c) => c.city)}
-        onChange={(f) => setFilters(f)}
-        onApply={() => setShowFilterModal(false)}
-        onReset={() => setFilters(DEFAULT_FILTERS)}
+        filters={draftFilters}
+        onChange={setDraftFilters}
+        onApply={() => { setFilters(draftFilters); setVisibleCount(PAGE_SIZE); setShowFilterModal(false); }}
+        onReset={() => setDraftFilters(DEFAULT_FILTERS)}
         onClose={() => setShowFilterModal(false)}
       />
 
@@ -777,25 +798,25 @@ export default function VendorsScreen() {
           onClose={() => setInquiryVendor(null)}
           targetId={inquiryVendor.id}
           targetName={inquiryVendor.businessName || inquiryVendor.name || 'Partner'}
-          targetCategory={CATEGORY_MAP[selectedCategory]?.label || 'Partner'}
+          targetCategory={categoryMap[inquiryVendor.category || '']?.label || 'Vendor'}
           initialCity={inquiryVendor.city}
           initialBudget={inquiryVendor.basePrice}
         />
       )}
-    </View>
+    </FloralCanvas>
   );
 }
 
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: '#FDFBF7',
+    backgroundColor: colors.cream,
   },
   header: {
     paddingTop: 52,
-    backgroundColor: '#FDFBF7',
+    backgroundColor: designColors.clear,
     borderBottomWidth: 1,
-    borderBottomColor: '#FAF5EC',
+    borderBottomColor: legacyColorValues["palette-legacy-d2b004cafc"],
   },
   topRow: {
     flexDirection: 'row',
@@ -805,30 +826,26 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     gap: 8,
   },
-  headerTitle: {
-    color: '#641E3D',
-    fontSize: 22,
-    fontWeight: '900',
-  },
+  headerTitle: { color: colors.primary, fontFamily: typography.serif, fontSize: 28, lineHeight: 34 },
   headerSubtitle: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     marginTop: 1,
   },
   locationPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     paddingHorizontal: 8,
     paddingVertical: 5,
     borderRadius: 10,
     gap: 4,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     maxWidth: 140,
   },
   locationPillText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 10,
     fontWeight: '800',
     flexShrink: 1,
@@ -847,27 +864,27 @@ const styles = StyleSheet.create({
     width: 56,
     minHeight: 56,
     borderRadius: 18,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderWidth: 1,
-    borderColor: '#E8DCC8',
+    borderColor: legacyColorValues["palette-legacy-39ad944c8e"],
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
-    shadowColor: '#641E3D',
+    shadowColor: legacyColorValues["palette-legacy-6f46d9113a"],
     shadowOffset: { width: 0, height: 5 },
     shadowOpacity: 0.07,
     shadowRadius: 12,
     elevation: 3,
   },
   filterIconButtonActive: {
-    backgroundColor: '#641E3D',
-    borderColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
+    borderColor: legacyColorValues["palette-legacy-6f46d9113a"],
   },
   filterCountBadge: {
     position: 'absolute',
     top: -4,
     right: -4,
-    backgroundColor: '#D2AD6B',
+    backgroundColor: legacyColorValues["palette-legacy-84966afa5b"],
     width: 16,
     height: 16,
     borderRadius: 8,
@@ -875,7 +892,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   filterCountText: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 9,
     fontWeight: '900',
   },
@@ -887,16 +904,16 @@ const styles = StyleSheet.create({
   suggestionChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 8,
     gap: 4,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   suggestionChipText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 10,
     fontWeight: '600',
   },
@@ -909,35 +926,35 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 10,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
   },
   catChipActive: {
-    backgroundColor: '#641E3D',
-    borderColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
+    borderColor: legacyColorValues["palette-legacy-6f46d9113a"],
   },
   catChipText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '700',
   },
   catChipTextActive: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontWeight: '800',
   },
   activeEventBanner: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#FAF1E3',
+    backgroundColor: legacyColorValues["palette-legacy-de3794af84"],
     marginHorizontal: 20,
     marginBottom: 8,
     paddingHorizontal: 12,
     paddingVertical: 7,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#ECD8B5',
+    borderColor: legacyColorValues["palette-legacy-4646798648"],
   },
   activeEventLeft: {
     flexDirection: 'row',
@@ -946,22 +963,22 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   activeEventText: {
-    color: '#4A3B40',
+    color: legacyColorValues["palette-legacy-42cf60d488"],
     fontSize: 10.5,
     fontWeight: '600',
   },
   activeEventBold: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontWeight: '800',
   },
   clearEventBtn: {
     paddingHorizontal: 8,
     paddingVertical: 3.5,
-    backgroundColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
     borderRadius: 7,
   },
   clearEventBtnText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 9.5,
     fontWeight: '800',
   },
@@ -976,16 +993,16 @@ const styles = StyleSheet.create({
   activeFilterChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FAF1E3',
+    backgroundColor: legacyColorValues["palette-legacy-de3794af84"],
     paddingHorizontal: 8,
     paddingVertical: 3.5,
     borderRadius: 8,
     gap: 5,
     borderWidth: 1,
-    borderColor: '#ECD8B5',
+    borderColor: legacyColorValues["palette-legacy-4646798648"],
   },
   activeFilterChipText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 10,
     fontWeight: '800',
   },
@@ -994,7 +1011,7 @@ const styles = StyleSheet.create({
     paddingVertical: 3.5,
   },
   resetAllText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 10,
     fontWeight: '800',
     textDecorationLine: 'underline',
@@ -1004,7 +1021,7 @@ const styles = StyleSheet.create({
     paddingBottom: 8,
   },
   resultCountText: {
-    color: '#8A7A70',
+    color: legacyColorValues["palette-legacy-1e0d638989"],
     fontSize: 10,
     fontWeight: '800',
     textTransform: 'uppercase',
@@ -1022,7 +1039,7 @@ const styles = StyleSheet.create({
   },
   loadingCopy: {
     marginTop: 12,
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 13,
     fontWeight: '700',
   },
@@ -1031,7 +1048,7 @@ const styles = StyleSheet.create({
     paddingVertical: 18,
   },
   endListText: {
-    color: '#8A7A70',
+    color: legacyColorValues["palette-legacy-1e0d638989"],
     fontSize: 11,
     fontWeight: '600',
   },
@@ -1048,46 +1065,52 @@ const styles = StyleSheet.create({
   },
   floatingPackageBar: {
     width: '100%',
-    backgroundColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
     borderRadius: 18,
     paddingVertical: 10,
     paddingHorizontal: 12,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    shadowColor: '#3E1428',
+    shadowColor: legacyColorValues["palette-legacy-c06d184a81"],
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.22,
     shadowRadius: 12,
     elevation: 8,
     borderWidth: 1,
-    borderColor: 'rgba(244, 213, 141, 0.3)',
+    borderColor: legacyColorValues["palette-legacy-cf77080df1"],
   },
   floatingPackageIcon: {
     width: 34,
     height: 34,
     borderRadius: 10,
-    backgroundColor: 'rgba(255, 255, 255, 0.12)',
+    backgroundColor: legacyColorValues["palette-legacy-b749cc2591"],
     alignItems: 'center',
     justifyContent: 'center',
   },
   floatingPackageCopy: { flex: 1 },
-  floatingPackageTitle: { color: '#F4D58D', fontSize: 9.5, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.4 },
-  floatingPackageSubtitle: { color: '#FFFFFF', fontSize: 11.5, fontWeight: '800', marginTop: 1 },
+  floatingPackageTitle: { color: legacyColorValues["palette-legacy-9feaed5ab7"], fontSize: 9.5, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.4 },
+  floatingPackageSubtitle: { color: legacyColorValues["palette-legacy-f2074b6cef"], fontSize: 11.5, fontWeight: '800', marginTop: 1 },
   floatingPackageAction: {
-    backgroundColor: '#F4D58D',
+    backgroundColor: legacyColorValues["palette-legacy-9feaed5ab7"],
     paddingHorizontal: 9,
     paddingVertical: 5,
     borderRadius: 7,
   },
-  floatingPackageActionText: { color: '#2A121E', fontSize: 9.5, fontWeight: '900', textTransform: 'uppercase' },
+  floatingPackageActionText: { color: legacyColorValues["palette-legacy-dc73204e13"], fontSize: 9.5, fontWeight: '900', textTransform: 'uppercase' },
   floatingPackageCloseBtn: {
     width: 28,
     height: 28,
     borderRadius: 14,
-    backgroundColor: 'rgba(255, 255, 255, 0.14)',
+    backgroundColor: legacyColorValues["palette-legacy-eabbb4eda5"],
     alignItems: 'center',
     justifyContent: 'center',
     marginLeft: 2,
   },
 });
+
+
+
+
+
+

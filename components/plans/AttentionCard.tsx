@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React from 'react';
@@ -38,9 +39,9 @@ export function AttentionCard({ items, onActionPress }: AttentionCardProps) {
                 ]}
               >
                 {isUrgent ? (
-                  <Clock size={10} color="#B63A4A" />
+                  <Clock size={10} color={legacyColorValues["palette-legacy-79116b8f08"]} />
                 ) : (
-                  <AlertCircle size={10} color="#8A6A23" />
+                  <AlertCircle size={10} color={legacyColorValues["palette-legacy-33217be296"]} />
                 )}
                 <Text
                   style={[
@@ -74,7 +75,7 @@ export function AttentionCard({ items, onActionPress }: AttentionCardProps) {
                 accessibilityLabel={item.actionText}
               >
                 <Text style={styles.actionBtnText}>{item.actionText}</Text>
-                <ArrowRight size={12} color="#FFFFFF" />
+                <ArrowRight size={12} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
               </VellureButton>
             </View>
           </View>
@@ -90,7 +91,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   sectionTitle: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 12,
     fontWeight: '900',
     textTransform: 'uppercase',
@@ -98,25 +99,25 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   card: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 18,
     padding: 14,
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     marginBottom: 8,
-    shadowColor: '#641E3D',
+    shadowColor: legacyColorValues["palette-legacy-6f46d9113a"],
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.04,
     shadowRadius: 6,
     elevation: 2,
   },
   cardUrgent: {
-    borderColor: '#FCA5A5',
-    backgroundColor: '#FFF5F5',
+    borderColor: legacyColorValues["palette-legacy-42705fa9a6"],
+    backgroundColor: legacyColorValues["palette-legacy-58116effcb"],
   },
   cardAction: {
-    borderColor: '#ECD8B5',
-    backgroundColor: '#FAF5EC',
+    borderColor: legacyColorValues["palette-legacy-4646798648"],
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
   },
   topRow: {
     flexDirection: 'row',
@@ -127,43 +128,43 @@ const styles = StyleSheet.create({
   priorityPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FAF1E3',
+    backgroundColor: legacyColorValues["palette-legacy-de3794af84"],
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 6,
     gap: 4,
   },
   priorityUrgent: {
-    backgroundColor: '#FEE2E2',
+    backgroundColor: legacyColorValues["palette-legacy-4b54505300"],
   },
   priorityAction: {
-    backgroundColor: '#FAF1E3',
+    backgroundColor: legacyColorValues["palette-legacy-de3794af84"],
   },
   priorityText: {
-    color: '#8A6A23',
+    color: legacyColorValues["palette-legacy-33217be296"],
     fontSize: 9,
     fontWeight: '900',
     textTransform: 'uppercase',
   },
   priorityTextUrgent: {
-    color: '#B63A4A',
+    color: legacyColorValues["palette-legacy-79116b8f08"],
   },
   priorityTextAction: {
-    color: '#8A6A23',
+    color: legacyColorValues["palette-legacy-33217be296"],
   },
   planNameText: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 11,
     fontWeight: '700',
   },
   titleText: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 13,
     fontWeight: '900',
     marginBottom: 2,
   },
   issueText: {
-    color: '#5C4E53',
+    color: legacyColorValues["palette-legacy-0c7e85246e"],
     fontSize: 11,
     lineHeight: 16,
     marginBottom: 10,
@@ -174,24 +175,24 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   deadlineText: {
-    color: '#8A7A70',
+    color: legacyColorValues["palette-legacy-1e0d638989"],
     fontSize: 10,
     fontWeight: '600',
   },
   actionBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
     paddingHorizontal: 12,
     paddingVertical: 7,
     borderRadius: 10,
     gap: 4,
   },
   actionBtnUrgent: {
-    backgroundColor: '#B63A4A',
+    backgroundColor: legacyColorValues["palette-legacy-79116b8f08"],
   },
   actionBtnText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 11,
     fontWeight: '800',
   },

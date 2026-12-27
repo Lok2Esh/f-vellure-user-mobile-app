@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React from 'react';
@@ -26,7 +27,7 @@ export function ActiveEventSnapshotCard({
     return (
       <View style={styles.emptyCard}>
         <View style={styles.emptyIconWrap}>
-          <Sparkles size={20} color="#D2AD6B" />
+          <Sparkles size={20} color={legacyColorValues["palette-legacy-84966afa5b"]} />
         </View>
         <Text style={styles.emptyTitle}>Start Planning Something Memorable</Text>
         <Text style={styles.emptySub}>
@@ -39,7 +40,7 @@ export function ActiveEventSnapshotCard({
           accessibilityRole="button"
           accessibilityLabel="Start planning with AI"
         >
-          <Wand2 size={14} color="#FFFFFF" />
+          <Wand2 size={14} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
           <Text style={styles.emptyActionBtnText}>Plan with AI</Text>
         </VellureButton>
       </View>
@@ -53,7 +54,7 @@ export function ActiveEventSnapshotCard({
       {/* Top Badge & Progress */}
       <View style={styles.headerRow}>
         <View style={styles.liveBadge}>
-          <Sparkles size={11} color="#D2AD6B" />
+          <Sparkles size={11} color={legacyColorValues["palette-legacy-84966afa5b"]} />
           <Text style={styles.liveBadgeText}>Active Celebration</Text>
         </View>
         <Text style={styles.progressText}>{plan.completionPercentage}% Planned</Text>
@@ -63,15 +64,15 @@ export function ActiveEventSnapshotCard({
       <Text style={styles.titleText}>{plan.title}</Text>
       <View style={styles.metaRow}>
         <View style={styles.metaItem}>
-          <Calendar size={12} color="#D4C6CE" />
+          <Calendar size={12} color={legacyColorValues["palette-legacy-d835fa391d"]} />
           <Text style={styles.metaText}>{plan.date || 'Flexible Date'}</Text>
         </View>
         <View style={styles.metaItem}>
-          <Users size={12} color="#D4C6CE" />
+          <Users size={12} color={legacyColorValues["palette-legacy-d835fa391d"]} />
           <Text style={styles.metaText}>{plan.guestCount} Guests</Text>
         </View>
         <View style={styles.metaItem}>
-          <IndianRupee size={12} color="#D4C6CE" />
+          <IndianRupee size={12} color={legacyColorValues["palette-legacy-d835fa391d"]} />
           <Text style={styles.metaText}>{budgetLabel}</Text>
         </View>
       </View>
@@ -88,7 +89,7 @@ export function ActiveEventSnapshotCard({
 
       {/* Next Step Recommendation */}
       <View style={styles.nextStepBox}>
-        <CheckCircle2 size={13} color="#34D399" />
+        <CheckCircle2 size={13} color={legacyColorValues["palette-legacy-0f176030df"]} />
         <Text style={styles.nextStepText} numberOfLines={1}>
           Next: {plan.nextRecommendedStep}
         </Text>
@@ -114,7 +115,7 @@ export function ActiveEventSnapshotCard({
           accessibilityLabel="Resume planning with AI"
         >
           <Text style={styles.resumeBtnText}>Resume Plan</Text>
-          <ArrowRight size={13} color="#FFFFFF" />
+          <ArrowRight size={13} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
         </VellureButton>
       </View>
     </View>
@@ -123,13 +124,13 @@ export function ActiveEventSnapshotCard({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#2A121E',
+    backgroundColor: legacyColorValues["palette-legacy-dc73204e13"],
     borderRadius: 24,
     padding: 18,
     borderWidth: 1,
-    borderColor: '#4A2333',
+    borderColor: legacyColorValues["palette-legacy-b7845cc769"],
     marginBottom: 16,
-    shadowColor: '#2A121E',
+    shadowColor: legacyColorValues["palette-legacy-dc73204e13"],
     shadowOffset: { width: 0, height: 10 },
     shadowOpacity: 0.25,
     shadowRadius: 20,
@@ -144,28 +145,28 @@ const styles = StyleSheet.create({
   liveBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(210, 173, 107, 0.18)',
+    backgroundColor: legacyColorValues["palette-legacy-8950217e44"],
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 8,
     gap: 4,
     borderWidth: 1,
-    borderColor: 'rgba(210, 173, 107, 0.35)',
+    borderColor: legacyColorValues["palette-legacy-bd7b3f4582"],
   },
   liveBadgeText: {
-    color: '#F4D374',
+    color: legacyColorValues["palette-legacy-60277a0375"],
     fontSize: 9,
     fontWeight: '900',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
   progressText: {
-    color: '#34D399',
+    color: legacyColorValues["palette-legacy-0f176030df"],
     fontSize: 12,
     fontWeight: '900',
   },
   titleText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 18,
     fontWeight: '900',
     marginBottom: 6,
@@ -183,36 +184,36 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   metaText: {
-    color: '#D4C6CE',
+    color: legacyColorValues["palette-legacy-d835fa391d"],
     fontSize: 11,
     fontWeight: '600',
   },
   progressTrack: {
     height: 6,
-    backgroundColor: 'rgba(255, 255, 255, 0.12)',
+    backgroundColor: legacyColorValues["palette-legacy-b749cc2591"],
     borderRadius: 3,
     overflow: 'hidden',
     marginBottom: 12,
   },
   progressFill: {
     height: '100%',
-    backgroundColor: '#D2AD6B',
+    backgroundColor: legacyColorValues["palette-legacy-84966afa5b"],
     borderRadius: 3,
   },
   nextStepBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.07)',
+    backgroundColor: legacyColorValues["palette-legacy-4abb7e8c12"],
     borderRadius: 12,
     paddingHorizontal: 10,
     paddingVertical: 8,
     gap: 6,
     marginBottom: 14,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderColor: legacyColorValues["palette-legacy-d635c939da"],
   },
   nextStepText: {
-    color: '#F4ECEF',
+    color: legacyColorValues["palette-legacy-6696aa8fc5"],
     fontSize: 11,
     fontWeight: '700',
     flex: 1,
@@ -225,12 +226,12 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FAF1E3',
+    backgroundColor: legacyColorValues["palette-legacy-de3794af84"],
     paddingVertical: 10,
     borderRadius: 12,
   },
   detailsBtnText: {
-    color: '#641E3D',
+    color: legacyColorValues["palette-legacy-6f46d9113a"],
     fontSize: 12,
     fontWeight: '800',
   },
@@ -239,45 +240,45 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
     paddingVertical: 10,
     borderRadius: 12,
     gap: 6,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.2)',
+    borderColor: legacyColorValues["palette-legacy-2bfbe87360"],
   },
   resumeBtnText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 12,
     fontWeight: '800',
   },
   emptyCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 22,
     padding: 22,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#EFE3CF',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     marginBottom: 16,
   },
   emptyIconWrap: {
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: '#FAF2E4',
+    backgroundColor: legacyColorValues["palette-legacy-3410589f36"],
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 10,
   },
   emptyTitle: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 15,
     fontWeight: '900',
     marginBottom: 4,
     textAlign: 'center',
   },
   emptySub: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 12,
     lineHeight: 17,
     textAlign: 'center',
@@ -287,14 +288,14 @@ const styles = StyleSheet.create({
   emptyActionBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#641E3D',
+    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
     paddingHorizontal: 18,
     paddingVertical: 10,
     borderRadius: 12,
     gap: 6,
   },
   emptyActionBtnText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 12,
     fontWeight: '800',
   },

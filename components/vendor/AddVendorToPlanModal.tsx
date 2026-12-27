@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
 import React,
@@ -96,19 +97,19 @@ export function AddVendorToPlanModal({
         <View style={styles.sheet}>
           <View style={styles.header}>
             <View style={styles.headerCopy}>
-              <FolderHeart size={19} color="#641E3D" />
+              <FolderHeart size={19} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
               <View>
                 <Text style={styles.title}>Add to an event plan</Text>
                 <Text style={styles.subtitle} numberOfLines={1}>{vendorName}</Text>
               </View>
             </View>
             <VellureButton accessibilityLabel="Close plan selector" onPress={onClose} style={styles.closeButton}>
-              <X size={18} color="#641E3D" />
+              <X size={18} color={legacyColorValues["palette-legacy-6f46d9113a"]} />
             </VellureButton>
           </View>
 
           {loading ? (
-            <View style={styles.center}><ActivityIndicator color="#641E3D" /><Text style={styles.loadingText}>Loading your plans…</Text></View>
+            <View style={styles.center}><ActivityIndicator color={legacyColorValues["palette-legacy-6f46d9113a"]} /><Text style={styles.loadingText}>Loading your plans…</Text></View>
           ) : plans.length === 0 ? (
             <View style={styles.center}>
               <Text style={styles.emptyTitle}>Create a plan first</Text>
@@ -130,14 +131,14 @@ export function AddVendorToPlanModal({
                     <View style={styles.planCopy}>
                       <Text style={styles.planName}>{plan.name}</Text>
                       <View style={styles.metaRow}>
-                        <MapPin size={12} color="#D2AD6B" />
+                        <MapPin size={12} color={legacyColorValues["palette-legacy-84966afa5b"]} />
                         <Text style={styles.meta}>{plan.city}</Text>
-                        <CalendarDays size={12} color="#D2AD6B" />
+                        <CalendarDays size={12} color={legacyColorValues["palette-legacy-84966afa5b"]} />
                         <Text style={styles.meta}>{plan.eventDate || 'Flexible date'}</Text>
                       </View>
                       <Text style={styles.eventType}>{plan.eventType}</Text>
                     </View>
-                    {addingPlanId === plan.id ? <ActivityIndicator color="#641E3D" size="small" /> : added ? <CheckCircle2 size={22} color="#2F7D62" /> : <ChevronRight size={19} color="#641E3D" />}
+                    {addingPlanId === plan.id ? <ActivityIndicator color={legacyColorValues["palette-legacy-6f46d9113a"]} size="small" /> : added ? <CheckCircle2 size={22} color={legacyColorValues["palette-legacy-250529f8a9"]} /> : <ChevronRight size={19} color={legacyColorValues["palette-legacy-6f46d9113a"]} />}
                   </VellureButton>
                 );
               })}
@@ -151,24 +152,24 @@ export function AddVendorToPlanModal({
 }
 
 const styles = StyleSheet.create({
-  overlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(31,16,23,0.55)' },
-  sheet: { maxHeight: '72%', minHeight: 310, backgroundColor: '#FDFBF7', borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingBottom: 28 },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 20, borderBottomWidth: 1, borderBottomColor: '#E9DFD9' },
+  overlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: legacyColorValues["palette-legacy-dc4fdccf52"] },
+  sheet: { maxHeight: '72%', minHeight: 310, backgroundColor: legacyColorValues["palette-legacy-76b13c0c49"], borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingBottom: 28 },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 20, borderBottomWidth: 1, borderBottomColor: legacyColorValues["palette-legacy-607faa6d05"] },
   headerCopy: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10 },
-  title: { color: '#2D2025', fontSize: 17, fontWeight: '900' },
-  subtitle: { color: '#786B70', fontSize: 10, marginTop: 2, maxWidth: 260 },
-  closeButton: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center', backgroundColor: '#F3E9E3' },
+  title: { color: legacyColorValues["palette-legacy-9d46466d1d"], fontSize: 17, fontWeight: '900' },
+  subtitle: { color: legacyColorValues["palette-legacy-4d86977c9f"], fontSize: 10, marginTop: 2, maxWidth: 260 },
+  closeButton: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center', backgroundColor: legacyColorValues["palette-legacy-0a71816b6b"] },
   center: { flex: 1, minHeight: 220, alignItems: 'center', justifyContent: 'center', padding: 28 },
-  loadingText: { color: '#786B70', fontSize: 11, marginTop: 9 },
-  emptyTitle: { color: '#2D2025', fontSize: 16, fontWeight: '900' },
-  emptyCopy: { color: '#786B70', fontSize: 11, lineHeight: 17, textAlign: 'center', marginTop: 6 },
+  loadingText: { color: legacyColorValues["palette-legacy-4d86977c9f"], fontSize: 11, marginTop: 9 },
+  emptyTitle: { color: legacyColorValues["palette-legacy-9d46466d1d"], fontSize: 16, fontWeight: '900' },
+  emptyCopy: { color: legacyColorValues["palette-legacy-4d86977c9f"], fontSize: 11, lineHeight: 17, textAlign: 'center', marginTop: 6 },
   list: { padding: 18, gap: 10 },
-  planCard: { minHeight: 90, borderRadius: 18, borderWidth: 1, borderColor: '#E9DFD9', backgroundColor: '#FFFFFF', padding: 14, flexDirection: 'row', alignItems: 'center', gap: 12 },
-  planCardAdded: { borderColor: '#A5CDBE', backgroundColor: '#F3FBF7' },
+  planCard: { minHeight: 90, borderRadius: 18, borderWidth: 1, borderColor: legacyColorValues["palette-legacy-607faa6d05"], backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"], padding: 14, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  planCardAdded: { borderColor: legacyColorValues["palette-legacy-f280bc0d2e"], backgroundColor: legacyColorValues["palette-legacy-13920ffc8d"] },
   planCopy: { flex: 1 },
-  planName: { color: '#2D2025', fontSize: 14, fontWeight: '900' },
+  planName: { color: legacyColorValues["palette-legacy-9d46466d1d"], fontSize: 14, fontWeight: '900' },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 7 },
-  meta: { color: '#786B70', fontSize: 10, fontWeight: '700', marginRight: 4 },
-  eventType: { color: '#8A6A23', fontSize: 9, fontWeight: '900', textTransform: 'uppercase', marginTop: 6 },
-  error: { color: '#B63A4A', fontSize: 11, fontWeight: '700', textAlign: 'center', marginTop: 5 },
+  meta: { color: legacyColorValues["palette-legacy-4d86977c9f"], fontSize: 10, fontWeight: '700', marginRight: 4 },
+  eventType: { color: legacyColorValues["palette-legacy-33217be296"], fontSize: 9, fontWeight: '900', textTransform: 'uppercase', marginTop: 6 },
+  error: { color: legacyColorValues["palette-legacy-79116b8f08"], fontSize: 11, fontWeight: '700', textAlign: 'center', marginTop: 5 },
 });

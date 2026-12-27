@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../../design-system/colors.generated';
 import React from 'react';
 import { View, Image, StyleSheet } from 'react-native';
 import { X, Sparkles, MapPin } from 'lucide-react-native';
@@ -20,7 +21,7 @@ export function AiPackageHero({
   tagline,
   image,
   badge,
-  badgeColor = '#D2AD6B',
+  badgeColor = legacyColorValues["palette-legacy-84966afa5b"],
   city,
   onClose,
 }: AiPackageHeroProps) {
@@ -35,7 +36,7 @@ export function AiPackageHero({
         accessibilityRole="button"
         accessibilityLabel="Close package details"
       >
-        <X size={18} color="#FFFFFF" />
+        <X size={18} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
       </VellureButton>
 
       <View style={styles.heroBadgeRow}>
@@ -43,15 +44,15 @@ export function AiPackageHero({
           label={badge.toUpperCase()}
           tone="custom"
           customBgColor={badgeColor}
-          customTextColor="#FFFFFF"
+          customTextColor={legacyColorValues["palette-legacy-f2074b6cef"]}
           size="small"
-          icon={<Sparkles size={11} color="#FFFFFF" strokeWidth={2.5} />}
+          icon={<Sparkles size={11} color={legacyColorValues["palette-legacy-f2074b6cef"]} strokeWidth={2.5} />}
         />
         <VellureBadge
           label={city}
           tone="glass"
           size="small"
-          icon={<MapPin size={11} color="#FFFFFF" />}
+          icon={<MapPin size={11} color={legacyColorValues["palette-legacy-f2074b6cef"]} />}
         />
       </View>
 
@@ -82,14 +83,14 @@ const styles = StyleSheet.create({
   },
   heroGradient: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(26, 10, 18, 0.65)',
+    backgroundColor: legacyColorValues["palette-legacy-8d83462544"],
   },
   closeBtn: {
     alignSelf: 'flex-end',
     width: 34,
     height: 34,
     borderRadius: 17,
-    backgroundColor: 'rgba(0,0,0,0.45)',
+    backgroundColor: legacyColorValues["palette-legacy-554de51a1e"],
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -102,7 +103,7 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   heroTagline: {
-    color: '#EFE3CF',
+    color: legacyColorValues["palette-legacy-17c4bbd304"],
     marginTop: 2,
   },
 });

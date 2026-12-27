@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import React from 'react';
 import { Image, StyleSheet, Text, View, StyleProp, ViewStyle } from 'react-native';
 import { Camera, Images } from 'lucide-react-native';
@@ -31,7 +32,7 @@ export function ImageCollage({
     if (hideEmptyState) return null;
     return (
       <View style={[styles.empty, { height }, style]}>
-        <Camera size={26} color="#D2AD6B" />
+        <Camera size={26} color={legacyColorValues["palette-legacy-84966afa5b"]} />
         <Text style={styles.emptyTitle}>Photos coming soon</Text>
         <Text style={styles.emptyCopy}>This celebration does not have shared photos yet.</Text>
       </View>
@@ -54,7 +55,7 @@ export function ImageCollage({
         >
           <Image source={{ uri: images[0].uri }} style={styles.photo} resizeMode="cover" />
           <View style={styles.featureBadge}>
-            <Camera size={10} color="#FFFFFF" />
+            <Camera size={10} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
             <Text style={styles.featureBadgeText}>{featuredBadgeText}</Text>
           </View>
         </VellureButton>
@@ -74,7 +75,7 @@ export function ImageCollage({
         >
           <Image source={{ uri: images[0].uri }} style={styles.photo} resizeMode="cover" />
           <View style={styles.featureBadge}>
-            <Camera size={10} color="#FFFFFF" />
+            <Camera size={10} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
             <Text style={styles.featureBadgeText}>{featuredBadgeText}</Text>
           </View>
         </VellureButton>
@@ -87,7 +88,7 @@ export function ImageCollage({
         >
           <Image source={{ uri: images[1].uri }} style={styles.photo} resizeMode="cover" />
           <View style={styles.countBadge}>
-            <Images size={10} color="#FFFFFF" />
+            <Images size={10} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
             <Text style={styles.countBadgeText}>2 Photos</Text>
           </View>
         </VellureButton>
@@ -107,7 +108,7 @@ export function ImageCollage({
         >
           <Image source={{ uri: images[0].uri }} style={styles.photo} resizeMode="cover" />
           <View style={styles.featureBadge}>
-            <Camera size={10} color="#FFFFFF" />
+            <Camera size={10} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
             <Text style={styles.featureBadgeText}>{featuredBadgeText}</Text>
           </View>
         </VellureButton>
@@ -151,7 +152,7 @@ export function ImageCollage({
       >
         <Image source={{ uri: images[0].uri }} style={styles.photo} resizeMode="cover" />
         <View style={styles.featureBadge}>
-          <Camera size={10} color="#FFFFFF" />
+          <Camera size={10} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
           <Text style={styles.featureBadgeText}>{featuredBadgeText}</Text>
         </View>
       </VellureButton>
@@ -176,7 +177,7 @@ export function ImageCollage({
               <Image source={{ uri: image.uri }} style={styles.photo} resizeMode="cover" />
               {isLast && moreCount > 0 ? (
                 <View style={styles.moreOverlay}>
-                  <Images size={14} color="#FFFFFF" />
+                  <Images size={14} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
                   <Text style={styles.moreValue}>+{moreCount}</Text>
                   <Text style={styles.moreLabel}>photos</Text>
                 </View>
@@ -195,7 +196,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 4,
     overflow: 'hidden',
-    backgroundColor: '#EDE4D7',
+    backgroundColor: legacyColorValues["palette-legacy-d5b2944346"],
   },
   roundedAll: {
     borderRadius: 18,
@@ -209,22 +210,22 @@ const styles = StyleSheet.create({
   fullButton: {
     flex: 1,
     overflow: 'hidden',
-    backgroundColor: '#D9C9B6',
+    backgroundColor: legacyColorValues["palette-legacy-81b670c587"],
   },
   halfButton: {
     flex: 1,
     overflow: 'hidden',
-    backgroundColor: '#D9C9B6',
+    backgroundColor: legacyColorValues["palette-legacy-81b670c587"],
   },
   featureButton3: {
     flex: 1.45,
     overflow: 'hidden',
-    backgroundColor: '#D9C9B6',
+    backgroundColor: legacyColorValues["palette-legacy-81b670c587"],
   },
   featureButton4: {
     flex: 1.6,
     overflow: 'hidden',
-    backgroundColor: '#D9C9B6',
+    backgroundColor: legacyColorValues["palette-legacy-81b670c587"],
   },
   sideColumn: {
     flex: 1,
@@ -233,7 +234,7 @@ const styles = StyleSheet.create({
   smallButton: {
     flex: 1,
     overflow: 'hidden',
-    backgroundColor: '#D9C9B6',
+    backgroundColor: legacyColorValues["palette-legacy-81b670c587"],
   },
   photo: {
     width: '100%',
@@ -246,13 +247,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: 'rgba(42,18,30,0.85)',
+    backgroundColor: legacyColorValues["palette-legacy-4963e6f2a7"],
     borderRadius: 999,
     paddingHorizontal: 8,
     paddingVertical: 4,
   },
   featureBadgeText: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 8.5,
     fontWeight: '900',
     textTransform: 'uppercase',
@@ -265,7 +266,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: 'rgba(42,18,30,0.82)',
+    backgroundColor: legacyColorValues["palette-legacy-b8a2d8cc09"],
     borderRadius: 999,
     paddingHorizontal: 7,
     paddingVertical: 4,
@@ -274,13 +275,13 @@ const styles = StyleSheet.create({
     position: 'absolute',
     right: 6,
     bottom: 6,
-    backgroundColor: 'rgba(42,18,30,0.82)',
+    backgroundColor: legacyColorValues["palette-legacy-b8a2d8cc09"],
     borderRadius: 999,
     paddingHorizontal: 6,
     paddingVertical: 3,
   },
   countBadgeText: {
-    color: '#F4D58D',
+    color: legacyColorValues["palette-legacy-9feaed5ab7"],
     fontSize: 8,
     fontWeight: '900',
     textTransform: 'uppercase',
@@ -290,16 +291,16 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFillObject,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(35,13,24,0.78)',
+    backgroundColor: legacyColorValues["palette-legacy-15045f35ce"],
   },
   moreValue: {
     marginTop: 1,
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
     fontSize: 13,
     fontWeight: '900',
   },
   moreLabel: {
-    color: '#F4D58D',
+    color: legacyColorValues["palette-legacy-9feaed5ab7"],
     fontSize: 7.5,
     fontWeight: '800',
     textTransform: 'uppercase',
@@ -309,20 +310,20 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 18,
-    backgroundColor: '#FAF5EC',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
     borderWidth: 1,
-    borderColor: '#E8DCC8',
+    borderColor: legacyColorValues["palette-legacy-39ad944c8e"],
     padding: 16,
   },
   emptyTitle: {
     marginTop: 6,
-    color: '#3A202B',
+    color: legacyColorValues["palette-legacy-49b89cc311"],
     fontSize: 13,
     fontWeight: '900',
   },
   emptyCopy: {
     marginTop: 2,
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 10,
     textAlign: 'center',
     lineHeight: 14,

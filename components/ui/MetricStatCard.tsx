@@ -1,3 +1,4 @@
+import { legacyColorValues } from '../../design-system/colors.generated';
 import React from 'react';
 import { View, Text, StyleSheet, StyleProp, ViewStyle } from 'react-native';
 
@@ -68,50 +69,50 @@ export function MetricStatCard({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
     borderRadius: 16,
     padding: 12,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#EFE3CF',
-    shadowColor: '#641E3D',
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
+    shadowColor: legacyColorValues["palette-legacy-6f46d9113a"],
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.04,
     shadowRadius: 6,
     elevation: 2,
   },
   containerDark: {
-    backgroundColor: 'rgba(255, 255, 255, 0.06)',
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    backgroundColor: legacyColorValues["palette-legacy-3748776e48"],
+    borderColor: legacyColorValues["palette-legacy-d635c939da"],
     shadowColor: 'transparent',
   },
   containerGold: {
-    backgroundColor: 'rgba(210, 173, 107, 0.12)',
-    borderColor: 'rgba(210, 173, 107, 0.3)',
+    backgroundColor: legacyColorValues["palette-legacy-ff78adac35"],
+    borderColor: legacyColorValues["palette-legacy-7a82f3ddb9"],
     shadowColor: 'transparent',
   },
   containerLight: {
-    backgroundColor: '#FAF5EC',
-    borderColor: '#EFE3CF',
+    backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
+    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
     shadowColor: 'transparent',
   },
   iconWrap: {
     marginBottom: 4,
   },
   valueText: {
-    color: '#2D2025',
+    color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 16,
     fontWeight: '900',
   },
   valueTextDark: {
-    color: '#FFFFFF',
+    color: legacyColorValues["palette-legacy-f2074b6cef"],
   },
   valueTextGold: {
-    color: '#D2AD6B',
+    color: legacyColorValues["palette-legacy-84966afa5b"],
   },
   labelText: {
-    color: '#8A7A70',
+    color: legacyColorValues["palette-legacy-1e0d638989"],
     fontSize: 10,
     fontWeight: '700',
     textTransform: 'uppercase',
@@ -119,20 +120,20 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   labelTextDark: {
-    color: '#D4C6CE',
+    color: legacyColorValues["palette-legacy-d835fa391d"],
   },
   labelTextGold: {
-    color: '#8A6A23',
+    color: legacyColorValues["palette-legacy-33217be296"],
   },
   subtext: {
-    color: '#786B70',
+    color: legacyColorValues["palette-legacy-4d86977c9f"],
     fontSize: 9,
     marginTop: 2,
   },
   subtextDark: {
-    color: '#A08F7E',
+    color: legacyColorValues["palette-legacy-3226779c38"],
   },
   subtextGold: {
-    color: '#9A8F65',
+    color: legacyColorValues["palette-legacy-35ab5a08c3"],
   },
 });
