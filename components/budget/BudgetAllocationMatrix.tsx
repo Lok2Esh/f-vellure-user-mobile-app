@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
-import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
-import { colors, designColors, typography } from '../../constants/theme';
+import Svg, { Circle, G, Line, Text as SvgText } from 'react-native-svg';
+import { CalendarDays, Camera, ChevronDown, Flower2, IndianRupee, Mail, MapPin, Music, ShieldCheck, Utensils } from 'lucide-react-native';
+import { atelierColors as a, typography } from '../../constants/theme';
+import { VellureButton } from '../ui/VellureControls';
 
 export interface BudgetCategoryItem {
   id: string; name: string; amount: number; color: string; service?: string;
@@ -11,87 +13,135 @@ export interface BudgetAllocationMatrixProps {
   totalBudget: number; guestCount: number; categories: BudgetCategoryItem[]; reasoning?: string;
   aiGenerated?: boolean; provider?: 'ollama' | 'local-planner'; model?: string;
 }
-const rupees = new Intl.NumberFormat('en-IN', { style:'currency', currency:'INR', maximumFractionDigits:2, minimumFractionDigits:0 });
-const palette = [designColors['chart-venue'], designColors['chart-catering'], designColors['chart-decor'], colors.blush, colors.goldLight, colors.surfaceMuted];
-const TAU = 2 * Math.PI;
-const CX = 160, CY = 119, RADIUS = 99;
-const point = (angle: number, radius: number) => [CX + Math.cos(angle) * radius, CY + Math.sin(angle) * radius] as const;
-function wedge(start: number, end: number): string {
-  const [x,y] = point(start,RADIUS);
-  if (end-start >= TAU-1e-8) {
-    const [mx,my] = point(start+Math.PI,RADIUS);
-    return "M"+x+","+y+" A99,99 0 1 1 "+mx+","+my+" A99,99 0 1 1 "+x+","+y+" Z";
+const rupees = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2, minimumFractionDigits: 0 });
+const CX=180, CY=150;
+const point = (angle: number, radius: number) => ({ x: CX + Math.cos(angle)*radius, y: CY + Math.sin(angle)*radius });
+const OTHER = '__other__';
+const shortName = (name: string) => {
+  const compact = name.replace(/Decor & Lighting/i,'Décor').replace(/Sound & Lighting/i,'Sound').replace(/Attire & Makeup/i,'Attire').replace(/Live Music/i,'Music').replace(/Guest Transport/i,'Transport');
+  return compact.length > 11 ? compact.slice(0,10).trimEnd() + '…' : compact;
+};
+const iconFor = (service?: string) => {
+  switch(service){
+    case 'venue': return MapPin;
+    case 'catering': case 'cake': return Utensils;
+    case 'decor': return Flower2;
+    case 'photography': case 'videography': return Camera;
+    case 'live_music': case 'music': case 'entertainment': case 'sound_lighting': return Music;
+    case 'invitations': return Mail;
+    case 'buffer': case 'security': return ShieldCheck;
+    case 'planning': return CalendarDays;
+    default:return IndianRupee;
   }
-  const [ex,ey]=point(end,RADIUS);
-  return "M160,119 L"+x+","+y+" A99,99 0 "+(end-start>Math.PI?1:0)+" 1 "+ex+","+ey+" Z";
-}
+};
+
 export function BudgetAllocationMatrix({totalBudget, guestCount, categories, reasoning}: BudgetAllocationMatrixProps) {
-  const { fontScale } = useWindowDimensions();
+  const [expanded,setExpanded] = useState<string | null>(null);
+  const {fontScale} = useWindowDimensions();
+  useEffect(()=>{setExpanded(null)},[categories]);
   const clean=categories.filter(x=>Number.isFinite(x.amount)&&x.amount>0);
   const sum=clean.reduce((acc,x)=>acc+x.amount,0);
-  if (!clean.length || !Number.isFinite(sum)) return null;
+  if(!clean.length || !Number.isFinite(sum)) return null;
   const exact=clean.map((x,i)=>({i,percent:Math.floor(x.amount/sum*100), remainder:x.amount/sum*100%1}));
   const extra=100-exact.reduce((n,x)=>n+x.percent,0);
-  [...exact].sort((a,b)=>b.remainder-a.remainder||a.i-b.i).slice(0,extra).forEach(x=>{x.percent+=1});
-  let start=-Math.PI/2;
-  const data=clean.map((x,i)=>{
-    const span=x.amount/sum*TAU, end=start+span;
-    const path=wedge(start,end);
-    const [px,py]=point(start+span/2,RADIUS-1);
-    start=end;
-    return {...x,path,x:px,y:py,pct:exact[i].percent ? exact[i].percent+'%' : '<1%',left:px<CX,fill:/venue|hall|palace/i.test(x.name) ? palette[0] : /cater|food|cake/i.test(x.name) ? palette[1] : /decor|floral/i.test(x.name) ? palette[2] : /photo|video/i.test(x.name) ? palette[3] : palette[4+(i%2)]};
-  });
-  // Keep every percentage visible; use side callouts so narrow slices need no minimum width.
-  const callouts = [true,false].flatMap(left => {
-    const rows = data.filter(row=>row.left===left).sort((a,b)=>a.y-b.y);
-    const lower=16, upper=222, spacing=Math.min(18,(upper-lower)/Math.max(rows.length-1,1));
-    let previous=lower-spacing;
-    return rows.map((row,i)=>{
-      const y=Math.min(upper-spacing*(rows.length-i-1),Math.max(previous+spacing,row.y));
-      previous=y;
-      return {...row,labelY:y};
-    });
-  });
-  const difference = Math.round((totalBudget-sum)*100)/100;
-  return <View style={styles.panel}>
-    <Text style={styles.kicker}>PLANNING ESTIMATE</Text>
-    <Text accessibilityRole="header" style={styles.title}>Budget at a glance</Text>
-    <Text style={styles.note}>See where your money could go. Percentages are shares of the estimated total, not vendor quotes.</Text>
-    <View accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.wheel} testID="budget-radial-wheel">
-      <Svg width="100%" height="100%" viewBox="0 0 320 238">
-        {data.map((row,i)=><Path key={row.id+'-w-'+i} d={row.path} fill={row.fill} stroke={colors.cream} strokeWidth={1.5}/>)}
-        {fontScale < 1.5 && callouts.map((row,i)=><React.Fragment key={row.id+'-l-'+i}>
-          <Path d={'M'+row.x+','+row.y+' L'+(row.left?52:268)+','+row.labelY+' H'+(row.left?43:277)} stroke={colors.textSecondary} strokeWidth={0.8} fill={designColors.clear}/>
-          <Circle cx={row.x} cy={row.y} r={2} fill={colors.textSecondary}/>
-          <SvgText x={row.left?39:281} y={row.labelY+4} fill={colors.textPrimary} fontFamily={typography.medium} fontSize={12} textAnchor={row.left?'end':'start'}>{row.pct}</SvgText>
-        </React.Fragment>)}
-        <Circle cx={CX} cy={CY} r={17} fill={colors.cream}/>
-        <Path d="M160 129v-21m0 9q-10 0-10-9 9 0 10 9m0 6q9 0 10-9-9 1-10 9" stroke={colors.primary} strokeWidth={1.3} fill={designColors.clear}/>
-      </Svg>
+  [...exact].sort((x,y)=>y.remainder-x.remainder||x.i-y.i).slice(0,extra).forEach(x=>{x.percent+=1});
+  const data=clean.map((x,i)=>({...x,percent:exact[i].percent,key:x.id+'-'+i})).sort((x,y)=>y.amount-x.amount);
+  const chartRows = data.length > 8 ? [...data.slice(0,7), {
+    ...data[7],name:'Other services',key:OTHER,amount:data.slice(7).reduce((n,x)=>n+x.amount,0),
+    percent:data.slice(7).reduce((n,x)=>n+x.percent,0)
+  }] : data;
+  const maxAmount=Math.max(...chartRows.map(x=>x.amount),1);
+  const selected=data.find(x=>x.key===expanded);
+  const difference=Math.round((totalBudget-sum)*100)/100;
+  const percentLabel=(pct:number)=>pct ? pct+'%' : '<1%';
+  const toggle=(key:string)=>setExpanded(current=>current===key?null:key);
+  return <View style={styles.wrapper}>
+    <View style={styles.panel}>
+      <View style={styles.panelHead}>
+        <View style={styles.headingGroup}>
+          <Text accessibilityRole="header" style={styles.title}>Budget map</Text>
+          <Text style={styles.note}>Explore where your planned budget goes.</Text>
+        </View>
+        <View style={styles.totalPill}><Text style={styles.pillText}>{rupees.format(totalBudget)}</Text></View>
+      </View>
+      <View accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" testID="budget-radial-wheel" style={styles.wheel}>
+        <Svg width="100%" height="100%" viewBox="0 0 360 300">
+          {[53,76,99].map(r=><Circle key={r} cx={CX} cy={CY} r={r} fill="none" stroke={a.line} strokeWidth={1} strokeDasharray="2 5"/>)}
+          {chartRows.map((row,i)=>{
+            const angle=i/chartRows.length*Math.PI*2-Math.PI/2;
+            const left=Math.cos(angle)<-.1, center=Math.abs(Math.cos(angle))<.1;
+            const label=point(angle,118), x=center?CX:left?39:321;
+            const y=label.y-4;
+            const active=Math.max(1,Math.round(row.amount/maxAmount*9));
+            const color=i===0?a.accent:a.muted;
+            return <G key={row.key} onPress={()=>toggle(row.key)}>
+              {Array.from({length:9},(_,j)=>{const p1=point(angle,49+j*5.8),p2=point(angle,52.4+j*5.8);return <Line key={j} x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke={j<active?color:a.line} strokeWidth={expanded===row.key?11:8} strokeLinecap="butt"/>})}
+              {fontScale<1.5 && <>
+                <SvgText x={x} y={y} fill={a.ink} fontFamily={typography.medium} fontSize={12} textAnchor="middle">{shortName(row.name)}</SvgText>
+                <SvgText x={x} y={y+14} fill={a.accent} fontFamily={typography.medium} fontSize={14} textAnchor="middle">{percentLabel(row.percent)}</SvgText>
+              </>}
+            </G>
+          })}
+          <Circle cx={CX} cy={CY} r={43} fill={a.surface} stroke={a.line} strokeWidth={1}/>
+          <SvgText x={CX} y={CY-12} fill={a.muted} fontSize={8} textAnchor="middle" fontFamily={typography.medium}>PLANNED TOTAL</SvgText>
+          <SvgText x={CX} y={CY+5} fill={a.accent} fontSize={rupees.format(sum).length>10?10:13} textAnchor="middle" fontFamily={typography.medium}>{rupees.format(sum)}</SvgText>
+          <SvgText x={CX} y={CY+18} fill={a.muted} fontSize={8} textAnchor="middle">100% allocated</SvgText>
+        </Svg>
+      </View>
+      <View style={styles.insight}><IndianRupee size={16} color={a.accent}/><Text style={styles.insightText}>{data[0].name} has the largest planned share at {percentLabel(data[0].percent)}.</Text></View>
+      {chartRows.some(x=>x.key===OTHER) ? <Text style={styles.note}>The smallest allocations are grouped as Other services on the map. Every category is listed below.</Text>:null}
+      {expanded===OTHER ? <Text style={styles.note}>Other services: {data.slice(7).map(x=>x.name).join(', ')}</Text>:null}
+      {selected ? <Text style={styles.selected}>{selected.name} · {rupees.format(selected.amount)} · {percentLabel(selected.percent)}</Text>:null}
+      {difference!==0 ? <Text style={styles.note}>{rupees.format(Math.abs(difference))}{difference>0?' under budget':' over budget'}</Text>:null}
+      {!!guestCount && <Text style={styles.note}>{rupees.format(sum/guestCount)} per guest · Estimates, not vendor quotes.</Text>}
     </View>
-    {data.map((row,i)=><View key={row.id+'-r-'+i} style={styles.line}>
-      <View style={[styles.dot,{backgroundColor:row.fill}]}/>
-      <Text style={styles.name}>{row.name}</Text>
-      <Text style={styles.share}>{row.pct}</Text>
-      <Text style={styles.amount}>{rupees.format(row.amount)}</Text>
+    <View style={styles.listHeader}>
+      <Text accessibilityRole="header" style={styles.title}>Category breakdown</Text><Text style={styles.note}>Tap for details</Text>
+    </View>
+    {data.map((row,i)=><View style={[styles.category,expanded===row.key&&styles.categoryOpen]} key={row.key}>
+      <VellureButton accessibilityLabel={row.name+', '+rupees.format(row.amount)+', '+percentLabel(row.percent)} accessibilityState={{expanded:expanded===row.key}}
+        onPress={()=>toggle(row.key)} style={styles.row}>
+        <View style={[styles.iconBox,{backgroundColor:i===0?a.hero:a.background}]}>{React.createElement(iconFor(row.service),{size:15,color:a.accent})}</View>
+        <View style={styles.rowText}><Text style={styles.name}>{row.name}</Text><Text numberOfLines={1} style={styles.note}>{row.basis || 'Estimated service allocation'}</Text></View>
+        <View style={styles.price}><Text style={styles.amount}>{rupees.format(row.amount)}</Text><Text style={styles.note}>{percentLabel(row.percent)} of total</Text></View>
+        <ChevronDown size={15} color={a.muted} style={{transform:[{rotate:expanded===row.key?'180deg':'0deg'}]}}/>
+      </VellureButton>
+      {expanded===row.key && <View style={styles.detail}>
+        <Text style={styles.eyebrow}>Indicative service scope</Text>
+        <Text style={styles.detailText}>{row.basis || 'Specific inclusions and availability need a vendor quote.'}</Text>
+        {Number.isFinite(row.lowEstimate) && Number.isFinite(row.highEstimate) && <Text style={styles.note}>Indicative market range: {rupees.format(row.lowEstimate!)} – {rupees.format(row.highEstimate!)}</Text>}
+        <View style={styles.progress}><View style={[styles.bar,{width:(row.amount/sum*100)+'%' as `${number}%`}]} /></View>
+        <Text style={styles.note}>Final inclusions and prices depend on confirmed vendor quotes.</Text>
+      </View>}
     </View>)}
-    <View style={styles.summary}><Text style={styles.amount}>{rupees.format(sum)} estimated total</Text>
-      {difference !== 0 ? <Text style={styles.note}>{rupees.format(Math.abs(difference))}{difference>0?' under budget':' over budget'}</Text> : null}
-      {guestCount>0 ? <Text style={styles.note}>{rupees.format(sum/guestCount)} per guest</Text> : null}
-    </View>
-    {reasoning?<Text style={styles.note}>{reasoning}</Text>:null}
+    {reasoning ? <Text style={styles.note}>{reasoning}</Text>:null}
   </View>;
 }
 const styles=StyleSheet.create({
- panel:{marginHorizontal:20,marginBottom:16,gap:7,borderRadius:15,borderColor:colors.borderLight,borderWidth:1,backgroundColor:colors.surfaceCard,padding:15},
- kicker:{fontFamily:typography.medium,fontSize:10,letterSpacing:1.05,color:colors.primary},
- title:{fontFamily:typography.serif,fontSize:24,lineHeight:30,color:colors.primary},
- note:{fontFamily:typography.sans,fontSize:12,lineHeight:17,color:colors.textSecondary},
- wheel:{width:'100%',maxWidth:330,aspectRatio:320/238,alignSelf:'center'},
- line:{flexDirection:'row',gap:8,alignItems:'center',minHeight:37,paddingVertical:5,borderBottomWidth:1,borderColor:colors.borderLight},
- dot:{width:11,height:11,borderRadius:6},name:{flex:1,minWidth:0,fontFamily:typography.medium,fontSize:14,color:colors.textPrimary},
- share:{fontFamily:typography.medium,fontSize:13,color:colors.textSecondary,fontVariant:['tabular-nums']},
- amount:{fontFamily:typography.medium,fontSize:14,color:colors.primary,fontVariant:['tabular-nums']},
- summary:{gap:3,padding:10,marginTop:4,borderRadius:9,backgroundColor:colors.blushLight},
+  wrapper:{marginHorizontal:16,marginBottom:16,gap:8},
+  panel:{borderRadius:17,borderColor:a.line,borderWidth:1,backgroundColor:a.background,padding:13,gap:7},
+  panelHead:{flexDirection:'row',alignItems:'flex-start',justifyContent:'space-between',gap:8},
+  headingGroup:{flex:1,minWidth:0,gap:3},
+  title:{fontFamily:typography.medium,fontSize:17,lineHeight:23,color:a.ink},
+  note:{fontFamily:typography.sans,fontSize:11,lineHeight:16,color:a.muted},
+  totalPill:{backgroundColor:a.hero,paddingHorizontal:9,paddingVertical:6,borderRadius:9},
+  pillText:{fontFamily:typography.medium,fontSize:12,color:a.accent,fontVariant:['tabular-nums']},
+  wheel:{width:'100%',maxWidth:420,aspectRatio:360/300,alignSelf:'center'},
+  insight:{flexDirection:'row',alignItems:'center',gap:7,borderRadius:9,backgroundColor:a.hero,padding:10},
+  insightText:{flex:1,fontFamily:typography.medium,fontSize:12,lineHeight:17,color:a.accent},
+  selected:{fontFamily:typography.medium,fontSize:12,color:a.accent},
+  listHeader:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:6,marginTop:13,marginBottom:3},
+  category:{borderRadius:12,borderColor:a.line,borderWidth:1,borderLeftWidth:3,borderLeftColor:a.accent,backgroundColor:a.surface,overflow:'hidden'},
+  categoryOpen:{borderColor:a.accent},
+  row:{minHeight:58,padding:9,flexDirection:'row',alignItems:'center',gap:7},
+  iconBox:{width:30,height:30,borderRadius:15,alignItems:'center',justifyContent:'center'},
+  rowText:{flex:1,minWidth:0,gap:2},
+  name:{fontFamily:typography.medium,fontSize:13,lineHeight:18,color:a.ink},
+  price:{alignItems:'flex-end',gap:2,maxWidth:'41%'},
+  amount:{fontFamily:typography.medium,fontSize:13,lineHeight:18,color:a.accent,fontVariant:['tabular-nums']},
+  detail:{borderTopWidth:1,borderColor:a.line,padding:12,gap:7},
+  eyebrow:{fontFamily:typography.medium,fontSize:11,color:a.accent,textTransform:'uppercase',letterSpacing:0.5},
+  detailText:{fontFamily:typography.sans,fontSize:13,lineHeight:19,color:a.ink},
+  progress:{height:4,borderRadius:2,backgroundColor:a.line,overflow:'hidden'},
+  bar:{height:4,backgroundColor:a.accent,borderRadius:2}
 });
-

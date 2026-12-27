@@ -1,6 +1,6 @@
 # UI Primitives & Shared Controls (`components/ui/`)
 
-Complete reference for all 33 files in `components/ui/`.
+Reference for shared UI primitives and components in `components/ui/`.
 
 > **Rule**: Reuse `VellureControls` (`VellureButton`, `VellureTextInput`, `VellureSwitch`, `VellureCheckbox`, `VellureFieldTrigger`), `VellureInputField`, `FormDropdown`, `CalendarModal`, `LuxuryLayout`, and `FloralCanvas` instead of creating raw controls per screen.
 
@@ -16,7 +16,7 @@ Re-exports everything from:
 ## Core Interactive Controls
 
 ### 1. `VellureControls.tsx`
-Low-level interactive primitives and accessibility wrappers.
+Low-level interactive primitives and accessibility wrappers. All customer controls share the global web focus treatment: no external focus outline or underline; focused input wrappers highlight their existing border with the shared muted Atelier token, preserving thickness. Borderless keyboard controls use mild brightness feedback. Native behavior, selected/checked/error states and intentional control borders are preserved; do not introduce per-screen external focus rings.
 - `VellureButtonVariant`: `'base' | 'solid' | 'text' | 'unstyled' | 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'`
 - `VellureButtonProps extends TouchableOpacityProps`: `{ variant?: VellureButtonVariant; fullWidth?: boolean; leadingIcon?: React.ReactNode; trailingIcon?: React.ReactNode }`
   - `VellureButton` (forwardRef): Defaults `activeOpacity = 0.78`, `accessibilityRole = 'button'`, `variant = style ? 'unstyled' : 'base'`, `minHeight: 44`, `borderRadius: 8`, merges `accessibilityState.disabled`.
@@ -56,7 +56,7 @@ Low-level interactive primitives and accessibility wrappers.
 - `VellureInputFieldProps extends TextInputProps`: `{ label?: string; icon?: React.ReactNode; rightAction?: React.ReactNode; error?: string; helperText?: string; isReadOnly?: boolean; onPress?: () => void; containerStyle?: StyleProp<ViewStyle>; inputStyle?: StyleProp<TextStyle>; variant?: 'default' | 'card' | 'filled' | 'minimal' }`
   - `VellureInputField`: Labeled input field with read-only / pressable wrapper mode.
 - `VellureSearchInputProps extends TextInputProps`: `{ onClear?: () => void; containerStyle?: StyleProp<ViewStyle>; size?: 'compact' | 'default' | 'large' }`
-  - `VellureSearchInput`: Search input with focus ring, `returnKeyType="search"`, and clear `X` button.
+  - `VellureSearchInput`: Search input with focused icon and existing border state (no additional outer ring), `returnKeyType="search"`, and clear `X` button.
 
 ### 7. `FormInput.tsx`
 - Re-exports `VellureInputField`, `VellureSearchInput`, and their prop types.
@@ -80,7 +80,7 @@ Low-level interactive primitives and accessibility wrappers.
 - `QUICK_SUGGESTIONS: AiSuggestion[]` (6 Patiala-anchored presets from ₹1.5L to ₹25L)
 - `AiSubmitPayload`: `{ prompt: string; eventType?: string; city?: string; guestCount?: number; budget?: number; budgetMin?: number; budgetMax?: number; theme?: string; services?: string[] }`
 - `ConversationalAiInput({ initialText = "", currentCity = "Patiala", onSubmit, onCustomize, busy, isReply })`:
-  - Renders optional `"Customize"` link button, multiline `VellureTextInput` (`maxLength={1000}`), and `"Send to planner"` solid button.
+  - Approved Petal prompt: rounded Atelier panel, multiline VellureTextInput (maxLength 1000), Customize and Start planning / Send reply buttons. Existing accessible label "Send to planner", busy/disabled behavior, initialText and AiSubmitPayload are retained. The Plan route restores the resolved brief to the composer after success; clarification and structured venue choices remain active.
 
 ---
 
@@ -120,11 +120,11 @@ Low-level interactive primitives and accessibility wrappers.
 ### 16. `CityPickerModal.tsx`
 - `CityEntry`: `{ city: string; state: string }`
 - `CityPickerModalProps` (internal): `{ visible: boolean; onClose: () => void; onSelect: (city: string) => void; cities: CityEntry[] }`
-- `CityPickerModal`: Bottom sheet modal grouping cities alphabetically by `state`, searchable by city or state via `VellureSearchInput`.
+- `CityPickerModal`: Fold modal grouping backend catalogue cities by `state`, searchable by city or state via `VellureSearchInput`.
 
 ### 17. `CelebrationTypePickerModal.tsx`
 - `CelebrationTypePickerModalProps`: `{ visible: boolean; onClose: () => void; onSelect: (celebrationType: string) => void; selectedType?: string; options?: readonly string[] }` (defaults to `EVENT_TYPE_OPTIONS`)
-- `CelebrationTypePickerModal`: Bottom sheet with search, 7 `POPULAR_QUICK_PICKS`, 5 `CELEBRATION_CATEGORIES` (`Weddings & Nuptials`, `Milestones & Birthdays`, `Spiritual & Traditional`, `Parties & Social`, `Corporate & Formal`), and custom celebration entry fallback.
+- `CelebrationTypePickerModal`: Searchable grouped modal populated from backend active celebrations, without custom entry.
 
 ### 18. `ConfirmationModal.tsx`
 - `ConfirmationModalIcon`: `'trash' | 'alert' | 'logout' | 'help' | 'info' | 'sparkles'`
@@ -197,3 +197,19 @@ Low-level interactive primitives and accessibility wrappers.
 
 ### 34. `DetailExperience.tsx`
 - `DetailExperience({ kind }: { kind: 'task' | 'guest' | 'booking' | 'payment' })`: Legacy static detail template used by `/task-detail` and `/guest-detail` (`/booking-detail` and `/payment-detail` now redirect to `/bookings`).
+
+### Shared date and city selection (mandatory for structured fields)
+- `VellureDateField.tsx`: controlled `label, value, onChange, containerStyle, allowClear` wrapper around `VellureInputField` and existing `CalendarModal`. A single read-only accessible button opens the calendar from the whole field (including icon and text); it never opens a keyboard or nests a separate icon button. Displays DD/MM/YYYY, accepts legacy day-first/ISO values, emits valid YYYY-MM-DD on selection, and optional clear is inside the calendar. Calendar opens to the selected date and allows selecting today's date when initially empty.
+- `VellureCityField.tsx`: controlled `label, value, onChange(city, state), containerStyle` wrapper over the existing Home `CityPickerModal` with backend city catalogue. Search is only a filter; select a listed city and matching state. The wrapper does not mutate global preferences or persist a form. The parent owns commit/save.
+- Reuse these components for structured event dates and supported city/location selections. Free text belongs only in genuinely free-form copy, address, search or AI chat. Keep city/date column minimum width zero and stack on narrow viewports. Focus feedback must be a subtle existing-border color change (no extra outline, underline, ring, border width change or inserted icon-only button).
+
+**Fold city picker (approved):** CityPickerModal is one centered, smoothly animated Atelier card with collapsible state groups, selected city indicator, and search that only filters known cities (all matching groups shown). No custom city can be added. VellureCityField passes its current value. VellureSearchInput supports opt-in compact Atelier appearance. VellureThemeField uses the approved Storyboard gallery with backend options and No preference; selection is optional and never arbitrary text.
+
+## API-driven structured field standard
+- CityPickerModal queries GET /catalog/cities each opening, groups returned city/state, searches only returned options, and passes city/state to parent. Empty search cannot create a city. VellureCityField is the reusable form trigger; Home header and vendor filter can use the same modal.
+- VellureDateField uses CalendarModal for full-field tap, accepts valid ISO, day-first and existing long English invitation dates. It displays DD/MM/YYYY and emits ISO dates. Calendar does not accept text input.
+- VellureCelebrationField wraps CelebrationTypePickerModal, fetching active backend celebration names/groups at open. No custom category creation from search. Use it for Plan, package, enquiry and other event forms.
+- VellureThemeField opens VellureThemeGallery; styles are fetched on every open from backend with id/name/description/details/images [{url,title,caption}]. Storyboard is the approved four-photo mobile layout (ThemeImageComposition contact); other designs remain review-only at local /theme-gallery-preview. Caption rows have stable heights and number, actual image title and detail. Typography, spacing, safe area and controls are mobile-first. The outer carousel keeps adjacent slides mounted and prefetches images before one continuous 280ms slide. Arrows and horizontal swipe loop; no autoplay. Tap on any current photo opens ThemeImageLightbox, which loops only photos within current theme and returns without modifying selection. Cancel and Close preserve form state, Select commits and No preference clears optional theme.
+- CatalogueState is shared loading/error/retry/empty state. No hardcoded business catalogue fallback. Frontend API base can be configured with EXPO_PUBLIC_CATALOG_API_URL; local web QA uses port 4100, Nest API is /api/v1/catalog. Backend is admin-managed; customer is read-only.
+
+VellureCelebrationField emits (label, categoryId). VellureThemeField requires the selected category ID; GET /catalog/styles?categoryId=... is filtered on the backend. Unknown/inactive celebration returns empty. Changing celebration clears old theme. Development comparison is the only unfiltered gallery preview.

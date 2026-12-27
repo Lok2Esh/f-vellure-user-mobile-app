@@ -1,3 +1,4 @@
+import { VellureCityField } from '../ui/VellureCityField';
 import { legacyColorValues } from '../../design-system/colors.generated';
 import React, { useState, useEffect } from 'react';
 import {
@@ -167,18 +168,13 @@ export function SavedLocationsModal({ visible, onClose }: SavedLocationsModalPro
                     placeholder="e.g. Wedding Palace / In-laws Home"
                   />
 
-                  <VellureInputField
-                    label="City"
-                    value={newCity}
-                    onChangeText={setNewCity}
-                    placeholder="e.g. Chandigarh, Jaipur"
-                  />
+                  <VellureCityField label="City" value={newCity} onChange={(city, region) => { setNewCity(city); setNewState(region); }} />
 
                   <VellureInputField
                     label="State"
                     value={newState}
-                    onChangeText={setNewState}
-                    placeholder="e.g. Punjab, Rajasthan"
+                    isReadOnly
+                    placeholder="Select a city first"
                   />
 
                   <View style={styles.addActionsRow}>

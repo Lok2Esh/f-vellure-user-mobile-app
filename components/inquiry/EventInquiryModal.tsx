@@ -1,3 +1,6 @@
+import { VellureCelebrationField } from '../ui/VellureCelebrationField';
+import { VellureDateField } from '../ui/VellureDateField';
+import { VellureCityField } from '../ui/VellureCityField';
 import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
@@ -84,9 +87,7 @@ export function EventInquiryModal({
     setGuestCount(initialGuestCount ? String(initialGuestCount) : '');
     fetchCustomerProfile()
       .then((profile) => {
-        setUserName(profile.fullName || '');
-        setUserPhone(profile.phone || '');
-        setUserEmail(profile.email || '');
+        if (profile.id !== 'guest_user') { setUserName(profile.fullName || ''); setUserPhone(profile.phoneVerified ? (profile.phone || '') : ''); setUserEmail(profile.emailVerified ? (profile.email || '') : ''); }
         if (!initialCity) setCity(profile.primaryCity || '');
       })
       .catch(() => undefined);
@@ -99,29 +100,21 @@ export function EventInquiryModal({
     onClose();
   };
 
-  const handleReview = () => {
-    if (!userName.trim() || !userPhone.trim()) {
-      setErrorMessage('Please enter your full name and contact phone number.');
-      return;
-    }
-    if (!city.trim()) {
-      setErrorMessage('Please enter the event city.');
-      return;
-    }
-    setErrorMessage('');
-    setIsReviewing(true);
+  const validate = () => {
+    if (!userName.trim() || !/^[+0-9 ()-]+$/.test(userPhone.trim()) || !/^\d{10,15}$/.test(userPhone.replace(/\D/g,''))) return 'Enter your name and a valid contact phone number.';
+    if (userEmail.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(userEmail.trim())) return 'Enter a valid email address, or leave it blank.';
+    if (!city.trim() || !eventType) return 'Choose a supported celebration and city.';
+    if (guestCount.trim() && (!/^\d+$/.test(guestCount.trim()) || Number(guestCount)<=0 || !Number.isSafeInteger(Number(guestCount)))) return 'Enter a positive whole guest count.';
+    const cleanBudget=budget.replace(/[,\s]/g,'');
+    if (budget.trim() && (!/^\d+$/.test(cleanBudget) || Number(cleanBudget)<=0 || !Number.isSafeInteger(Number(cleanBudget)))) return 'Enter a valid positive budget.';
+    return '';
   };
-
+  const handleReview = () => {
+    const issue=validate();if(issue){setErrorMessage(issue);return;}
+    setErrorMessage('');setIsReviewing(true);
+  };
   const handleSubmit = async () => {
-    if (!userName.trim()) {
-      setErrorMessage('Please enter your full name');
-      return;
-    }
-    if (!userPhone.trim()) {
-      setErrorMessage('Please enter your contact phone number');
-      return;
-    }
-
+    const issue=validate();if(issue){setErrorMessage(issue);return;}
     setErrorMessage('');
     setIsSubmitting(true);
 
@@ -133,9 +126,9 @@ export function EventInquiryModal({
         isPackage,
         eventType,
         eventDate,
-        guestCount: parseInt(guestCount, 10) || 0,
+        guestCount: guestCount.trim() ? Number(guestCount) : 0,
         city,
-        estimatedBudget: parseInt(budget, 10) || 0,
+        estimatedBudget: budget.trim() ? Number(budget.replace(/[,\s]/g,'')) : 0,
         specialNotes: notes,
         userName,
         userPhone,
@@ -243,40 +236,12 @@ export function EventInquiryModal({
               contentContainerStyle={styles.scrollForm}
               keyboardShouldPersistTaps="handled"
             >
-              {/* Event Type Selector */}
-              <Text style={styles.fieldLabel}>Event Type</Text>
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.chipsContainer}
-              >
-                {EVENT_TYPES.map((type) => {
-                  const isSelected = eventType === type;
-                  return (
-                    <VellureButton
-                      key={type}
-                      onPress={() => setEventType(type)}
-                      style={[styles.chip, isSelected && styles.chipActive]}
-                      activeOpacity={0.7}
-                    >
-                      <Text style={[styles.chipText, isSelected && styles.chipTextActive]}>
-                        {type}
-                      </Text>
-                    </VellureButton>
-                  );
-                })}
-              </ScrollView>
+              <VellureCelebrationField label="Event Type" value={eventType} onChange={setEventType} />
 
               {/* Event Date & Guest Count Row */}
               <View style={styles.rowInputs}>
                 <View style={styles.halfInput}>
-                  <VellureInputField
-                    label="Event Date"
-                    icon={<Calendar size={14} color={legacyColorValues["palette-legacy-84966afa5b"]} />}
-                    value={eventDate}
-                    onChangeText={setEventDate}
-                    placeholder="YYYY-MM-DD"
-                  />
+                  <VellureDateField label="Event Date" value={eventDate} onChange={setEventDate} />
                 </View>
 
                 <View style={styles.halfInput}>
@@ -294,13 +259,7 @@ export function EventInquiryModal({
               {/* City & Budget Row */}
               <View style={styles.rowInputs}>
                 <View style={styles.halfInput}>
-                  <VellureInputField
-                    label="Event City"
-                    icon={<MapPin size={14} color={legacyColorValues["palette-legacy-84966afa5b"]} />}
-                    value={city}
-                    onChangeText={setCity}
-                    placeholder="e.g. Patiala"
-                  />
+                  <VellureCityField label="Event City" value={city} onChange={setCity} />
                 </View>
 
                 <View style={styles.halfInput}>

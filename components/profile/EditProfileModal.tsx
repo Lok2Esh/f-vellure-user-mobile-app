@@ -1,3 +1,4 @@
+import { VellureCityField } from '../ui/VellureCityField';
 import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
@@ -135,14 +136,7 @@ export function EditProfileModal({
 
             <View style={styles.row}>
               <View style={{ flex: 1, marginRight: 8 }}>
-                <VellureInputField
-                  label="Primary City"
-              accessibilityLabel="Primary City"
-                  icon={<MapPin size={14} color={legacyColorValues["palette-legacy-84966afa5b"]} />}
-                  value={primaryCity}
-                  onChangeText={setPrimaryCity}
-                  placeholder="e.g. Patiala"
-                />
+                <VellureCityField label="Primary City" value={primaryCity} onChange={(city, region) => { setPrimaryCity(city); setState(region); }} />
               </View>
 
               <View style={{ flex: 1, marginLeft: 8 }}>
@@ -151,8 +145,8 @@ export function EditProfileModal({
               accessibilityLabel="State"
                   icon={<MapPin size={14} color={legacyColorValues["palette-legacy-84966afa5b"]} />}
                   value={state}
-                  onChangeText={setState}
-                  placeholder="e.g. Punjab"
+                  isReadOnly
+                  placeholder="Select a city first"
                 />
               </View>
             </View>

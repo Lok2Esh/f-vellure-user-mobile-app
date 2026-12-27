@@ -10,8 +10,8 @@ import {
   StyleSheet,
   Alert,
 } from 'react-native';
-import { ArrowRight, SlidersHorizontal } from 'lucide-react-native';
-import { colors, typography } from '../../constants/theme';
+import { Sparkles, SlidersHorizontal } from 'lucide-react-native';
+import { atelierColors as a, typography } from '../../constants/theme';
 
 export interface AiSuggestion {
   id: string;
@@ -116,24 +116,38 @@ export interface AiSubmitPayload {
 interface ConversationalAiInputProps { initialText?: string; currentCity?: string; onSubmit: (payload: AiSubmitPayload) => void; onCustomize?: () => void; busy?: boolean; isReply?: boolean; }
 export function ConversationalAiInput({initialText = "", currentCity = "Patiala", onSubmit, onCustomize, busy, isReply}: ConversationalAiInputProps) {
   const [prompt,setPrompt] = useState(initialText);
+  const [focused,setFocused] = useState(false);
   useEffect(() => { setPrompt(initialText); }, [initialText]);
   const disabled = Boolean(busy) || !prompt.trim();
-  return <View style={composer.wrap}>
-    {onCustomize ? <VellureButton accessibilityLabel="Customize your event" onPress={onCustomize} variant="text" style={composer.customize} leadingIcon={<SlidersHorizontal size={16} color={colors.primary}/>}>
-      <Text style={composer.link}>Customize</Text>
-    </VellureButton> : null}
+  return <View style={[composer.wrap, focused && composer.focused]}>
+    <View style={composer.labelRow}>
+      <View style={composer.labelIcon}><Sparkles size={16} color={a.accent}/></View>
+      <Text style={composer.label}>{isReply ? "A little more detail" : "What are we planning?"}</Text>
+    </View>
     <VellureTextInput value={prompt} onChangeText={setPrompt} accessibilityLabel="Message to planner" multiline
-      maxLength={1000} textAlignVertical="top" placeholder={isReply ? "Type your answer here…" : "e.g. A wedding in " + currentCity + " for 150 guests"}
-      placeholderTextColor={colors.textSecondary} style={[composer.input, isReply && composer.reply]}/>
-    <VellureButton accessibilityLabel="Send to planner" variant="solid" disabled={disabled} onPress={() => onSubmit({ prompt: prompt.trim() })}
-      style={composer.send} trailingIcon={<ArrowRight size={16} color={colors.textInverse}/>}>
-      <Text style={composer.sendText}>{busy ? "Planning..." : "Send to planner"}</Text>
-    </VellureButton>
+      maxLength={1000} textAlignVertical="top" placeholder={isReply ? "Type your answer here." : "Describe your celebration, city, guests and budget…"}
+      placeholderTextColor={a.muted} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} style={[composer.input, isReply && composer.reply]} />
+    <View style={composer.actions}>
+      {onCustomize ? <VellureButton accessibilityLabel="Customize your event" onPress={onCustomize} disabled={Boolean(busy)} style={composer.customize}>
+        <SlidersHorizontal size={15} color={a.accent}/><Text style={composer.link}>Customize</Text>
+      </VellureButton> : <View/>}
+      <VellureButton accessibilityLabel="Send to planner" disabled={disabled} onPress={() => onSubmit({ prompt: prompt.trim() })} style={composer.send}>
+        <Sparkles size={15} color={a.onAccent}/><Text style={composer.sendText}>{busy ? "Planning..." : isReply ? "Send reply" : "Start planning"}</Text>
+      </VellureButton>
+    </View>
   </View>;
 }
 const composer = StyleSheet.create({
-  wrap:{gap:11},customize:{alignSelf:"flex-end",flexDirection:"row",gap:7,paddingHorizontal:8},
-  link:{color:colors.primary,fontFamily:typography.medium,fontSize:13},
-  input:{minHeight:184,padding:15,backgroundColor:colors.surfaceCard,borderWidth:1,borderColor:colors.borderLight,borderRadius:14,fontFamily:typography.sans,fontSize:16,lineHeight:23,color:colors.textPrimary},
-  reply:{minHeight:105}, send:{minHeight:47,flexDirection:"row",gap:8},sendText:{fontFamily:typography.medium,fontSize:14,color:colors.textInverse},
+  wrap:{backgroundColor:a.surface,borderWidth:1,borderColor:a.line,borderRadius:22,padding:14,gap:9},
+  focused:{borderColor:a.focusBorder},
+  labelRow:{flexDirection:'row',alignItems:'center',gap:8},
+  labelIcon:{width:28,height:28,borderRadius:8,backgroundColor:a.hero,alignItems:'center',justifyContent:'center'},
+  label:{fontFamily:typography.medium,fontSize:13,color:a.accent},
+  input:{minHeight:104,paddingHorizontal:2,paddingVertical:3,fontFamily:typography.sans,fontSize:15,lineHeight:22,color:a.ink},
+  reply:{minHeight:82},
+  actions:{flexDirection:'row',justifyContent:'space-between',alignItems:'center',gap:8,borderTopWidth:1,borderColor:a.line,paddingTop:10,flexWrap:'wrap'},
+  customize:{backgroundColor:a.hero,flexDirection:'row',alignItems:'center',justifyContent:'center',gap:6,minHeight:44,paddingHorizontal:10,borderRadius:9},
+  link:{color:a.accent,fontFamily:typography.medium,fontSize:12},
+  send:{backgroundColor:a.accent,minHeight:44,flexDirection:'row',alignItems:'center',justifyContent:'center',gap:6,paddingHorizontal:12,borderRadius:9},
+  sendText:{fontFamily:typography.medium,fontSize:12,color:a.onAccent}
 });

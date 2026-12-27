@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import { CalendarDays, ChevronRight, Phone, X } from 'lucide-react-native';
+import { ChevronRight, Phone, X } from 'lucide-react-native';
 import { colors, typography } from '../../constants/theme';
 import type { ChatMessage, Listing, PlannerBrief, RequestStatus, ServiceRequest, WeddingFunctionId } from '../../../vellure-backend/local-pilot/models';
 import { customerPilot, errorText } from '../../services/marketplacePilot';
 import { VellureInputField } from '../ui/VellureInputField';
 import { functionNames, validEventDate as validDate, type WeddingItinerary } from './WeddingJourney';
 import { money, Note, PanelTitle, PilotButton, PilotCard, st } from './PilotControls';
-import { CalendarModal } from '../ui/CalendarModal';
+import { VellureDateField } from '../ui/VellureDateField';
 import { VellureButton } from '../ui/VellureControls';
 
 type Run = (task: () => Promise<void>) => void;
@@ -26,7 +26,6 @@ export function RequestForm({ listing, token, busy, run, onRequested, brief, wed
   initialFunction?: WeddingFunctionId | null;
 }) {
   const { width } = useWindowDimensions();
-  const [calendarOpen, setCalendarOpen] = useState(false);
   const eligible = wedding?.steps.filter((step) => listing.functionIds?.includes(step.id)) ?? [];
   const initial = eligible.find((step) => step.id === initialFunction) ?? (eligible.length === 1 ? eligible[0] : undefined);
   const [functionId, setFunction] = useState<WeddingFunctionId | undefined>(initial?.id);
@@ -46,20 +45,14 @@ export function RequestForm({ listing, token, busy, run, onRequested, brief, wed
     </> : null}
     <View style={[styles.fields, width >= 600 && styles.fieldsWide]}>
       <View style={width >= 600 && styles.field}>
-        <VellureInputField label="Event date (YYYY-MM-DD)" accessibilityLabel="Event date (YYYY-MM-DD)"
-          value={date} onChangeText={setDate} maxLength={10} placeholder="YYYY-MM-DD"
-          error={date.length === 10 && !validDate(date) ? 'Enter a valid calendar date.' : undefined}
-          rightAction={<VellureButton accessibilityLabel="Choose event date" style={styles.calendarButton} onPress={() => setCalendarOpen(true)}>
-            <CalendarDays color={colors.primary} size={19} strokeWidth={1.7} />
-          </VellureButton>} />
+        <VellureDateField label="Event date" value={date} onChange={setDate} />
       </View>
       <View style={width >= 600 && styles.field}>
         <VellureInputField label="Guests" accessibilityLabel="Guests" value={guests} onChangeText={setGuests}
           keyboardType="number-pad" maxLength={6} />
       </View>
     </View>
-    <CalendarModal visible={calendarOpen} currentDate={validDate(date) ? date : undefined} onClose={() => setCalendarOpen(false)}
-      onDateSelect={(next) => { setDate(next); setCalendarOpen(false); }} />
+
     <VellureInputField label="Note to vendor" accessibilityLabel="Note to vendor" value={note} onChangeText={setNote}
       placeholder="Optional details about your event" multiline maxLength={500} />
     <View style={styles.formFooter}>

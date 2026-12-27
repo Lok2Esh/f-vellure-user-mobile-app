@@ -1,3 +1,4 @@
+import { VellureDateField } from '../ui/VellureDateField';
 import { legacyColorValues } from '../../design-system/colors.generated';
 import React, { useState, useEffect } from 'react';
 import {
@@ -208,14 +209,7 @@ export function PackageAvailabilityBroadcastModal({
               </View>
 
               {/* Form inputs using Reusable VellureInputField */}
-              <VellureInputField
-                label="Celebration Date *"
-                icon={<Calendar size={14} color={legacyColorValues["palette-legacy-6f46d9113a"]} />}
-                value={eventDate}
-                onChangeText={setEventDate}
-                placeholder="e.g. 15 Nov 2025"
-                variant="filled"
-              />
+              <VellureDateField label="Celebration Date *" value={eventDate} onChange={setEventDate} />
 
               <VellureInputField
                 label="Your Full Name *"

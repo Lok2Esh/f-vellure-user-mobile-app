@@ -1,6 +1,7 @@
 export const legacyColorValues = {
   "palette-atelier-accent": "#9d4c4c",
   "palette-atelier-background": "#fbf8f1",
+  "palette-atelier-focus-border": "#c9a3a1",
   "palette-atelier-hero": "#f0e1d5",
   "palette-atelier-ink": "#302c27",
   "palette-atelier-line": "#e8e1d6",

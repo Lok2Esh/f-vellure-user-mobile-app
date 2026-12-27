@@ -1,3 +1,5 @@
+import { VellureDateField } from '../ui/VellureDateField';
+import { VellureCityField } from '../ui/VellureCityField';
 import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton } from "@/components/ui/VellureControls";
@@ -28,8 +30,8 @@ import { router } from 'expo-router';
 import { createNewPlan, EventPlan } from '../../services/api';
 import { colors } from '../../constants/theme';
 import { VellureInputField } from '../ui/VellureInputField';
-import { CelebrationTypePickerModal } from '../ui/CelebrationTypePickerModal';
-import { EVENT_TYPE_OPTIONS } from '../../constants/eventTypes';
+import { VellureCelebrationField } from '../ui/VellureCelebrationField';
+import { VellureThemeField } from '../ui/VellureThemeField';
 import { getDefaultServicesForCelebration } from '../../constants/plannerServices';
 
 interface NewPlanModalProps {
@@ -44,12 +46,12 @@ export function NewPlanModal({ visible, onClose, onPlanCreated }: NewPlanModalPr
   // Manual Form State
   const [name, setName] = useState('');
   const [eventType, setEventType] = useState('Wedding');
-  const [showTypePicker, setShowTypePicker] = useState(false);
+  const [categoryId,setCategoryId] = useState('wedding');
   const [city, setCity] = useState('Patiala');
   const [date, setDate] = useState('');
-  const [guestCount, setGuestCount] = useState('250');
-  const [budget, setBudget] = useState('1500000');
-  const [theme, setTheme] = useState('Grand & Royal');
+  const [guestCount, setGuestCount] = useState('');
+  const [budget, setBudget] = useState('');
+  const [theme, setTheme] = useState('');
   const [description, setDescription] = useState('');
   const [isCreating, setIsCreating] = useState(false);
 
@@ -64,10 +66,11 @@ export function NewPlanModal({ visible, onClose, onPlanCreated }: NewPlanModalPr
       return;
     }
 
+    const numericBudget = Number(budget.replace(/[,\s]/g, ''));
+    const numericGuests = Number(guestCount);
+    if (!/^\d+$/.test(budget.replace(/[,\s]/g, '')) || !/^\d+$/.test(guestCount.trim()) || numericBudget <= 0 || numericGuests <= 0 || !Number.isSafeInteger(numericBudget) || !Number.isSafeInteger(numericGuests)) { Alert.alert('Check event details', 'Enter a positive guest count and budget.'); return; }
     setIsCreating(true);
     try {
-      const numericBudget = parseInt(budget.replace(/[^0-9]/g, ''), 10) || 1500000;
-      const numericGuests = parseInt(guestCount.replace(/[^0-9]/g, ''), 10) || 200;
 
       const plan = await createNewPlan({
         name: name.trim(),
@@ -163,33 +166,15 @@ export function NewPlanModal({ visible, onClose, onPlanCreated }: NewPlanModalPr
                 placeholder="e.g. Royal Anand Karaj & Reception"
               />
 
-              <View style={{ marginBottom: 12 }}>
-                <VellureInputField
-                  label="Celebration Type"
-                  value={eventType}
-                  isReadOnly
-                  onPress={() => setShowTypePicker(true)}
-                  placeholder="Select Celebration Type"
-                />
-              </View>
+              <VellureCelebrationField value={eventType} onChange={(name,id)=>{setEventType(name);if(id!==categoryId){setCategoryId(id);setTheme('');}}} />
 
               <View style={styles.row}>
                 <View style={{ flex: 1, marginRight: 8 }}>
-                  <VellureInputField
-                    label="Host City"
-                    value={city}
-                    onChangeText={setCity}
-                    placeholder="e.g. Patiala"
-                  />
+                  <VellureCityField label="Host City" value={city} onChange={setCity} />
                 </View>
 
                 <View style={{ flex: 1, marginLeft: 8 }}>
-                  <VellureInputField
-                    label="Target Date (Optional)"
-                    value={date}
-                    onChangeText={setDate}
-                    placeholder="YYYY-MM-DD"
-                  />
+                  <VellureDateField label="Target Date (Optional)" value={date} onChange={setDate} allowClear />
                 </View>
               </View>
 
@@ -200,7 +185,7 @@ export function NewPlanModal({ visible, onClose, onPlanCreated }: NewPlanModalPr
                     value={guestCount}
                     onChangeText={setGuestCount}
                     keyboardType="number-pad"
-                    placeholder="250"
+                    placeholder="e.g. 250"
                   />
                 </View>
 
@@ -210,17 +195,12 @@ export function NewPlanModal({ visible, onClose, onPlanCreated }: NewPlanModalPr
                     value={budget}
                     onChangeText={setBudget}
                     keyboardType="number-pad"
-                    placeholder="1500000"
+                    placeholder="e.g. 1500000"
                   />
                 </View>
               </View>
 
-              <VellureInputField
-                label="Celebration Theme"
-                value={theme}
-                onChangeText={setTheme}
-                placeholder="e.g. Grand & Royal, Rustic Garden, Heritage"
-              />
+              <VellureThemeField value={theme} categoryId={categoryId} onChange={setTheme} label="Celebration Theme (optional)" />
 
               <VellureInputField
                 label="Special Notes / Priorities"
@@ -261,15 +241,6 @@ export function NewPlanModal({ visible, onClose, onPlanCreated }: NewPlanModalPr
         </View>
       </View>
 
-      <CelebrationTypePickerModal
-        visible={showTypePicker}
-        selectedType={eventType}
-        onClose={() => setShowTypePicker(false)}
-        onSelect={(selected) => {
-          setEventType(selected);
-          setShowTypePicker(false);
-        }}
-      />
     </Modal>
   );
 }

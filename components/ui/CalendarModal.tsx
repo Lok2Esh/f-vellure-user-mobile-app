@@ -14,13 +14,15 @@ interface CalendarModalProps {
   visible: boolean;
   currentDate?: string;
   onClose: () => void;
+  onClear?: () => void;
   onDateSelect: (dateString: string, formattedDate: string) => void;
 }
 
 export function CalendarModal({
   visible,
-  currentDate = new Date().toISOString().split('T')[0],
+  currentDate,
   onClose,
+  onClear,
   onDateSelect,
 }: CalendarModalProps) {
   const safeDate = currentDate || new Date().toISOString().split('T')[0];
@@ -31,6 +33,7 @@ export function CalendarModal({
         <View style={styles.modalCard}>
           <Text style={styles.modalTitle}>Select Event Date</Text>
           <Calendar
+            testID="vellure-calendar"
             current={safeDate}
             minDate={new Date().toISOString().split('T')[0]}
             onDayPress={(day: any) => {
@@ -62,17 +65,17 @@ export function CalendarModal({
               textMonthFontSize: 17,
               textDayHeaderFontSize: 11,
             }}
-            markedDates={{
+            markedDates={currentDate ? {
               [safeDate]: {
                 selected: true,
-                disableTouchEvent: true,
                 selectedColor: colors?.wine || legacyColorValues["palette-legacy-525a5710ca"],
                 selectedTextColor: legacyColorValues["palette-legacy-f2074b6cef"],
               },
-            }}
+            } : {}}
             style={styles.calendarStyle}
           />
 
+          {onClear && currentDate ? <VellureButton style={styles.cancelBtn} onPress={onClear} accessibilityLabel="Clear date"><Text style={styles.cancelBtnText}>Clear date</Text></VellureButton> : null}
           <VellureButton
             style={styles.cancelBtn}
             onPress={onClose}

@@ -1,3 +1,4 @@
+import { atelierColors } from '../../constants/theme';
 import { legacyColorValues } from '../../design-system/colors.generated';
 import {
   VellureButton,
@@ -40,8 +41,11 @@ export function VellureInputField({
   variant = 'default',
   multiline,
   numberOfLines,
+  onFocus,
+  onBlur,
   ...props
 }: VellureInputFieldProps) {
+  const [isFocused, setIsFocused] = useState(false);
   const isFilled = variant === 'filled';
   const isCard = variant === 'card';
   const isMinimal = variant === 'minimal';
@@ -62,6 +66,7 @@ export function VellureInputField({
           isCard && styles.inputBoxCard,
           isMinimal && styles.inputBoxMinimal,
           multiline && styles.inputBoxMultiline,
+          isFocused && styles.inputBoxFocused,
           Boolean(error) && styles.inputBoxError,
         ]}
       >
@@ -88,6 +93,8 @@ export function VellureInputField({
             selectionColor={legacyColorValues["palette-legacy-84966afa5b"]}
             multiline={multiline}
             numberOfLines={numberOfLines}
+            onFocus={(event) => { setIsFocused(true); onFocus?.(event); }}
+            onBlur={(event) => { setIsFocused(false); onBlur?.(event); }}
             {...props}
           />
         )}
@@ -100,11 +107,16 @@ export function VellureInputField({
     </View>
   );
 
-  if (onPress || isReadOnly) {
+  if (onPress) {
     return (
       <VellureButton
         activeOpacity={0.75}
         onPress={onPress}
+        onFocus={() => setIsFocused(true)}
+        onBlur={() => setIsFocused(false)}
+        onPressIn={() => setIsFocused(true)}
+        onPressOut={() => setIsFocused(false)}
+        accessibilityLabel={props.accessibilityLabel}
         style={[styles.touchableWrapper, containerStyle]}
       >
         {content}
@@ -119,6 +131,7 @@ export interface VellureSearchInputProps extends TextInputProps {
   onClear?: () => void;
   containerStyle?: StyleProp<ViewStyle>;
   size?: 'compact' | 'default' | 'large';
+  appearance?: 'default' | 'atelier';
 }
 
 export function VellureSearchInput({
@@ -128,6 +141,7 @@ export function VellureSearchInput({
   placeholder = 'Search...',
   containerStyle,
   size = 'default',
+  appearance = 'default',
   onFocus,
   onBlur,
   ...props
@@ -140,11 +154,12 @@ export function VellureSearchInput({
         styles.searchContainer,
         size === 'compact' && styles.searchContainerCompact,
         size === 'large' && styles.searchContainerLarge,
+        appearance === 'atelier' && styles.searchAtelier,
         isFocused && styles.searchContainerFocused,
         containerStyle,
       ]}
     >
-      <View style={[styles.searchIcon, isFocused && styles.searchIconFocused]}>
+      <View style={[styles.searchIcon, appearance === 'atelier' && styles.searchIconAtelier, isFocused && styles.searchIconFocused, isFocused && appearance === 'atelier' && styles.searchIconAtelierFocused]}>
         <Search size={16} color={isFocused ? legacyColorValues["palette-legacy-f2074b6cef"] : legacyColorValues["palette-legacy-6f46d9113a"]} strokeWidth={2.4} />
       </View>
       <VellureTextInput
@@ -184,10 +199,12 @@ export function VellureSearchInput({
 const styles = StyleSheet.create({
   fieldContainer: {
     width: '100%',
+    minWidth: 0,
     marginBottom: 8,
   },
   touchableWrapper: {
     width: '100%',
+    minWidth: 0,
   },
   labelRow: {
     flexDirection: 'row',
@@ -206,6 +223,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   inputBox: {
+    minWidth: 0,
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: legacyColorValues["palette-legacy-d2b004cafc"],
@@ -238,6 +256,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     minHeight: 64,
   },
+  inputBoxFocused: { borderColor: atelierColors.focusBorder },
   inputBoxError: {
     borderColor: legacyColorValues["palette-legacy-1a75dc9e39"],
     backgroundColor: legacyColorValues["palette-legacy-58116effcb"],
@@ -250,6 +269,7 @@ const styles = StyleSheet.create({
   },
   nativeInput: {
     flex: 1,
+    minWidth: 0,
     color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 13,
     fontWeight: '600',
@@ -264,6 +284,7 @@ const styles = StyleSheet.create({
   },
   readOnlyText: {
     flex: 1,
+    minWidth: 0,
     color: legacyColorValues["palette-legacy-9d46466d1d"],
     fontSize: 13,
     fontWeight: '600',
@@ -309,10 +330,11 @@ const styles = StyleSheet.create({
     minHeight: 56,
     borderRadius: 18,
   },
+  searchAtelier: { backgroundColor: atelierColors.background, borderColor: atelierColors.line, shadowOpacity: 0, elevation: 0, borderRadius: 10 },
+  searchIconAtelier: { backgroundColor: atelierColors.hero, width: 30, height: 30, borderRadius: 8 },
+  searchIconAtelierFocused: { backgroundColor: atelierColors.accent },
   searchContainerFocused: {
-    borderColor: legacyColorValues["palette-legacy-84966afa5b"],
-    borderWidth: 1.5,
-    shadowOpacity: 0.13,
+    borderColor: atelierColors.focusBorder,
   },
   searchIcon: {
     width: 36,

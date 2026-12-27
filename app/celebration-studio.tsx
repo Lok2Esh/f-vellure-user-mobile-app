@@ -1,3 +1,5 @@
+import { VellureCityField } from '../components/ui/VellureCityField';
+import { VellureDateField } from '../components/ui/VellureDateField';
 import { legacyColorValues } from '../design-system/colors.generated';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
@@ -550,9 +552,9 @@ export default function CelebrationStudioScreen() {
             <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.sheetContent}>
               {sheet === 'brief' ? <>
                 <Kicker text="Your celebration brief" color={theme.accent} /><Text style={styles.heroTitle}>Make it your own.</Text>
-                <Field label="City" value={draftCity} onChangeText={setDraftCity} />
+                <VellureCityField label="City" value={draftCity} onChange={setDraftCity} />
                 <View style={styles.fieldGrid}><Field label="Guests" value={draftGuests} onChangeText={setDraftGuests} keyboardType="numeric" /><Field label="Budget (₹)" value={draftBudget} onChangeText={setDraftBudget} keyboardType="numeric" /></View>
-                <Field label="Event date" value={draftDate} onChangeText={setDraftDate} placeholder="YYYY-MM-DD" />
+                <VellureDateField label="Event date" value={draftDate} onChange={setDraftDate} />
                 <Text style={styles.buildTitle}>Only include what you need</Text>
                 {serviceNames.map((name, index) => <Pressable key={name} onPress={() => setDraftServices((current) => current.map((item, itemIndex) => itemIndex === index ? !item : item))} style={styles.checkRow}><View style={[styles.checkbox, draftServices[index] && { backgroundColor: theme.accent, borderColor: theme.accent }]}>{draftServices[index] ? <Check size={14} color={legacyColorValues["palette-legacy-f2074b6cef"]} /> : null}</View><Text style={styles.bodyText}>{name}</Text></Pressable>)}
                 <PrimaryButton text="Update my packages" accent={theme.accent} onPress={applyBrief} />

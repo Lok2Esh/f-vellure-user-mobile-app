@@ -56,14 +56,14 @@ import {
 } from 'lucide-react-native';
 import { VellureButton } from '../components/ui/VellureControls';
 import { VellureInputField, VellureSearchInput } from '../components/ui/VellureInputField';
-import { FormDropdown } from '../components/ui/FormDropdown';
+import { VellureCelebrationField } from '../components/ui/VellureCelebrationField';
+import { VellureCityField } from '../components/ui/VellureCityField';
+import { VellureDateField } from '../components/ui/VellureDateField';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { PriceDisplay } from '../components/ui/PriceDisplay';
 import { VerifiedBadge } from '../components/ui/VerifiedBadge';
 import { RatingDisplay } from '../components/ui/RatingDisplay';
 import { ConfirmationModal } from '../components/ui/ConfirmationModal';
-import { CityPickerModal, CityEntry } from '../components/ui/CityPickerModal';
-import { CalendarModal } from '../components/ui/CalendarModal';
 import { EventInquiryModal } from '../components/inquiry/EventInquiryModal';
 import { PackageAvailabilityBroadcastModal } from '../components/inquiry/PackageAvailabilityBroadcastModal';
 import { getServiceMetadata } from '../constants/services';
@@ -105,31 +105,7 @@ type VendorChoiceItem = {
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const PAGE_PADDING = 18;
 
-const DEFAULT_CITIES: CityEntry[] = [
-  { city: 'Patiala', state: 'Punjab' },
-  { city: 'Chandigarh', state: 'Punjab' },
-  { city: 'Amritsar', state: 'Punjab' },
-  { city: 'Ludhiana', state: 'Punjab' },
-  { city: 'Delhi NCR', state: 'Delhi' },
-  { city: 'Gurgaon', state: 'Haryana' },
-  { city: 'Noida', state: 'Uttar Pradesh' },
-  { city: 'Jaipur', state: 'Rajasthan' },
-  { city: 'Udaipur', state: 'Rajasthan' },
-  { city: 'Mumbai', state: 'Maharashtra' },
-  { city: 'Pune', state: 'Maharashtra' },
-  { city: 'Bangalore', state: 'Karnataka' },
-];
 
-const EVENT_TYPES = [
-  'Grand Wedding',
-  'Sangeet Party',
-  'Evening Reception',
-  'Birthday Party',
-  'Engagement',
-  'Cocktail Gala',
-  'Anniversary',
-  'Housewarming',
-];
 
 const STANDARD_CATEGORIES = [
   { key: 'VENUE', label: 'Venue Partner', icon: Building2 },
@@ -152,8 +128,6 @@ export default function CustomPackageScreen() {
   const [broadcastModalVisible, setBroadcastModalVisible] = useState(false);
   const [switchModalVisible, setSwitchModalVisible] = useState(false);
   const [editSpecsModalVisible, setEditSpecsModalVisible] = useState(false);
-  const [showCityPicker, setShowCityPicker] = useState(false);
-  const [showDatePicker, setShowDatePicker] = useState(false);
   const [vendorSelectModalCategory, setVendorSelectModalCategory] = useState<string | null>(null);
   const [categoryVendors, setCategoryVendors] = useState<VendorChoiceItem[]>([]);
   const [loadingCategoryVendors, setLoadingCategoryVendors] = useState(false);
@@ -963,38 +937,10 @@ export default function CustomPackageScreen() {
                 variant="filled"
               />
 
-              <View style={{ marginBottom: 12 }}>
-                <FormDropdown
-                  label="Celebration Type"
-                  value={pkgEventType}
-                  options={EVENT_TYPES}
-                  onChange={setPkgEventType}
-                  placeholder="Select event type..."
-                />
-              </View>
-
+              <VellureCelebrationField value={pkgEventType} onChange={setPkgEventType} />
               <View style={styles.formRow}>
-                <VellureInputField
-                  label="Host City"
-                  icon={<MapPin size={13} color={legacyColorValues["palette-legacy-84966afa5b"]} />}
-                  value={pkgCity}
-                  isReadOnly
-                  onPress={() => setShowCityPicker(true)}
-                  placeholder="Select City"
-                  variant="filled"
-                  containerStyle={{ flex: 1 }}
-                />
-
-                <VellureInputField
-                  label="Celebration Date"
-                  icon={<Calendar size={13} color={legacyColorValues["palette-legacy-84966afa5b"]} />}
-                  value={pkgDate || 'Select Date'}
-                  isReadOnly
-                  onPress={() => setShowDatePicker(true)}
-                  placeholder="Select Date"
-                  variant="filled"
-                  containerStyle={{ flex: 1 }}
-                />
+                <VellureCityField label="Host City" value={pkgCity} onChange={setPkgCity} containerStyle={{flex:1,minWidth:0}} />
+                <VellureDateField label="Celebration Date" value={pkgDate} onChange={setPkgDate} containerStyle={{flex:1,minWidth:0}} />
               </View>
 
               <View style={styles.formRow}>
@@ -1003,7 +949,7 @@ export default function CustomPackageScreen() {
                   value={pkgGuests}
                   onChangeText={setPkgGuests}
                   keyboardType="numeric"
-                  placeholder="300"
+                  placeholder="e.g. 300"
                   variant="filled"
                   containerStyle={{ flex: 1 }}
                 />
@@ -1435,26 +1381,8 @@ export default function CustomPackageScreen() {
       </Modal>
 
       {/* 🏙️ City Picker Modal */}
-      <CityPickerModal
-        visible={showCityPicker}
-        cities={DEFAULT_CITIES}
-        onClose={() => setShowCityPicker(false)}
-        onSelect={(city) => {
-          setPkgCity(city);
-          setShowCityPicker(false);
-        }}
-      />
 
       {/* 📅 Date Picker Modal */}
-      <CalendarModal
-        visible={showDatePicker}
-        currentDate={pkgDate}
-        onClose={() => setShowDatePicker(false)}
-        onDateSelect={(_rawDate, formattedDate) => {
-          setPkgDate(formattedDate);
-          setShowDatePicker(false);
-        }}
-      />
 
       {/* ⚠️ Reusable Confirmation Dialog */}
       <ConfirmationModal

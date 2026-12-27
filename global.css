@@ -8,6 +8,7 @@
   --palette-atelier-accent: #9d4c4c;
   --palette-atelier-sage: #687a51;
   --palette-atelier-line: #e8e1d6;
+  --palette-atelier-focus-border: #c9a3a1;
   --palette-atelier-hero: #f0e1d5;
   --palette-atelier-on-accent: #ffffff;
   --palette-ivory: #fcf7f0;
@@ -531,7 +532,7 @@
 .vellure-button[data-variant="text"] { color: var(--color-accent); }
 .vellure-button:hover:not(:disabled):not([data-variant="solid"]) { background: var(--color-accent-soft); }
 .vellure-button[data-variant="solid"]:hover:not(:disabled) { filter: brightness(.93); }
-.vellure-button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
 .vellure-button:disabled { opacity: .55; cursor: default; }
 .vellure-button[data-icon-only] { padding-inline: .45rem; }
 .vellure-button-icon { display: inline-flex; align-items: center; flex: none; }
@@ -541,4 +542,39 @@
 @tailwind components;
 @tailwind utilities;
 
-:where(button,[role="button"],[role="tab"],a,input,textarea,select):focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+/* Customer controls: no floating browser outline. Preserve component borders and
+   selected/error states, and keep a compact internal cue for keyboard focus. */
+:where(button, a[href], input, textarea, select, summary, [contenteditable="true"],
+  [tabindex], [role="button"], [role="link"], [role="tab"], [role="radio"],
+  [role="checkbox"], [role="switch"], [role="combobox"], [role="listbox"],
+  [role="option"], [role="slider"], [role="spinbutton"], [role="menuitem"],
+  [role="menuitemradio"], [role="menuitemcheckbox"], [role="textbox"]):focus {
+  outline: none !important;
+  outline-offset: 0 !important;
+}
+:where(button, a[href], input, textarea, select, summary, [contenteditable="true"],
+  [tabindex], [role="button"], [role="link"], [role="tab"], [role="radio"],
+  [role="checkbox"], [role="switch"], [role="combobox"], [role="listbox"],
+  [role="option"], [role="slider"], [role="spinbutton"], [role="menuitem"],
+  [role="menuitemradio"], [role="menuitemcheckbox"], [role="textbox"]):focus-visible {
+  border-color: var(--palette-atelier-focus-border) !important;
+  filter: brightness(.96);
+}
+/* Editable controls retain only their existing border; never draw a new line. */
+:where(input, textarea, select, [contenteditable="true"], [role="textbox"], [role="combobox"]):focus {
+  border-color: var(--palette-atelier-focus-border);
+  filter: none;
+}
+/* Windows high-contrast mode: preserve the system focus color within existing borders. */
+@media (forced-colors: active) {
+  :where(button, a[href], input, textarea, select, summary, [contenteditable="true"],
+    [tabindex], [role="button"], [role="link"], [role="tab"], [role="radio"],
+    [role="checkbox"], [role="switch"], [role="combobox"], [role="listbox"],
+    [role="option"], [role="slider"], [role="spinbutton"], [role="menuitem"],
+    [role="menuitemradio"], [role="menuitemcheckbox"], [role="textbox"]):focus-visible {
+    border-color: Highlight !important;
+    color: HighlightText;
+    background-color: Highlight;
+    filter: none;
+  }
+}

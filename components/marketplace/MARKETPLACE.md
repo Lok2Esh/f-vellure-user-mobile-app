@@ -90,3 +90,5 @@ Shared pilot UI helpers:
 
 ## 11. `vendor-directory-smoke.cjs`
 Playwright smoke script testing `/marketplace-pilot` (`Vendors` tab) at `390px` and `1440px` viewports: inline facets, 5-photo carousel swipe/wheel/keyboard navigation, search, clear filters, refresh, detail gallery, and back-navigation filter preservation.
+
+**Shared selection controls:** PilotPlanner, MarketplaceHome, PilotControls, PilotRequests and WeddingJourney use VellureCityField/VellureDateField for structured city/date entry, sharing the Home city picker and calendar. No nested editable date input or duplicate calendar icon button.

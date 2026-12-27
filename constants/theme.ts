@@ -48,7 +48,7 @@ export const colors = {
   infoLight: legacyColorValues["palette-legacy-b1925ae209"],
 };
 
-/** Home-only Atelier roles sourced from the canonical global palette. */
+/** Shared Atelier Home and Plan roles sourced from the canonical global palette. */
 export const atelierColors = {
   background: legacyColorValues['palette-atelier-background'],
   surface: legacyColorValues['palette-atelier-surface'],
@@ -57,6 +57,7 @@ export const atelierColors = {
   accent: legacyColorValues['palette-atelier-accent'],
   sage: legacyColorValues['palette-atelier-sage'],
   line: legacyColorValues['palette-atelier-line'],
+  focusBorder: legacyColorValues['palette-atelier-focus-border'],
   hero: legacyColorValues['palette-atelier-hero'],
   onAccent: legacyColorValues['palette-atelier-on-accent'],
 };

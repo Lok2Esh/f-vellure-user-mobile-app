@@ -17,97 +17,28 @@ import {
   PartyPopper,
   Heart,
   Calendar,
-  Plus,
 } from 'lucide-react-native';
 import { VellureButton } from '@/components/ui/VellureControls';
 import { VellureSearchInput } from './VellureInputField';
-import { EVENT_TYPE_OPTIONS } from '../../constants/eventTypes';
+import { useCatalogue } from '../../services/catalogue';
+import { CatalogueState } from './CatalogueState';
 
 export interface CelebrationTypePickerModalProps {
   visible: boolean;
   onClose: () => void;
-  onSelect: (celebrationType: string) => void;
+  onSelect: (celebrationType: string, categoryId: string) => void;
   selectedType?: string;
-  options?: readonly string[];
 }
-
-interface CelebrationCategory {
-  name: string;
-  types: string[];
-}
-
-const CELEBRATION_CATEGORIES: CelebrationCategory[] = [
-  {
-    name: 'Weddings & Nuptials',
-    types: [
-      'Wedding',
-      'Engagement',
-      'Reception',
-      'Roka / Ring Ceremony',
-      'Sangeet & Mehendi',
-      'Haldi',
-      'Bridal Shower',
-    ],
-  },
-  {
-    name: 'Milestones & Birthdays',
-    types: [
-      'Birthday',
-      'Anniversary',
-      'Baby Shower',
-      'Naming Ceremony',
-      'Retirement Party',
-    ],
-  },
-  {
-    name: 'Spiritual & Traditional',
-    types: [
-      'Puja & Path',
-      'Ramayan Path',
-      'Akhand Path',
-      'Sukhmani Sahib Path',
-      'Kirtan / Jagran',
-      'Nikah',
-      'Walima',
-      'Christian Wedding',
-      'Baptism / Communion',
-      'Festival Celebration',
-      'Prayer Meeting',
-    ],
-  },
-  {
-    name: 'Parties & Social',
-    types: ['Cocktail Party', 'Private Party', 'Housewarming'],
-  },
-  {
-    name: 'Corporate & Formal',
-    types: [
-      'Corporate Event',
-      'Conference / Seminar',
-      'Product Launch',
-      'Other',
-    ],
-  },
-];
-
-const POPULAR_QUICK_PICKS = [
-  'Wedding',
-  'Birthday',
-  'Engagement',
-  'Sangeet & Mehendi',
-  'Anniversary',
-  'Puja & Path',
-  'Cocktail Party',
-];
 
 export function CelebrationTypePickerModal({
   visible,
   onClose,
   onSelect,
   selectedType = '',
-  options = EVENT_TYPE_OPTIONS,
 }: CelebrationTypePickerModalProps) {
   const [searchQuery, setSearchQuery] = useState('');
+  const { items, loading, error, retry } = useCatalogue('celebrations', visible);
+  const options = useMemo(() => items.map(item => item.name), [items]);
 
   const trimmedQuery = searchQuery.trim().toLowerCase();
 
@@ -117,14 +48,17 @@ export function CelebrationTypePickerModal({
     return options.filter((opt) => opt.toLowerCase().includes(trimmedQuery));
   }, [options, trimmedQuery]);
 
-  const hasExactMatch = useMemo(() => {
-    if (!trimmedQuery) return true;
-    return options.some((opt) => opt.toLowerCase() === trimmedQuery);
-  }, [options, trimmedQuery]);
+  const availableGroups = useMemo(() => {
+    const groups = new Map<string,string[]>();
+    for (const item of items) { const list = groups.get(item.group) || []; list.push(item.name); groups.set(item.group,list); }
+    return Array.from(groups, ([name, types]) => ({ name, types }));
+  }, [items]);
 
   const handleSelect = (item: string) => {
+    const choice=items.find(option=>option.name===item);
+    if (!choice) return;
     setSearchQuery('');
-    onSelect(item);
+    onSelect(choice.name,choice.id);
     onClose();
   };
 
@@ -183,42 +117,6 @@ export function CelebrationTypePickerModal({
             />
           </View>
 
-          {/* Quick Picks (Only shown when not searching) */}
-          {!trimmedQuery && (
-            <View style={styles.quickPicksWrap}>
-              <Text style={styles.sectionHeaderLabel}>POPULAR CELEBRATIONS</Text>
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.quickPillsRow}
-              >
-                {POPULAR_QUICK_PICKS.map((pick) => {
-                  const isSelected =
-                    selectedType.toLowerCase() === pick.toLowerCase();
-                  return (
-                    <VellureButton
-                      key={pick}
-                      style={[
-                        styles.quickPill,
-                        isSelected && styles.quickPillActive,
-                      ]}
-                      onPress={() => handleSelect(pick)}
-                    >
-                      <Text
-                        style={[
-                          styles.quickPillText,
-                          isSelected && styles.quickPillTextActive,
-                        ]}
-                      >
-                        {pick}
-                      </Text>
-                    </VellureButton>
-                  );
-                })}
-              </ScrollView>
-            </View>
-          )}
-
           {/* List Content */}
           <ScrollView
             style={styles.listScroll}
@@ -227,7 +125,7 @@ export function CelebrationTypePickerModal({
             contentContainerStyle={styles.listContent}
           >
             {/* Search Results Mode */}
-            {filteredOptions !== null ? (
+            {loading || error || !items.length ? <CatalogueState loading={loading} error={error} retry={retry} empty="No supported celebrations available."/> : filteredOptions !== null ? (
               <View>
                 <View style={styles.resultsCountRow}>
                   <Text style={styles.sectionHeaderLabel}>
@@ -279,27 +177,15 @@ export function CelebrationTypePickerModal({
                       No celebration found matching "{searchQuery}"
                     </Text>
                     <Text style={styles.emptySubtitle}>
-                      You can add it directly as a custom celebration type below.
+                      Try another search or choose a supported celebration.
                     </Text>
                   </View>
                 )}
 
-                {/* Allow Custom Celebration Name if not exactly matching */}
-                {!hasExactMatch && trimmedQuery.length > 1 && (
-                  <VellureButton
-                    style={styles.customAddBtn}
-                    onPress={() => handleSelect(searchQuery.trim())}
-                  >
-                    <Plus size={16} color={legacyColorValues["palette-legacy-6f46d9113a"]} strokeWidth={2.2} />
-                    <Text style={styles.customAddBtnText}>
-                      Use "{searchQuery.trim()}" as Celebration Type
-                    </Text>
-                  </VellureButton>
-                )}
               </View>
             ) : (
               /* Categorized Groups Mode */
-              CELEBRATION_CATEGORIES.map((category) => (
+              availableGroups.map((category) => (
                 <View key={category.name} style={styles.categoryBlock}>
                   <View style={styles.categoryHeader}>
                     <Text style={styles.categoryTitle}>{category.name}</Text>

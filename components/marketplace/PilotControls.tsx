@@ -1,3 +1,4 @@
+import { VellureDateField } from '../ui/VellureDateField';
 import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Image, StyleSheet, Text, View } from 'react-native';
 import { CalendarDays, ChevronRight, ImageOff, Sparkles } from 'lucide-react-native';
@@ -40,15 +41,7 @@ export function Note({ title, children, tone = 'neutral' }: {
 }
 
 export function DateField({ label, value, onChange }: { label: string; value?: string; onChange: (value: string) => void }) {
-  const [open, setOpen] = useState(false);
-  return <View style={st.group}>
-    <Text style={st.label}>{label}</Text>
-    <VellureFieldTrigger kind="date" value={value} placeholder="Choose a date" onPress={() => setOpen(true)}
-      icon={<CalendarDays size={15} color={colors.goldDark} />}
-      accessibilityLabel={label + (value ? ': ' + value : '')} />
-    <CalendarModal visible={open} currentDate={value} onClose={() => setOpen(false)}
-      onDateSelect={(next) => { onChange(next); setOpen(false); }} />
-  </View>;
+  return <VellureDateField label={label} value={value} onChange={onChange} />;
 }
 
 export function PilotPhoto({ path, label, size = 174 }: { path?: string; label: string; size?: number }) {

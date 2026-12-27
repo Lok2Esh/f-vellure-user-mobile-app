@@ -204,3 +204,8 @@ Persistence store for `app/celebration-studio.tsx` (`vellure_celebration_studio_
   - `mapBackendCandidateToDraft(backendData, request)`: Maps live backend response to `InvitationDraft`.
   - `generateInvitationFromBackend(request, onProgress?)`: `POST /invitations/generate` (6s timeout) with graceful fallback to `generateInvitation()`.
   - `partialRegenerateFromBackend(invitationId, action, currentDraft, request, onProgress?)`: `POST /invitations/partial-regenerate` (5s timeout) supporting 10 partial actions (`change_wording_only`, `change_border_only`, `change_decorations_only`, `make_more_traditional`, `make_more_modern`, `make_more_premium`, `reduce_decorations`, `add_lotus_elements`, `change_typography`, `change_colors`) with local fallback.
+
+## Backend catalogue
+catalogue.ts is the shared typed customer API reader. fetchCatalogue(resource) validates the data-array response for cities/celebrations/services/styles; useCatalogue(resource, visible) starts a fresh cancellable read on each opening and exposes loading/empty/error/retry. catalogueImage permits only backend photo paths. Admin API and persistence live in backend catalog module; no customer writes to catalogue. API unavailable means retry, not frontend constants.
+
+For styles, fetchCatalogue/useCatalogue accept a selected celebration categoryId, encoded as the API query. Returned styles include categoryIds and must be filtered server-side. Unfiltered calls are reserved for catalogue review.

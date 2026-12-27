@@ -1,3 +1,5 @@
+import { VellureDateField } from '../components/ui/VellureDateField';
+import { VellureCityField } from '../components/ui/VellureCityField';
 import { legacyColorValues } from '../design-system/colors.generated';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Modal, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
@@ -643,12 +645,7 @@ export default function InvitationsScreen() {
           />
 
           <Text style={[styles.editorLabel, { marginTop: 10 }]}>DATE, TIME & LOCATION</Text>
-          <StudioInput
-            value={request.date}
-            onChangeText={(val) => updateRequest({ date: val })}
-            placeholder="Event Date"
-            full
-          />
+          <VellureDateField label="Event Date" value={request.date} onChange={val => updateRequest({ date: new Date(val + "T12:00:00").toLocaleDateString("en-IN", {weekday:"long",day:"numeric",month:"long",year:"numeric"}) })} />
           <View style={styles.inputRow}>
             <StudioInput
               value={request.time}
@@ -661,12 +658,7 @@ export default function InvitationsScreen() {
               placeholder="Venue"
             />
           </View>
-          <StudioInput
-            value={request.city}
-            onChangeText={(val) => updateRequest({ city: val })}
-            placeholder="City / State"
-            full
-          />
+          <VellureCityField label="City / State" value={request.city} onChange={(city, state) => updateRequest({ city: city + ', ' + state })} />
 
           {/* RAG Wording Alternatives Quick-Picker */}
           <Text style={[styles.editorLabel, { marginTop: 14 }]}>

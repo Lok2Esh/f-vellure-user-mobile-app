@@ -1,6 +1,8 @@
 import { PLANNER_SERVICES, plannerServiceKeys, getDefaultServicesForCelebration } from '../constants/plannerServices';
 export interface ParsedEventPlan {
   eventType: string;
+  categoryId?: string;
+  styleId?: string;
   city: string;
   guestCount: number;
   totalBudget: number;

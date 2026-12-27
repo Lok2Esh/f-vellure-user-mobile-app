@@ -87,9 +87,9 @@ Initial Stack Entry: /(tabs)  [via unstable_settings.initialRouteName = '(tabs)'
 ### [`app/(tabs)/budget.tsx`](./(tabs)/budget.tsx) — `BudgetScreen` ("Plan with AI")
 - **Query Params**: `prompt`, `eventType`, `city`, `guestCount`, `budget`, `budgetMin`, `budgetMax`, `theme`, `services` (all optional strings via `useLocalSearchParams`).
 - **Features & Components**:
-  - Uses `FloralCanvas`, `ConversationalAiInput`, `VenueChoices`, `AiInterpretationCard`, `BudgetAllocationMatrix`, `AiPlannerPackagesSection`, `QuickValidationSheet`.
+  - Uses a plain Atelier background, shared BrandWordmark, ConversationalAiInput (Petal composer), VenueChoices, AiInterpretationCard, BudgetAllocationMatrix (Veridian segmented radial budget map and expandable service scope), AiPlannerPackagesSection, and QuickValidationSheet.
   - Calls `generateBudgetMatch` (`services/api.ts` -> `services/customerPlanner.ts`, handles `PlannerRequestError`) and `parseNaturalLanguagePrompt` (`services/aiParser.ts`).
-  - Keeps structured event brief in memory across Hinglish/short follow-ups; pre-filled `prompt` from Home populates the composer without auto-calling the backend.
+  - Maintains the structured brief across Hinglish/short follow-ups; Home prefill does not auto-submit. A completed estimate shows the resolved prompt in the composer; questions and errors retain conversation cards. Budget total and service rows come from the real local pilot response.
   - Saves/converts plans via `createNewPlan` and navigates to `/(tabs)/plans`.
 
 ### [`app/(tabs)/vendors.tsx`](./(tabs)/vendors.tsx) — `VendorsScreen`
@@ -181,3 +181,8 @@ Initial Stack Entry: /(tabs)  [via unstable_settings.initialRouteName = '(tabs)'
 | `/states` | [`app/states.tsx`](./states.tsx) | `StatesScreen` | Interactive state gallery showcasing `'Loading' \| 'Empty' \| 'No Results' \| 'Error' \| 'Success'`. |
 | `/celebration-studio` | [`app/celebration-studio.tsx`](./celebration-studio.tsx) | `CelebrationStudioScreen` | 5-variant interactive studio (`concierge \| stories \| compare \| builder \| journey`) backed by `celebrationStudioStore.ts`, sub-views `home \| detail \| saved \| explore \| more`, `packageOptions` (`essential`, `signature`, `evening`), and `Modal` sheets (`brief \| swap \| request \| ready`). |
 | `/marketplace-pilot` | [`app/marketplace-pilot.tsx`](./marketplace-pilot.tsx) | default component | Thin wrapper rendering `<CustomerMarketplace />` (`components/marketplace/CustomerMarketplace.tsx`). |
+
+**Customer selection pattern:** Celebration Studio uses shared VellureCityField/VellureDateField in its brief. Invitation editor city uses the shared city selector (one selected city/state string); invitation date is selected by shared VellureDateField and formatted for printed wording.
+
+- /theme-gallery-preview (development review only, redirects in production): five photo composition previews using actual backend catalogue; Storyboard selected for actual customer gallery.
+- Main event, plan, package, enquiry, invitations and location forms use shared date/city/celebration/theme fields as applicable. No fake user-entered category or city options.

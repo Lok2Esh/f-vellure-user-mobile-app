@@ -30,7 +30,8 @@ import {
 import { router } from 'expo-router';
 import { VellureButton, VellureFieldTrigger } from '../ui/VellureControls';
 import { PriceDisplay } from '../ui/PriceDisplay';
-import { CelebrationTypePickerModal } from '../ui/CelebrationTypePickerModal';
+import { VellureCelebrationField } from '../ui/VellureCelebrationField';
+import { VellureCityField } from '../ui/VellureCityField';
 import { EVENT_TYPE_OPTIONS as CELEBRATION_TYPES } from '../../constants/eventTypes';
 import {
   CustomPackage,
@@ -80,7 +81,6 @@ export function AddToPackageModal({
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [newSuiteName, setNewSuiteName] = useState('');
   const [newEventType, setNewEventType] = useState('Wedding');
-  const [showTypePicker, setShowTypePicker] = useState(false);
   const [newCity, setNewCity] = useState('Patiala');
   const [newBudgetLakhs, setNewBudgetLakhs] = useState('20');
 
@@ -279,30 +279,11 @@ export function AddToPackageModal({
                   />
                 </View>
 
-                {/* Celebration Type Dropdown with Search */}
-                <View style={styles.inputGroup}>
-                  <Text style={styles.inputLabel}>Celebration Type</Text>
-                  <VellureFieldTrigger
-                    value={newEventType}
-                    placeholder="Select Celebration Type..."
-                    kind="dropdown"
-                    onPress={() => setShowTypePicker(true)}
-                    accessibilityLabel={`Celebration Type: ${newEventType}`}
-                  />
-                </View>
+                <VellureCelebrationField value={newEventType} onChange={setNewEventType} />
 
                 {/* City & Budget Row */}
                 <View style={styles.twoColRow}>
-                  <View style={[styles.inputGroup, { flex: 1 }]}>
-                    <Text style={styles.inputLabel}>City</Text>
-                    <TextInput
-                      style={styles.textInput}
-                      value={newCity}
-                      onChangeText={setNewCity}
-                      placeholder="e.g. Patiala"
-                      placeholderTextColor={legacyColorValues["palette-legacy-90f8feef6a"]}
-                    />
-                  </View>
+                  <View style={{flex:1,minWidth:0}}><VellureCityField label="City" value={newCity} onChange={setNewCity} /></View>
 
                   <View style={[styles.inputGroup, { flex: 1 }]}>
                     <Text style={styles.inputLabel}>Budget (₹ Lakhs)</Text>
@@ -447,15 +428,6 @@ export function AddToPackageModal({
         </View>
       </View>
 
-      <CelebrationTypePickerModal
-        visible={showTypePicker}
-        selectedType={newEventType}
-        onClose={() => setShowTypePicker(false)}
-        onSelect={(selected) => {
-          setNewEventType(selected);
-          setShowTypePicker(false);
-        }}
-      />
     </Modal>
   );
 }

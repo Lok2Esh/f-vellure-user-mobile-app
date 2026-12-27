@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { ArrowDown, ArrowUp, CalendarDays, ChevronRight, Plus, X } from 'lucide-react-native';
+import { ArrowDown, ArrowUp, ChevronRight, Plus, X } from 'lucide-react-native';
 import type { WeddingFunctionId } from '../../../vellure-backend/local-pilot/models';
 import { colors, typography } from '../../constants/theme';
 import { PanelTitle, st } from './PilotControls';
-import { CalendarModal } from '../ui/CalendarModal';
+import { VellureDateField } from '../ui/VellureDateField';
 import { VellureButton } from '../ui/VellureControls';
 import { VellureInputField } from '../ui/VellureInputField';
 
@@ -37,7 +37,6 @@ export function WeddingJourney({ value, onChange, onBrowse, editServices }: {
   editServices?: boolean;
   onBrowse?: (id: WeddingFunctionId) => void;
 }) {
-  const [calendar, setCalendar] = useState<WeddingFunctionId | null>(null);
   const update = (steps: WeddingStep[]) => onChange({ ...value, steps });
   const patch = (id: WeddingFunctionId, fields: Partial<WeddingStep>) =>
     update(value.steps.map((item) => item.id === id ? { ...item, ...fields } : item));
@@ -65,15 +64,8 @@ export function WeddingJourney({ value, onChange, onBrowse, editServices }: {
             {step.id !== 'wedding' ? <VellureButton accessibilityLabel={'Remove ' + name} style={styles.icon}
               onPress={() => update(value.steps.filter((item) => item.id !== step.id))}><X size={17} color={colors.primary} /></VellureButton> : null}
           </View>
-          <View style={styles.date}>
-            <View style={styles.dateInput}>
-              <VellureInputField label={name + ' date (YYYY-MM-DD)'} accessibilityLabel={name + ' date (YYYY-MM-DD)'}
-                value={step.date} onChangeText={(date) => patch(step.id, { date })} placeholder="YYYY-MM-DD" maxLength={10}
-                error={step.date.length === 10 && !validEventDate(step.date) ? 'Enter a valid calendar date.' : undefined} />
-            </View>
-            <VellureButton accessibilityLabel={'Choose ' + name + ' date'} style={[styles.icon, styles.calendar]}
-              onPress={() => setCalendar(step.id)}><CalendarDays size={18} color={colors.primary} /></VellureButton>
-          </View>
+          <VellureDateField label={name + ' date'} value={step.date}
+            onChange={(date) => patch(step.id, { date })} allowClear />
           {editServices ? <VellureInputField label={name + ' services'} accessibilityLabel={name + ' services'}
             value={step.serviceText || ''} onChangeText={(serviceText) => patch(step.id, { serviceText })}
             placeholder="Optional: photography, decor, catering" maxLength={256} /> : null}
@@ -89,8 +81,7 @@ export function WeddingJourney({ value, onChange, onBrowse, editServices }: {
         <Plus size={15} color={colors.primary} /><Text style={styles.action}>{functionNames[id]}</Text>
       </VellureButton>)}
     </View> : null}
-    {calendar ? <CalendarModal visible currentDate={value.steps.find((step) => step.id === calendar && validEventDate(step.date))?.date}
-      onClose={() => setCalendar(null)} onDateSelect={(date) => { patch(calendar, { date }); setCalendar(null); }} /> : null}
+
   </View>;
 }
 

@@ -1,3 +1,4 @@
+import { fetchCatalogue } from '../../services/catalogue';
 import { FloralCanvas } from '../../components/ui/FloralCanvas';
 import { legacyColorValues } from '../../design-system/colors.generated';
 import {
@@ -38,7 +39,6 @@ import {
   fetchVendorsData,
   saveComparedVendorIds,
   toggleSaveVendorId,
-  fetchCitiesData,
   fetchPublicCategories,
   fetchEventServicesMap,
 } from '../../services/api';
@@ -52,7 +52,6 @@ import {
   setSelectedLocation,
   subscribeSelectedLocation,
 
-  POPULAR_CITIES,
 } from '../../services/locationStore';
 import VendorCard from '../../components/vendor/VendorCard';
 import { loadLocalVendorCatalogue, localVendorCatalogueEnabled } from '../../services/vendorCatalogue';
@@ -189,7 +188,7 @@ export default function VendorsScreen() {
 
   const [currentLocation, setCurrentLocation] = useState(getSelectedLocation());
   const [allData, setAllData] = useState<Record<string, MarketplaceVendor[]>>({});
-  const [citiesData, setCitiesData] = useState<CityEntry[]>(POPULAR_CITIES);
+  const [citiesData, setCitiesData] = useState<CityEntry[]>([]);
   const [categoryMap, setCategoryMap] = useState<Record<string, { label: string; key: string }>>(CATEGORY_MAP);
   const [eventServicesMap, setEventServicesMap] = useState<Record<string, string[]>>(EVENT_SERVICES_MAP);
   const [isLoading, setIsLoading] = useState(true);
@@ -220,11 +219,7 @@ export default function VendorsScreen() {
         setAllData(catalogue.data);
         setSavedIds(saved);
         setCompareIds(compared);
-        setCitiesData([
-          ...POPULAR_CITIES,
-          ...catalogue.cities.filter((city) => !POPULAR_CITIES.some((item) => item.city.toLowerCase() === city.toLowerCase()))
-            .map((city) => ({ city, state: '' })),
-        ]);
+        setCitiesData(await fetchCatalogue('cities').catch(()=>[]));
         return;
       }
 
@@ -232,7 +227,7 @@ export default function VendorsScreen() {
         fetchVendorsData(activeCity),
         fetchSavedVendorIds(),
         fetchComparedVendorIds(),
-        fetchCitiesData().catch(() => ({ cities: POPULAR_CITIES })),
+        fetchCatalogue('cities').then(cities=>({cities})).catch(()=>({cities:[]})),
         fetchPublicCategories('SERVICE').catch(() => []),
         fetchEventServicesMap().catch(() => ({})),
       ]);
@@ -454,7 +449,7 @@ export default function VendorsScreen() {
     }
   };
 
-  const displayedState = citiesData.find((option) => option.city.toLowerCase() === currentLocation.city.toLowerCase())?.state;
+  const displayedState = currentLocation.state || citiesData.find((option) => option.city.toLowerCase() === currentLocation.city.toLowerCase())?.state;
   const currentCityLabel = [currentLocation.city, displayedState].filter(Boolean).join(', ');
 
   return (
@@ -784,10 +779,10 @@ export default function VendorsScreen() {
 
       <CityPickerModal
         visible={showCityPicker}
-        cities={citiesData}
+        selectedCity={currentLocation.city}
         onClose={() => setShowCityPicker(false)}
-        onSelect={(city) => {
-          setSelectedLocation(city);
+        onSelect={(city, state) => {
+          setSelectedLocation({city,state});
           setShowCityPicker(false);
         }}
       />

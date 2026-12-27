@@ -1,3 +1,4 @@
+import { VellureCityField } from '../ui/VellureCityField';
 import { legacyColorValues } from '../../design-system/colors.generated';
 import React, { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
@@ -198,8 +199,7 @@ export function Planner({ categories, token, busy, run, onOpen, onBrief, wedding
         <View style={styles.fieldGrid}>
         <View style={styles.field}><FormDropdown label="Celebration" value={categoryLabel} options={active.map((item) => item.name)}
           onChange={(name) => { setExtras(''); change({ categoryId: active.find((item) => item.name === name)?.id, services: undefined, functionIds: undefined, functionDates: undefined, functionServices: undefined }); }} /></View>
-        <View style={styles.field}><VellureInputField label="Event city" containerStyle={styles.flushInput} accessibilityLabel="Event city" value={brief.city || ''}
-          onChangeText={(city) => change({ city })} placeholder="Enter your city" maxLength={80} /></View>
+        <View style={styles.field}><VellureCityField label="Event city" containerStyle={styles.flushInput} value={brief.city || ''} onChange={(city) => change({ city })} /></View>
         <View style={styles.field}><DateField label="Planner event date" value={brief.date} onChange={(date) => {
           if (brief.categoryId === 'wedding' && date) {
             onWedding({ ...wedding, steps: wedding.steps.map((step) => step.id === 'wedding' ? { ...step, date } : step) });

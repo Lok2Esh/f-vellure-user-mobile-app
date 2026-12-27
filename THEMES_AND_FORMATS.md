@@ -14,7 +14,7 @@ Canonical reference for CSS/NativeWind/Gluestack styling, generated design token
    - Run check: `node design-system/check-colors.mjs`
 
 ### 1.1 `global.css` Token Structure
-- **Atelier Home Palette (`--palette-atelier-*`, 9 vars)**: Used exclusively by the Atelier editorial Home surface (`atelierColors` in `constants/theme.ts`).
+- **Atelier Home Palette (`--palette-atelier-*`, 10 vars)**: Used by the Atelier editorial Home surface and approved Plan with AI hybrid (`atelierColors` in `constants/theme.ts`); `focusBorder` is the shared muted wine-blush border for active fields.
 - **Base Palette (`--palette-*`, 22 vars)**:
   - `ivory`: `#fcf7f0`
   - `white`: `#fffdfa`
@@ -67,7 +67,7 @@ Canonical reference for CSS/NativeWind/Gluestack styling, generated design token
 | `surface` | `#fffdfa` | `#232125` |
 | `text` | `#301f23` | `#fffdfa` |
 
-- **CSS Utility Rules in `global.css`**: `.vellure-button` rules, `@media (prefers-reduced-motion: reduce)` handling, `@tailwind base`, `@tailwind components`, `@tailwind utilities`, and `:where(...):focus-visible` keyboard focus rings.
+- **CSS Utility Rules in `global.css`**: `.vellure-button` rules, `@media (prefers-reduced-motion: reduce)` handling, `@tailwind base`, `@tailwind components`, `@tailwind utilities`, and one global focus policy for all native HTML and React Native Web interactive controls. No exterior outline, underline, outline offset or inset shadow. Focus highlights only the existing control border with the shared Atelier focus-border token; border thickness is unchanged. Borderless keyboard controls use mild brightness feedback, and forced-color mode uses the system highlight fill. Error, selected and checked states remain intact.
 
 ---
 
@@ -77,7 +77,7 @@ Canonical reference for CSS/NativeWind/Gluestack styling, generated design token
 - Imports `legacyColorValues` and `colors as tokens` from `../design-system/colors.generated`.
 - Exports:
   - `colors`: Application palette (`primary`, `wine`, `wineDark`, `wineLight`, `gold`, `goldDark`, `goldLight`, `cream`, `surface`, `surfaceCard`, `surfaceDark`, `surfaceMuted`, `blush`, `blushLight`, `textPrimary`, `textSecondary`, `textMuted`, `textInverse`, `textGold`, `borderLight`, `borderMedium`, `borderGold`, `success`, `successLight`, `warning`, `warningLight`, `error`, `errorLight`, `info`, `infoLight`).
-  - `atelierColors`: Home-only editorial tokens (`background: '#fbf8f1'`, `surface: '#fffdf8'`, `ink: '#302c27'`, `muted: '#786e63'`, `accent: '#9d4c4c'`, `sage: '#687a51'`, `line: '#e8e1d6'`, `hero: '#f0e1d5'`, `onAccent: '#ffffff'`).
+  - `atelierColors`: Shared Home and Plan editorial tokens (`background: '#fbf8f1'`, `surface: '#fffdf8'`, `ink: '#302c27'`, `muted: '#786e63'`, `accent: '#9d4c4c'`, `sage: '#687a51'`, `line: '#e8e1d6'`, `hero: '#f0e1d5'`, `onAccent: '#ffffff'`).
   - `theme`: Nested legacy compatibility shape (`theme.colors.background.*`, `.brand.*`, `.text.*`, `.border.*`).
   - `designColors`: Alias for `tokens.light`.
   - `shadows`: `subtle` (`elevation: 2`), `card` (`elevation: 4`), `luxury` (`elevation: 8`).
@@ -141,7 +141,7 @@ Canonical reference for CSS/NativeWind/Gluestack styling, generated design token
 
 ### Dates & Times
 - **Canonical Storage / API Format**: ISO `YYYY-MM-DD` (validated strictly via UTC calendar check in `QuickValidationSheet` and `celebrationStudioStore`).
-- **Indian User Input**: `QuickValidationSheet` accepts `DD/MM/YYYY` and `DD-MM-YYYY` and normalizes them to `YYYY-MM-DD`.
+- **Indian User Input**: Structured date fields use `VellureDateField` and open the existing `CalendarModal` from the entire field. Display is DD/MM/YYYY; submitted value is ISO YYYY-MM-DD. Legacy imported day-first values still normalize. Structured city fields use `VellureCityField` and Home's existing `CityPickerModal` with `POPULAR_CITIES`; never save search text as a city.
 - **Display Format**: `Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })` (or `en-GB` `day: '2-digit', month: 'short', year: 'numeric'` in [`components/ui/CalendarModal.tsx`](./components/ui/CalendarModal.tsx)).
 - **Timeline Slots**: 24-hour `HH:MM` validated in [`components/marketplace/EventWorkspace.tsx`](./components/marketplace/EventWorkspace.tsx).
 

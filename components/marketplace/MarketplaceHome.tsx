@@ -1,3 +1,4 @@
+import { VellureCityField } from '../ui/VellureCityField';
 import React, { useState } from 'react';
 import { Image, StyleSheet, Text, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
 import { ArrowLeft, ArrowRight, Bookmark, CalendarDays, ChevronRight, ClipboardList, CreditCard, MessageCircle, SlidersHorizontal } from 'lucide-react-native';
@@ -179,8 +180,7 @@ export function MarketplaceProfile({ value, onSave, onRequests, onSaved, onEvent
         <View style={[styles.profileFields, wide && styles.searchWide]}>
           <View style={[styles.profileField, wide && styles.formColumn]}><VellureInputField label="Display name" accessibilityLabel="Display name" value={draft.name} maxLength={70}
             onChangeText={(name) => change({ name })} /></View>
-          <View style={[styles.profileField, wide && styles.formColumn]}><VellureInputField label="Home city" accessibilityLabel="Home city" value={draft.city} maxLength={80}
-            onChangeText={(city) => change({ city })} /></View>
+          <View style={[styles.profileField, wide && styles.formColumn]}><VellureCityField label="Home city" value={draft.city} onChange={(city) => change({ city })} /></View>
         </View>
         <View style={styles.preferenceRow}>
           <View style={styles.preferenceText}><Text style={st.label}>Screen animations</Text><Text style={st.noteBody}>{draft.motion ? 'On' : 'Off'}</Text></View>

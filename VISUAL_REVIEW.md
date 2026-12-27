@@ -28,3 +28,10 @@ Open localhost customer at /marketplace-pilot. From project root, run the script
 - Vendor facets stay inline. Opening one shows a single-choice list with counts based on the other filters. The selected item has a checkmark. The guided planner and other dropdowns reuse the same choice-list component.
 - References: [The Knot vendor discovery](https://www.theknot.com/content/the-knot-vendor-marketplace), [Airbnb search filters](https://www.airbnb.com/help/article/479), and [Apple selected-state guidance](https://developer.apple.com/design/human-interface-guidelines/segmented-controls).
 - Browser screenshots for this pass: `.vellure-local/selection-review`.
+
+## Product audit and launch priorities
+1. Saved plan continuity: planner currently saves an event record but Saved does not render that same record; budget allocation must preserve actual lines rather than divide by four. Implement save/reload/resume and one stable event brief ID.
+2. Conversion: recommendation cards need View vendor/Check availability actions using the existing event brief, no repeated city/date/guests/budget/services input. Distinguish estimate from quote.
+3. Trust: guests, checklist, messages and event-setup currently include prototype/static controls and data. Do not claim live functionality. Connect to actual event records or mark unavailable before launch.
+4. Inquiry: reuse event date/context, avoid prototype contact prefill; validate positive numeric and contact fields. Distinguish logged-in verified identity from guest.
+5. Admin catalogue manages four core option resources (cities, celebrations, services and theme) using published/active reads. Remaining specialised preference/invitation/vendor filters must be migrated when their distinct backend capabilities are wired; do not falsely describe every app screen as API-integrated. No vendor permissions expansion now.

@@ -1,4 +1,3 @@
-import { CityEntry } from '../components/ui/CityPickerModal';
 import { saveUserPreferences } from './api';
 
 export interface SelectedLocation {
@@ -8,30 +7,6 @@ export interface SelectedLocation {
   tier?: string;
   isAutoDetected?: boolean;
 }
-
-export const POPULAR_CITIES: CityEntry[] = [
-  { city: 'Patiala', state: 'Punjab' },
-  { city: 'Chandigarh', state: 'Punjab' },
-  { city: 'Amritsar', state: 'Punjab' },
-  { city: 'Ludhiana', state: 'Punjab' },
-  { city: 'Delhi NCR', state: 'Delhi' },
-  { city: 'Gurgaon', state: 'Haryana' },
-  { city: 'Noida', state: 'Uttar Pradesh' },
-  { city: 'Jaipur', state: 'Rajasthan' },
-  { city: 'Udaipur', state: 'Rajasthan' },
-  { city: 'Goa', state: 'Goa' },
-  { city: 'Mumbai', state: 'Maharashtra' },
-  { city: 'Bangalore', state: 'Karnataka' },
-  { city: 'Kolkata', state: 'West Bengal' },
-  { city: 'Hyderabad', state: 'Telangana' },
-  { city: 'Chennai', state: 'Tamil Nadu' },
-  { city: 'Pune', state: 'Maharashtra' },
-  { city: 'Ahmedabad', state: 'Gujarat' },
-  { city: 'Agra', state: 'Uttar Pradesh' },
-  { city: 'Jodhpur', state: 'Rajasthan' },
-  { city: 'Shimla', state: 'Himachal Pradesh' },
-  { city: 'Dehradun', state: 'Uttarakhand' },
-];
 
 const STORAGE_KEY = 'vellure_selected_location_v2';
 
@@ -87,12 +62,7 @@ export function setSelectedLocation(
 
   if (typeof target === 'string') {
     nextCity = target.trim();
-    const matched = POPULAR_CITIES.find(
-      (c) => c.city.toLowerCase() === nextCity.toLowerCase()
-    );
-    if (matched) {
-      nextState = matched.state || nextState;
-    }
+    if (currentLocation.city.toLowerCase() === nextCity.toLowerCase()) nextState = currentLocation.state || nextState;
   } else if (target && typeof target === 'object') {
     nextCity = target.city ? target.city.trim() : 'Patiala';
     nextState = target.state || nextState;
@@ -100,7 +70,7 @@ export function setSelectedLocation(
   }
 
   if (!nextCity) nextCity = 'Patiala';
-  if (!nextState) nextState = 'Punjab';
+  if (!nextState && currentLocation.city.toLowerCase() === nextCity.toLowerCase()) nextState = currentLocation.state || '';
 
   currentLocation = {
     city: nextCity,

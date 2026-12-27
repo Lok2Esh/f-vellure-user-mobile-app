@@ -5,6 +5,7 @@ import { createLocalBudgetPlan, type BudgetPlannerInput } from './localBudgetPla
 export type { PlannerBrief };
 export type CustomerPlannerInput = BudgetPlannerInput & {
   previousBrief?: PlannerBrief;
+  categoryId?:string;
   initialBrief?: PlannerBrief;
   useMessage?: boolean;
   venueStatus?: PlannerBrief['venue'];
@@ -37,9 +38,10 @@ export async function generateBudgetMatch(input: CustomerPlannerInput): Promise<
   let brief: PlannerBrief = { ...input.initialBrief, ...input.previousBrief };
   const manual = input.useMessage === false || input.confirmedDetails === true;
   if (manual) {
+    const categoryId=input.categoryId||plannerCategoryId(input.eventType);
     brief = {
-      ...(brief.categoryId === plannerCategoryId(input.eventType) ? brief : {}),
-      categoryId: plannerCategoryId(input.eventType),
+      ...(brief.categoryId === categoryId ? brief : {}),
+      categoryId,
       city: input.city.trim() || undefined,
       guests: input.guestCount > 0 ? input.guestCount : undefined,
       budgetPaise: input.totalBudget > 0 ? Math.round(input.totalBudget * 100) : undefined,

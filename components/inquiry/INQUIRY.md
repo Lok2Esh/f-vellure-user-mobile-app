@@ -42,3 +42,9 @@ Consultation & quotation request modal for a single vendor or curated package.
   - Pre-populates `clientName`, `clientPhone`, `clientEmail` from `fetchCustomerProfile()` and `eventDate` from `packageItem.eventDate`.
   - Displays package summary card (`name`, `totalPrice` in `en-IN` INR, `city`, `guestCount`, vendor thumbnails).
   - Validates `clientName`, `clientPhone || clientEmail`, and `eventDate`; invokes `sendAvailabilityBroadcastToAllVendors(packageItem.id, ...)` to create inquiries for all vendors in the suite and mark the package `'INQUIRED'`.
+
+**Shared structured fields:** EventInquiryModal and PackageAvailabilityBroadcastModal use VellureDateField; EventInquiryModal uses VellureCityField for event city. Both reuse existing pickers; callback data remains local until submit.
+
+EventInquiryModal uses shared celebration catalogue, city and calendar pickers; free text is reserved for genuine special requirements/contact fields. Reuse event brief where available instead of repeating customer inputs; remaining enquiry-wide validation/prefill is a launch priority.
+
+Contact validation uses a real telephone number and optional valid email; unverified guest prototype info is not prefilled. Optional guests and amount must be positive whole numbers; comma separators are handled precisely. No fake numbers are inserted.

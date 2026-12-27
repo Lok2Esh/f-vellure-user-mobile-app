@@ -81,3 +81,5 @@ Auto-generated from `global.css` (**do not edit manually**).
     - `text`: `#301f23` (light) / `#fffdfa` (dark)
   - `export type ThemeName = keyof typeof colors` (`'light' | 'dark'`)
   - `export type ThemeColors = { readonly [K in keyof typeof colors.light]: string }`
+
+**Focus styling:** The muted `--palette-atelier-focus-border` token is generated for shared native input wrappers. Global CSS suppresses external outlines and underlines, preserves existing border width, and lightly highlights that border when focused. Do not add screen-specific focus rings.

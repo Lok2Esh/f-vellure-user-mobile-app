@@ -34,8 +34,8 @@ import {
   ParsedEventPlan,
 } from '../../services/aiParser';
 import { PLANNER_SERVICES, plannerServiceKeys } from '../../constants/plannerServices';
-import { colors, typography } from '../../constants/theme';
-import { FloralCanvas } from '../../components/ui/FloralCanvas';
+import { atelierColors as a, colors, typography } from '../../constants/theme';
+import { BrandWordmark } from '../../components/ui/LuxuryLayout';
 
 // Reusable Components
 import { ConversationalAiInput, AiSubmitPayload } from '../../components/ui/ConversationalAiInput';
@@ -111,7 +111,7 @@ export default function BudgetScreen() {
     try {
       const result = await generateBudgetMatch({
         totalBudget: plan.totalBudget, guestCount: plan.guestCount, city: plan.city,
-        vibe: plan.theme, eventType: plan.eventType, description: plan.rawPrompt, date: plan.eventDate || '',
+        vibe: plan.theme, eventType: plan.eventType, categoryId:plan.categoryId, description: plan.rawPrompt, date: plan.eventDate || '',
         services: plan.selectedServiceKeys, confirmedDetails: plan.confirmedDetails,
         previousBrief: brief.current, useMessage, venueStatus, venueAnswer,
       });
@@ -127,7 +127,8 @@ export default function BudgetScreen() {
       setPlannerEvidence(result);
       setParsedPlan({
         ...plan,
-        eventType: OCCASION_LABELS[result.brief?.categoryId ?? ''] || plan.eventType,
+        eventType: plan.categoryId===result.brief?.categoryId?plan.eventType:OCCASION_LABELS[result.brief?.categoryId ?? ''] || plan.eventType,
+        categoryId:result.brief?.categoryId,
         city: result.brief?.city || plan.city,
         guestCount: result.brief?.guests ?? plan.guestCount,
         totalBudget: result.brief?.budgetPaise != null ? result.brief.budgetPaise / 100 : plan.totalBudget,
@@ -146,6 +147,7 @@ export default function BudgetScreen() {
           setParsedPlan(current => ({
             ...current,
             eventType: OCCASION_LABELS[next.categoryId ?? ''] || current.eventType,
+            categoryId:next.categoryId,
             city: next.city || current.city,
             guestCount: next.guests ?? 0,
             totalBudget: (next.budgetPaise ?? 0) / 100,
@@ -192,7 +194,7 @@ export default function BudgetScreen() {
     setQuestionField('');
         setPlannerError('');
         setCategories([]);
-    
+
         setPlannerEvidence(null);
         setIsGenerating(false);
         setComposerVersion(v => v + 1);
@@ -266,14 +268,14 @@ export default function BudgetScreen() {
   const handleApplyValidation = (updated: QuickValidationValues) => {
     const newPlan: ParsedEventPlan = {
       ...parsedPlan,
-      eventType: updated.eventType,
+      eventType: updated.eventType,categoryId:updated.categoryId,styleId:updated.styleId,
       city: updated.city,
       guestCount: updated.guestCount,
       totalBudget: updated.totalBudget,
       theme: updated.theme,
       eventDate: updated.date,
       requiredServices: updated.requiredServices,
-      selectedServiceKeys: plannerServiceKeys(updated.requiredServices),
+      selectedServiceKeys: updated.requiredServiceKeys ?? plannerServiceKeys(updated.requiredServices),
       confirmedDetails: true,
       confidence: 1.0,
       assumptions: [`Manually reviewed and validated by host for ${updated.city}`],
@@ -322,6 +324,14 @@ export default function BudgetScreen() {
     }
   };
 
+  // After an estimate completes, keep the resolved event brief in the main composer;
+  // the conversation cards remain available only for active clarification and errors.
+  const resolvedPrompt = categories.length > 0 && !question && !plannerError
+    ? [parsedPlan.eventType + ' in ' + parsedPlan.city + ' for ' + parsedPlan.guestCount + ' guests on ' + parsedPlan.eventDate + '.',
+       'Budget ' + '\u20B9' + parsedPlan.totalBudget.toLocaleString('en-IN') + '.',
+       parsedPlan.requiredServices.length ? 'Include ' + parsedPlan.requiredServices.join(', ') + '.' : '',
+       brief.current?.venue === 'booked' ? 'Venue already booked.' : brief.current?.venue === 'needed' ? 'Need a venue.' : brief.current?.venue === 'not-applicable' ? 'No venue needed.' : ''].filter(Boolean).join(' ')
+    : currentPrompt;
   if (isLoading) {
     return (
       <View style={styles.centerScreen}>
@@ -332,7 +342,7 @@ export default function BudgetScreen() {
   }
 
   return (
-    <FloralCanvas style={styles.screen}>
+    <View style={styles.screen}>
       <ScrollView
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
@@ -340,14 +350,14 @@ export default function BudgetScreen() {
       >
         {/* ──── 1. HEADER & PRODUCT HERO ──── */}
         <View style={styles.header}>
-          <Text style={styles.brand}>Vellure</Text>
+          <BrandWordmark compact />
           <Text accessibilityRole="header" style={styles.headerTitle}>Plan with AI</Text>
-          <Text style={styles.headerSubtitle}>Start with your occasion. The planner will ask for any details it still needs.</Text>
+
           {lastMessage || categories.length ? <VellureButton variant="text" onPress={startOver} disabled={isGenerating} style={{alignSelf:'flex-start'}}><Text style={styles.conversationLabel}>Start a new plan</Text></VellureButton> : null}
         </View>
 
         {/* ──── 2. CONVERSATIONAL AI PROMPT BOX ──── */}
-        {lastMessage ? <View style={styles.conversation}>
+        {lastMessage && (!categories.length || question || plannerError) ? <View style={styles.conversation}>
           <Text style={styles.conversationLabel}>You</Text>
           <Text style={styles.conversationCopy}>{lastMessage}</Text>
         </View> : null}
@@ -358,7 +368,7 @@ export default function BudgetScreen() {
         </View> : null}
         <View style={styles.promptWrap}>
           <ConversationalAiInput
-            key={composerVersion} initialText={currentPrompt} isReply={Boolean(question)}
+            key={composerVersion} initialText={resolvedPrompt} isReply={Boolean(question)}
             currentCity={parsedPlan.city}
             onCustomize={() => setShowValidationSheet(true)}
             busy={isGenerating}
@@ -373,8 +383,8 @@ export default function BudgetScreen() {
         />}
 
         {/* ──── 4. SMART BUDGET ALLOCATION MATRIX ──── */}
-        {isGenerating ? <View style={{ marginHorizontal: 20, marginBottom: 16, gap: 8 }}><ActivityIndicator color={legacyColorValues["palette-legacy-6f46d9113a"]} /><Text style={{ color: legacyColorValues["palette-legacy-6f46d9113a"] }}>Planning your services and checking local estimates…</Text></View> : null}
-        {plannerError ? <Text style={{ marginHorizontal: 20, marginBottom: 16, color: legacyColorValues["palette-legacy-f4d6ea0955"] }}>{plannerError}</Text> : null}
+        {isGenerating ? <View style={{ marginHorizontal: 16, marginBottom: 16, gap: 8 }}><ActivityIndicator color={legacyColorValues["palette-legacy-6f46d9113a"]} /><Text style={{ color: legacyColorValues["palette-legacy-6f46d9113a"] }}>Planning your services and checking local estimates…</Text></View> : null}
+        {plannerError ? <Text style={{ marginHorizontal: 16, marginBottom: 16, color: legacyColorValues["palette-legacy-f4d6ea0955"] }}>{plannerError}</Text> : null}
         {categories.length > 0 ? <BudgetAllocationMatrix
           totalBudget={parsedPlan.totalBudget}
           guestCount={parsedPlan.guestCount}
@@ -402,7 +412,7 @@ export default function BudgetScreen() {
             accessibilityRole="button"
             accessibilityLabel="Save to My Event"
           >
-            <FolderKanban size={16} color={legacyColorValues["palette-legacy-f2074b6cef"]} />
+            <FolderKanban size={16} color={a.onAccent} />
             <Text style={styles.savePlanLabel}>Save to My Event</Text>
           </VellureButton>
 
@@ -413,8 +423,9 @@ export default function BudgetScreen() {
       {/* Quick Validation / Parameter Fine-Tuning Sheet */}
       <QuickValidationSheet
         visible={showValidationSheet}
+        suggestInitialServices={!currentPrompt.trim() && !brief.current && !parsedPlan.confirmedDetails}
         initialValues={{
-          eventType: parsedPlan.eventType,
+          eventType: parsedPlan.eventType,categoryId:brief.current?.categoryId||parsedPlan.categoryId,styleId:parsedPlan.styleId,
           city: brief.current?.city ?? params.city ?? (parsedPlan.confirmedDetails ? parsedPlan.city : ''),
           guestCount: brief.current?.guests ?? (parsedPlan.confirmedDetails ? parsedPlan.guestCount : 0),
           totalBudget: brief.current?.budgetPaise != null ? brief.current.budgetPaise / 100 : parsedPlan.confirmedDetails ? parsedPlan.totalBudget : 0,
@@ -428,18 +439,18 @@ export default function BudgetScreen() {
         onApply={handleApplyValidation}
       />
 
-    </FloralCanvas>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: colors.cream,
+    backgroundColor: a.background,
   },
   centerScreen: {
     flex: 1,
-    backgroundColor: colors.cream,
+    backgroundColor: a.background,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 20,
@@ -454,25 +465,25 @@ const styles = StyleSheet.create({
   scrollContent: {
     width: '100%', maxWidth: 760, alignSelf: 'center', paddingBottom: 52
   },
-  header: { paddingTop: 22, paddingHorizontal: 20, marginBottom: 4, gap: 4 },
+  header: { paddingTop: 22, paddingHorizontal: 16, marginBottom: 4, gap: 4 },
   brand: { color: colors.primary, fontFamily: typography.serif, fontSize: 25, marginBottom: 15 },
-  headerTitle: { color: colors.primary, fontSize: 32, lineHeight: 39, fontFamily: typography.serif },
+  headerTitle: { color: a.ink, fontSize: 28, lineHeight: 34, fontFamily: typography.medium },
   headerSubtitle: { color: colors.textSecondary, fontSize: 15, lineHeight: 22, fontFamily: typography.sans },
-  conversation: { marginHorizontal: 20, marginTop: 12, padding: 13, gap: 5, borderRadius: 12, borderColor: colors.borderLight, borderWidth: 1, backgroundColor: colors.surfaceCard },
-  conversationLabel: { fontFamily: typography.medium, fontSize: 13, color: colors.primary },
-  conversationCopy: { fontFamily: typography.sans, fontSize: 16, lineHeight: 22, color: colors.textPrimary },
+  conversation: { marginHorizontal: 16, marginTop: 12, padding: 13, gap: 5, borderRadius: 12, borderColor: a.line, borderWidth: 1, backgroundColor: a.surface },
+  conversationLabel: { fontFamily: typography.medium, fontSize: 13, color: a.accent },
+  conversationCopy: { fontFamily: typography.sans, fontSize: 16, lineHeight: 22, color: a.ink },
   promptWrap: {
-    paddingHorizontal: 20,
+    paddingHorizontal: 16,
     marginTop: 12,
     marginBottom: 16,
   },
   actionHub: {
-    backgroundColor: legacyColorValues["palette-legacy-f2074b6cef"],
+    backgroundColor: a.surface,
     borderRadius: 24,
     padding: 18,
     borderWidth: 1,
-    borderColor: legacyColorValues["palette-legacy-17c4bbd304"],
-    marginHorizontal: 20,
+    borderColor: a.line,
+    marginHorizontal: 16,
     shadowColor: legacyColorValues["palette-legacy-6f46d9113a"],
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.05,
@@ -496,14 +507,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: legacyColorValues["palette-legacy-6f46d9113a"],
+    backgroundColor: a.accent,
     paddingVertical: 14,
     borderRadius: 14,
     gap: 8,
     marginBottom: 10,
   },
   savePlanLabel: {
-    color: legacyColorValues["palette-legacy-f2074b6cef"],
+    color: a.onAccent,
     fontSize: 13,
     fontWeight: '900',
   },

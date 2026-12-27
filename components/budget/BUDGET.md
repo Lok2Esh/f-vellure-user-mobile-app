@@ -7,20 +7,19 @@ Complete reference for all 16 files in `components/budget/`, `hooks/`, and `subc
 ## Core Planner Components
 
 ### 1. `BudgetAllocationMatrix.tsx`
-Informational radial pie/donut chart and row-by-row INR breakdown.
+Veridian segmented radial budget map and expandable INR breakdown. Reuses the shared Atelier theme tokens; no raw colors or simulated UI data.
 - **Exported Interfaces**:
   - `BudgetCategoryItem`: `{ id: string; name: string; amount: number; color: string; service?: string; percentage?: number; lowEstimate?: number; highEstimate?: number; basis?: string }`
   - `BudgetAllocationMatrixProps`: `{ totalBudget: number; guestCount: number; categories: BudgetCategoryItem[]; reasoning?: string; aiGenerated?: boolean; provider?: 'ollama' | 'local-planner'; model?: string }`
 - **Behavior**:
-  - Filters positive finite amounts; normalizes percentages via largest-remainder rounding to sum to 100% (`<1%` shown if rounded down to 0).
-  - Assigns semantic chart fills (`chart-venue`, `chart-catering`, `chart-decor`, `blush`, `goldLight`, `surfaceMuted`) by category name.
-  - Renders side callout labels (hidden when `fontScale >= 1.5`) so narrow slices never overlap inside the SVG wheel (`testID="budget-radial-wheel"`, `accessibilityElementsHidden`).
-  - Displays every row with dot, name, `%`, and `en-IN` INR amount, plus estimated total, under/over budget difference, per-guest cost, and `reasoning`.
+  - Filters positive finite allocation amounts and uses largest-remainder rounding to sum to 100% (less than one percent is labeled accordingly). Rows are ranked by allocation amount; the largest category is emphasized.
+  - Segmented radial spokes show category names/percentages and the allocated total at center; no pie or donut chart. Up to eight chart entries; when there are more, the smaller services are grouped as Other services on the chart, while the list retains every original category. At large accessibility font scales, the full accessible category rows remain available.
+  - Rows use the existing VellureButton, category icons, and an expand/collapse interaction (tap chart spokes or rows). Expanded scope comes from the planner's basis field and optionally lowEstimate/highEstimate, not invented or confirmed vendor inclusions. The estimated total, per-guest figure, budget difference and reasoning remain visible; vendor listings/packages remain separate evidence.
+  - Shared colors come from atelierColors in constants/theme.ts; percentages/amounts always derive from real planner output.
 
-### 2. `AiInterpretationCard.tsx`
-- **Exported Interface**: `AiInterpretationCardProps`: `{ plan: ParsedEventPlan; onEditPress: () => void }`
-- **Behavior**: Formats `plan.city`, `plan.eventDate` (`en-IN` UTC `'day month year'` or `'Not set'`), `plan.guestCount`, `plan.totalBudget` (INR), `plan.requiredServices`, and renders `"Change event details"` button (`onEditPress`).
-
+### 2. AiInterpretationCard.tsx
+- **Exported Interface**: AiInterpretationCardProps: { plan: ParsedEventPlan; onEditPress: () => void }
+- **Behavior**: Compact Veridian planning-results summary: event type, city, date (en-IN UTC), guest count, and an Edit details button that opens the existing QuickValidationSheet; the allocation card below shows budget and services.
 ### 3. `VenueChoices.tsx`
 - **Props** (inline): `{ value?: VenueStatus; disabled?: boolean; onSelect: (value: VenueStatus, label: string) => void }`
 - **Options**:
@@ -30,16 +29,17 @@ Informational radial pie/donut chart and row-by-row INR breakdown.
 - **Behavior**: Shared structured venue selector used by both chat replies and `QuickValidationSheet` (does not send button label back through the NL parser).
 
 ### 4. `QuickValidationSheet.tsx`
-Manual `"Customize your event"` modal sheet with `FloralCanvas` background.
+Manual `"Customize your event"` modal sheet with `FloralCanvas` background. City and date now use the shared VellureCityField and VellureDateField; tap the entire field to open the existing Home picker or CalendarModal. No editable city/date textbox or nested calendar button. City/date stack under 420px; other columns shrink within the sheet. All edits remain temporary until Review my event.
 - **Exported Interface**: `QuickValidationValues`: `{ eventType: string; city: string; guestCount: number; totalBudget: number; theme: string; date: string; venueStatus?: 'needed' | 'booked' | 'not-applicable'; requiredServices: string[] }`
 - **Props** (`QuickValidationSheetProps`, internal): `{ visible: boolean; initialValues: QuickValidationValues; onClose: () => void; onApply: (updated: QuickValidationValues) => void }`
 - **Constants**:
   - `PLANNER_OCCASIONS`: `['Wedding', 'Birthday', 'Havan', 'Ramayan Path', 'Anniversary', 'Baby Shower', 'Corporate Event']`
-  - `ALL_SERVICES`: `PLANNER_SERVICES.map(s => s.name)` (19 backend-allowed services)
+  - PlannerServiceChoices uses the backend service catalogue (initially 19 active services).
 - **Validation**:
   - Positive integer `guestCount` and `totalBudget` (strips commas/spaces).
+  - Guest and budget placeholders explicitly say `e.g. 150` and `e.g. ₹4,00,000` using the shared input placeholder styling. These are hints only; empty fields stay empty and previously supplied positive values remain actual values.
   - Non-empty `city` and `eventType`.
-  - Accepts Indian `DD/MM/YYYY` or `DD-MM-YYYY` or ISO `YYYY-MM-DD`, validates real calendar date, normalizes to ISO `YYYY-MM-DD`.
+  - Calendar selection yields ISO `YYYY-MM-DD`; validates legacy imported Indian day-first values and ISO, including real calendar dates. The city selector emits a supported backend catalogue city.
   - Requires `venueStatus` and at least 1 service.
   - Calls `setSelectedLocation(city.trim())` and `onApply(...)`.
 
@@ -94,3 +94,10 @@ Re-exports `AiCuratedPackage`, `PackageServiceItem`, `PackageAddon`.
 
 ### 16. `subcomponents/AiPackageActionsBar.tsx`
 - `AiPackageActionsBarProps`: `{ isSaved: boolean; formattedTotal: string; onSaveToPlans: () => void; onOpenInquiry: () => void }`
+
+**Approved Fold form:** VenueChoices form variant displays three compact visible single-select rows; chat variant remains unchanged. PlannerServiceChoices shows all 19 services in six visible compact groups; no dropdown, hidden choices or collapsed list. Starter suggestions only apply to fresh manual plans and change with celebration type, are editable, and never infer venue need. Venue preference controls the Venue service consistently. Existing user/AI selections are not replaced on reopening. Optional Style or theme is a shared dropdown; local estimates use its vibe, but catalogue matching does not yet filter by theme.
+
+## Catalogue integration and manual brief
+QuickValidationSheet uses shared celebration, city, date and Storyboard style controls plus visible PlannerServiceChoices groups loaded from /catalog/services. Recommendations come from backend recommendedFor category IDs; explicit AI/customer selections remain editable and are not replaced on reopening. Submit validates positive integer guests/budget, actual calendar date, venue preference, active service choices and local planner maximum of 10 services; service keys from catalogue are forwarded. Style currently influences local budget estimates; vendor-style matching is not live. Do not reintroduce arbitrary text/dropdown duplicates.
+
+The manual brief retains canonical category ID from the shared picker, and style ID for the visual choice. A changed celebration invalidates the previous theme and loads the new celebration-specific style catalogue. Planner input uses canonical category ID, not a label-derived guess where the ID is already known.

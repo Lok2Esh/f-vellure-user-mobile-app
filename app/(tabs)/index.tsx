@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect, type Href } from 'expo-router';
 import { ArrowRight, Bell, CalendarDays, CheckSquare, ChevronRight, CreditCard, Mail, MapPin, Sparkles, Store, Users } from 'lucide-react-native';
 import { fetchActiveEventPlan, type ActiveEventPlan } from '../../services/api';
-import { getSelectedCity, POPULAR_CITIES, setSelectedLocation, subscribeSelectedLocation } from '../../services/locationStore';
+import { getSelectedCity, setSelectedLocation, subscribeSelectedLocation } from '../../services/locationStore';
 import { atelierColors as a, typography } from '../../constants/theme';
 import { LuxuryScreen } from '../../components/ui/LuxuryLayout';
 import { VellureButton } from '../../components/ui/VellureControls';
@@ -64,8 +64,8 @@ export default function HomeScreen() {
           </VellureButton>
         </View>
       </View>
-      <CityPickerModal visible={cityPicker} cities={POPULAR_CITIES} onClose={() => setCityPicker(false)}
-        onSelect={selected => { setSelectedLocation(selected); setCityPicker(false); }} />
+      <CityPickerModal visible={cityPicker} selectedCity={city} onClose={() => setCityPicker(false)}
+        onSelect={(selected, region) => { setSelectedLocation({city:selected,state:region}); setCityPicker(false); }} />
       {plan ? <>
         <View style={styles.event}>
           <Text style={styles.kicker}>YOUR CELEBRATION</Text>

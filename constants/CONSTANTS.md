@@ -41,7 +41,7 @@ Vellure design-system tokens, typography scale, shadows, and Atelier Home palett
     - Text: `textPrimary` (`tokens.light.text`), `textSecondary` (`tokens.light.muted`), `textMuted` (`#A09297`), `textInverse` (`tokens.light['on-accent']`), `textGold` (`#D2AD6B`)
     - Borders: `borderLight` (`tokens.light.border`), `borderMedium` (`#E3D5CE`), `borderGold` (`rgba(201, 153, 88, 0.38)`)
     - Semantic: `success` (`#2F7D62`), `successLight` (`#DCFCE7`), `warning` (`#B7791F`), `warningLight` (`#FEF3C7`), `error` (`#B63A4A`), `errorLight` (`#FEE2E2`), `info` (`#2563EB`), `infoLight` (`#DBEAFE`)
-  - `atelierColors` (Home-only Atelier editorial roles from `legacyColorValues`):
+  - `atelierColors` (Shared Home and Plan Atelier editorial roles from `legacyColorValues`):
     - `background`: `#fbf8f1`
     - `surface`: `#fffdf8`
     - `ink`: `#302c27`
@@ -131,3 +131,7 @@ Icon and color metadata registry (`lucide-react-native` icons + `legacyColorValu
     `'Venue'`, `'Venue & Catering'`, `'Decor & Lighting'`, `'Photography'`, `'Videography'`, `'Catering'`, `'Cake & Desserts'`, `'Bridal Wear'`, `'Groom Wear'`, `'Choreography'`, `'Gifts'`, `'Makeup'`, `'Mehendi'`, `'Attire & Makeup'`, `'Miscellaneous'`, `'Entertainment'`, `'DJ'`, `'Live Music'`, `'Bartending'`, `'Transport'`, `'Accommodation'`, `'Event Planning'`, `'Sound & Lighting'`, `'Invitations'`, `'Security'`, `'Ceremony Services'`, `'Priest'`.
   - `getServiceMetadata(categoryName: string): ServiceMetadata`:
     - Strips non-alphanumeric characters and matches substring inclusion in either direction against `SERVICE_REGISTRY` keys; falls back to `SERVICE_REGISTRY['Miscellaneous']`.
+
+`atelierColors.focusBorder` is the canonical muted wine-blush focus border token used by shared customer fields; generated from global.css and not hardcoded in app components.
+
+Backend catalogue owns active event styles and manual service recommendations; No preference is an empty string. Local planner parser constants remain internal compatibility metadata, not authoritative dropdown options.

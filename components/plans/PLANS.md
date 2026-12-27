@@ -41,3 +41,7 @@ Complete reference for all 8 files in `components/plans/`.
 ## 8. `QuoteComparisonModal.tsx`
 - **Props** (`QuoteComparisonModalProps`, internal): `{ visible: boolean; quotes: VendorQuote[]; onClose: () => void; onSelectPreferred: (quote: VendorQuote) => void }`
 - **Behavior**: Returns `null` when `quotes.length === 0`. Renders horizontal scrollable quote columns showing `ACCEPTED_BY_CUSTOMER` badge, vendor rating, city, `en-IN` INR total, `includedItems`, `excludedItems`, `partnerOffer`, `validUntil`, and `"Select as Preferred"` with `Alert.alert` confirmation.
+
+**Shared fields:** NewPlanModal uses VellureCityField and VellureDateField (optional date can be cleared within CalendarModal). Never replace them with free-text city/date input.
+
+Manual plan uses shared VellureCelebrationField, VellureDateField, VellureCityField and VellureThemeField. Numeric placeholders are examples, not saved defaults. Positive whole numbers required for budget and guests.
